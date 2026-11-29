@@ -102,7 +102,8 @@ class H(BaseHTTPRequestHandler):
         self._send(404, "not found", "text/plain")
 
     def log_message(self, fmt, *args):
-        if "/plain/fig/" in (args[0] if args else "") or "/save/fig/" in (args[0] if args else ""):
+        first = str(args[0]) if args else ""
+        if "/plain/fig/" in first or "/save/fig/" in first:
             return
         sys.stderr.write("[build] " + (fmt % args) + "\n")
 
