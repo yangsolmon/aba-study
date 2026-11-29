@@ -21,8 +21,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent          # aba-study
 PRIV = ROOT.parent / "aba-study-private"                # plaintext, local only
 DOCS = ROOT / "docs"
-FIG = DOCS / "fig"
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8803
+# optional test mode: encrypted output goes to (and is served from) another folder, app files still come from docs/
+OUTDIR = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else DOCS
+FIG = OUTDIR / "fig"
 ID_RE = re.compile(r"^[a-z][0-9a-f]{14}$")
 
 
@@ -58,8 +60,9 @@ class H(BaseHTTPRequestHandler):
             self.send_response(301); self.send_header("Location", "/docs/"); self.end_headers(); return
         if p.startswith("/docs/"):
             rel = p[len("/docs/"):] or "index.html"
-            f = (DOCS / rel).resolve()
-            if (f == DOCS or DOCS in f.parents) and f.is_file():
+            base = OUTDIR if (rel == "core.json" or rel.startswith("fig/")) else DOCS
+            f = (base / rel).resolve()
+            if (f == base or base in f.parents) and f.is_file():
                 ctype = mimetypes.guess_type(f.name)[0] or "application/octet-stream"
                 if f.suffix == ".webmanifest":
                     ctype = "application/manifest+json"
@@ -80,7 +83,8 @@ class H(BaseHTTPRequestHandler):
                     base64.b64decode(obj[k], validate=True)
             except Exception:
                 return self._send(400, "invalid payload", "text/plain")
-            (DOCS / "core.json").write_text(json.dumps(obj), encoding="utf-8")
+            OUTDIR.mkdir(parents=True, exist_ok=True)
+            (OUTDIR / "core.json").write_text(json.dumps(obj), encoding="utf-8")
             return self._send(200, json.dumps({"ok": True, "bytes": n}), "application/json")
         m = re.fullmatch(r"/save/fig/([a-z0-9]+)", self.path)
         if m and ID_RE.match(m.group(1)):
