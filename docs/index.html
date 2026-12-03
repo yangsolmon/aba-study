@@ -167,6 +167,19 @@ body.inquiz main{padding-bottom:calc(env(safe-area-inset-bottom) + 150px)}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 130px);transform:translateX(-50%);background:#1f2a37;color:#fff;border-radius:12px;padding:9px 16px;font-size:.86rem;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 mark{background:#ffe58a;color:inherit;border-radius:3px;padding:0 1px}
+.tbbar{position:sticky;top:calc(env(safe-area-inset-top) + 57px);z-index:3;display:flex;align-items:center;gap:6px;background:var(--bg);padding:6px 0 8px}
+.tbbar .btn{min-height:38px;padding:6px 12px}.tbbar span{flex:1;text-align:center}
+.tbwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px;border:1px solid var(--line);background:#fff}
+.tbpage{position:relative;margin:0 auto}.tbpage img{display:block;width:100%;height:auto}
+.tbm{position:absolute;border:1.5px solid;border-radius:3px;padding:0;cursor:pointer}
+.tbm.b{background:rgba(229,57,53,.16);border-color:rgba(192,40,40,.75)}
+.tbm.m{background:rgba(37,99,235,.14);border-color:rgba(30,80,200,.75)}
+.tbm.bm{background:linear-gradient(135deg,rgba(229,57,53,.16),rgba(37,99,235,.16));border-color:rgba(120,60,160,.8)}
+.tbg{margin:8px 0}.tbhr{border:0;border-top:1px dashed var(--line);margin:8px 0}
+a.tbl{color:var(--acc);font-weight:700;text-decoration:none;border-bottom:1px dotted var(--acc)}
+#sheet{position:fixed;inset:0;z-index:25;background:rgba(8,12,18,.45);display:flex;align-items:flex-end}
+#sheet .sh{background:var(--panel);width:100%;max-height:70vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 16px)}
+.tblinks{margin-top:14px;font-size:.88rem}
 </style>
 </head>
 <body>
@@ -174,7 +187,7 @@ mark{background:#ffe58a;color:inherit;border-radius:3px;padding:0 1px}
  <div class="c">
   <div class="logo">ABA</div>
   <h1>ABA 학습</h1>
-  <p>ABA 모듈테스트 · 응용모의고사 · 풀이 전략<br>비밀번호를 입력하세요.</p>
+  <p>교과서 · ABA 모듈테스트 · 응용모의고사 · 풀이 전략<br>비밀번호를 입력하세요.</p>
   <form id="lf" autocomplete="off">
    <input type="password" id="pw" autocomplete="current-password" placeholder="비밀번호" required>
    <label class="chk"><input type="checkbox" id="rem"> 이 기기에서 30일 동안 잠금 해제 유지</label>
@@ -187,7 +200,7 @@ mark{background:#ffe58a;color:inherit;border-radius:3px;padding:0 1px}
  <header><button class="hbtn" id="back" aria-label="뒤로"></button><h2 id="title">홈</h2><button class="hbtn hidden" id="hstar" aria-label="북마크"></button></header>
  <main id="main"></main>
  <nav class="tabs" id="tabs">
-  <button data-go="home"></button><button data-go="topics"></button><button data-go="practice"></button><button data-go="strategy"></button><button data-go="stats"></button>
+  <button data-go="home"></button><button data-go="textbook"></button><button data-go="topics"></button><button data-go="practice"></button><button data-go="strategy"></button><button data-go="stats"></button>
  </nav>
 </div>
 <div class="toast" id="toast"></div>
@@ -214,7 +227,7 @@ const IC={
  text:'<path d="M4 7V5h16v2"/><path d="M12 5v14"/><path d="M9 19h6"/>'};
 const svg=(n,cls='i')=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||''}</svg>`;
 back.innerHTML=svg('back');hstar.innerHTML=svg('star');
-const TABS=[['home','home','홈'],['topics','book','주제'],['practice','pen','문제'],['strategy','compass','전략'],['stats','chart','기록']];
+const TABS=[['home','home','홈'],['textbook','book','교과서'],['topics','layers','주제'],['practice','pen','문제'],['strategy','compass','전략'],['stats','chart','기록']];
 TABS.forEach(([g,ic,lab],k)=>{tabs.children[k].innerHTML=svg(ic)+lab});
 
 /* ================= crypto ================= */
@@ -228,11 +241,14 @@ async function deriveKey(pw,v){
 }
 async function gunzip(bytes){const s=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));return await new Response(s).text()}
 async function openCore(key,v){const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:d64(v.iv)},key,d64(v.ct));return JSON.parse(await gunzip(new Uint8Array(plain)))}
+// local test mode: on this PC's build server only (it alone serves /plain/), ?plain=1 reads unencrypted content
+const PLAIN=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&new URLSearchParams(location.search).has('plain');
 async function figURL(id){
   if(FIGURL.has(id))return FIGURL.get(id);
+  if(PLAIN){const u=URL.createObjectURL(await (await fetch('/plain/fig/'+id)).blob());FIGURL.set(id,u);return u}
   const buf=new Uint8Array(await (await fetch('fig/'+id+'.bin?v='+VTAG)).arrayBuffer());
   const png=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.subarray(0,12)},KEY,buf.subarray(12));
-  const u=URL.createObjectURL(new Blob([png],{type:'image/png'}));FIGURL.set(id,u);return u;
+  const u=URL.createObjectURL(new Blob([png],{type:((D.figs||{})[id]||{}).t==='jpg'?'image/jpeg':'image/png'}));FIGURL.set(id,u);return u;
 }
 /* remembered key: a non-extractable CryptoKey kept in IndexedDB on this device only */
 function idb(){return new Promise((ok,no)=>{const r=indexedDB.open('aba-study',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
@@ -250,7 +266,8 @@ lf.onsubmit=async e=>{e.preventDefault();lockmsg.style.color='var(--muted)';lock
     start();
   }catch(err){lockmsg.style.color='';lockmsg.textContent=err.message==='bad'?'비밀번호가 맞지 않습니다.':'열 수 없습니다: '+err.message}
   go.disabled=false};
-(async()=>{try{const s=await idbGet();if(s&&s.exp>Date.now()){const v=await loadVault();if(s.salt===v.salt){lockmsg.style.color='var(--muted)';lockmsg.textContent='여는 중…';await unlockWith(s.key);return}}if(s)await idbDel()}catch(e){lockmsg.textContent=''}})();
+(async()=>{if(PLAIN){D=JSON.parse(await gunzip(new Uint8Array(await (await fetch('/plain/core')).arrayBuffer())));start();return}
+ try{const s=await idbGet();if(s&&s.exp>Date.now()){const v=await loadVault();if(s.salt===v.salt){lockmsg.style.color='var(--muted)';lockmsg.textContent='여는 중…';await unlockWith(s.key);return}}if(s)await idbDel()}catch(e){lockmsg.textContent=''}})();
 function lockNow(forget){if(forget)idbDel();location.hash='';location.reload()}
 let hiddenAt=0;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(D&&hiddenAt&&Date.now()-hiddenAt>20*60e3)idbGet().then(s=>{if(!s)lockNow()})});
@@ -271,7 +288,7 @@ function applyFs(){document.documentElement.style.setProperty('--fs',FS[REC.fs??
 /* ================= helpers ================= */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function fmt(s){return esc(s).replace(/&lt;(\/?)(sup|sub|b)&gt;/g,'<$1$2>').replace(/\n/g,'<br>')}
+function fmt(s){const h=esc(s).replace(/&lt;(\/?)(sup|sub|b)&gt;/g,'<$1$2>').replace(/\n/g,'<br>');return D&&D.textbook?tbLinks(h):h}
 function paras(s){
   const out=[];let ul=[];
   for(const line of String(s||'').split(/\n+/)){const t=line.trim();if(!t)continue;
@@ -314,7 +331,7 @@ const bar=(a,b,col)=>`<div class="bar"><i style="width:${b?Math.round(100*a/b):0
 /* ================= router ================= */
 let SESSION=null;
 const VIEWS={};
-const ROOTS=['home','topics','practice','strategy','stats'];
+const ROOTS=['home','textbook','topics','practice','strategy','stats'];
 function goto(h){if(location.hash==='#'+h)route();else location.hash=h}
 window.addEventListener('hashchange',route);
 back.onclick=()=>history.length>1?history.back():goto('home');
@@ -349,7 +366,8 @@ VIEWS.home=()=>{setTitle('ABA 학습','home');
   </div>
   <div class="sec-t">공부하기</div>
   <div class="list">
-   ${row(svg('book'),'주제별 학습','18개 주제 · 핵심 정리 → 흐름도 → 대비표 → 문제','data-go="topics"')}
+   ${D.textbook?row(svg('book'),'교과서 읽기',REC.tbLast?`이어 읽기: p.${REC.tbLast}`:'31장 · 출제된 부분 표시 · 쪽마다 관련 문항','data-go="'+(REC.tbLast?'tb/'+REC.tbLast:'textbook')+'"'):''}
+   ${row(svg('layers'),'주제별 학습','18개 주제 · 핵심 정리 → 흐름도 → 대비표 → 문제','data-go="topics"')}
    ${row(svg('pen'),'문제 풀기','원저 1,000 · 응용모의고사 1,000 · 랜덤조합 그림해설 10세트','data-go="practice"')}
    ${row(svg('compass'),'풀이 전략','유형별 풀이법 · 판별 흐름도 · 개념 대비표 · O/X','data-go="strategy"')}
   </div>`;
@@ -375,7 +393,7 @@ VIEWS.topic=(t,tab='sum')=>{const T=D.topics.find(x=>x.id===t);if(!T)return goto
   if(tab==='sum'){body=`<div class="card prose">${T.lead?`<p class="lead"><b>${fmt(T.lead)}</b></p>`:''}
     ${fig(T.map,T.map_caption||'한눈에 보기')}${T.sections.map(s=>`<h4>${fmt(s.h)}</h4>${paras(s.body)}`).join('')}
     ${fig(T.dia,T.dia_caption)}${T.keys.length?`<div class="keys"><b class="kt">시험 포인트</b><ul>${T.keys.map(k=>`<li>${fmt(k)}</li>`).join('')}</ul></div>`:''}</div>
-    <button class="btn pri" style="width:100%" data-tab2="flow">다음: 흐름도 ${svg('chev')}</button>`}
+    ${(()=>{const chs=[...new Set((D.textbook?D.textbook.notes:[]).filter(x=>x.topic===t).flatMap(x=>x.chapters))].sort((a,b)=>a-b);return chs.length?`<div class="btns" style="margin-bottom:12px">${chs.map(n=>`<a class="btn" href="#tbch/${n}">${svg('book')} 교과서 ${n}장</a>`).join('')}</div>`:''})()}<button class="btn pri" style="width:100%" data-tab2="flow">다음: 흐름도 ${svg('chev')}</button>`}
   if(tab==='flow')body=((D.guide.flows[t]||[]).map(flowCard).join('')||'<div class="card muted">이 주제에는 흐름도가 없습니다.</div>')+`<button class="btn pri" style="width:100%" data-tab2="pair">다음: 대비표 ${svg('chev')}</button>`;
   if(tab==='pair')body=((D.guide.pairs[t]||[]).map(pairCard).join('')||'<div class="card muted">이 주제에는 대비표가 없습니다.</div>')+`<button class="btn pri" style="width:100%" data-tab2="q">다음: 문제 ${svg('chev')}</button>`;
   if(tab==='q'){const b=topicRefs(t,'B'),m=topicRefs(t,'M');const ab=acc(b),am=acc(m);
@@ -504,13 +522,14 @@ function choose(L){const S=SESSION;if(!S||S.done)return;const it=item(S.refs[S.i
 function submit(){const S=SESSION;const left=S.refs.length-Object.keys(S.answers).length;if(left&&!confirm(`아직 ${left}문항에 답하지 않았습니다. 채점할까요?`))return;
   S.done=true;S.refs.forEach((r,k)=>{if(S.answers[k]!=null)mark(r,S.answers[k]===letterOf(item(r).q.answer))});REC.last=null;saveRec();S.review=null;route()}
 /* keyboard and swipe */
-document.addEventListener('keydown',e=>{if(!D||!location.hash.startsWith('#quiz')||e.target.tagName==='INPUT')return;
+document.addEventListener('keydown',e=>{if(D&&location.hash.startsWith('#tb/')&&e.target.tagName!=='INPUT'){if(e.key==='ArrowRight')tbStep(1);if(e.key==='ArrowLeft')tbStep(-1);return}
+  if(!D||!location.hash.startsWith('#quiz')||e.target.tagName==='INPUT')return;
   if(/^[1-5]$/.test(e.key)){choose('abcde'[+e.key-1]);e.preventDefault()}
   else if(e.key==='ArrowRight'){step(1)}else if(e.key==='ArrowLeft'){step(-1)}});
 let tx=null,ty=0;
-document.addEventListener('touchstart',e=>{if(location.hash.startsWith('#quiz')&&!document.getElementById('zoom')){tx=e.touches[0].clientX;ty=e.touches[0].clientY}else tx=null},{passive:true});
+document.addEventListener('touchstart',e=>{if((location.hash.startsWith('#quiz')||(location.hash.startsWith('#tb/')&&TBZ===1&&e.touches.length===1))&&!document.getElementById('zoom')&&!document.getElementById('sheet')){tx=e.touches[0].clientX;ty=e.touches[0].clientY}else tx=null},{passive:true});
 document.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
-  if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy)&&!e.target.closest('.tblwrap'))step(dx<0?1:-1)},{passive:true});
+  if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy)&&!e.target.closest('.tblwrap')){if(location.hash.startsWith('#tb/'))tbStep(dx<0?1:-1);else step(dx<0?1:-1)}},{passive:true});
 
 function ring(c,n,label){const p=n?Math.round(100*c/n):0;return `<div class="ring" style="--p:${p}"><div><b>${p}%</b><span>${label}</span></div></div>`}
 function summary(){const S=SESSION;let c=0,n=0;S.refs.forEach((r,k)=>{if(S.answers[k]!=null){n++;if(S.answers[k]===letterOf(item(r).q.answer))c++}});
@@ -538,6 +557,8 @@ function explain(it,chosen){const q=it.q;const right=letterOf(q.answer);const ok
     h+=blk('해설',fmt(q.expl))+blk('보충 설명',fmt(q.supp),'g')+blk('예시',fmt(q.ex),'g')+terms}
   if(it.kind==='M'){h+=blk('해설',fmt(q.expl))+blk('참신한 점',fmt(q.novel),'a')+blk('난이도',`<b>${fmt(q.level)}</b> · ${fmt(q.level_why)}`,'g')+blk('출제 예측',`<b>${fmt(q.predict)}</b> · ${fmt(q.predict_why)}`,'g')+terms}
   if(it.kind==='X'){h+=(q.vis?`<div class="blk v"><span class="lab">그림으로 보는 해설</span>${fig(q.vis)}${q.vis_note?`<div class="small">${fmt(q.vis_note)}</div>`:''}</div>`:'')+blk('해설',fmt(q.expl))+blk('예시',fmt(q.ex),'g')+terms+(q.src?`<div class="small muted">원저 ${esc(q.src)}번</div>`:'')}
+  const tr=it.kind==='X'?(q.src?'B:'+q.src:null):it.ref;const tp=D.textbook&&tr?(D.textbook.ref_pages[tr]||[]):[];
+  if(tp.length)h+=`<div class="tblinks">${svg('book')} <b>교과서에서 보기</b> ${tp.map(p=>`<a href="#tb/${p}" class="tbl">p.${p}</a>`).join(' ')}</div>`;
   return h+'</div>'}
 
 /* ---------- strategy ---------- */
@@ -610,7 +631,94 @@ VIEWS.stats=()=>{setTitle('학습 기록','stats');
   main.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>{REC.fs=+b.dataset.fs;saveRec();applyFs();route()});
   lk.onclick=()=>lockNow(false);fg.onclick=()=>{idbDel();toast('다음부터 비밀번호를 입력합니다')};
   hn.onclick=()=>{delete REC.hint;saveRec();goto('home')};
-  rs.onclick=()=>{if(confirm('풀이 기록·북마크·O/X 기록을 모두 지웁니다. 되돌릴 수 없습니다.')){REC={r:{},bm:{},ox:{},day:{},fs:REC.fs};saveRec();route()}};
+  rs.onclick=()=>{if(confirm('풀이 기록·북마크·O/X 기록을 모두 지웁니다. 되돌릴 수 없습니다.')){REC={r:{},bm:{},ox:{},day:{},tbr:{},fs:REC.fs};saveRec();route()}};
   wireRefs(main)};
+
+/* ================= textbook (교과서) ================= */
+const TBK=()=>D.textbook;
+REC.tbr=REC.tbr||{};                                  // pages read
+function tbChapter(p){const c=TBK().chapters;let cur=c[0];for(const x of c)if(p>=x.start)cur=x;return cur}
+function tbPageRefs(p){const pg=TBK().pages[p];const s=new Set();(pg&&pg.marks||[]).forEach(m=>m.g.forEach(g=>g.refs.forEach(r=>s.add(r))));return [...s].filter(item)}
+function tbChRefs(c){const s=new Set();for(let p=c.start;p<=c.end;p++)tbPageRefs(p).forEach(r=>s.add(r));return [...s]}
+function tbLinks(html){return html.replace(/(교과서[^<]{0,10}?pp?\.\s?)(\d{2,3})/g,(m,a,n)=>`${a}<a href="#tb/${n}" class="tbl">${n}</a>`)}
+const refChip=r=>{const it=item(r);if(!it)return '';const x=REC.r[r];const st=x?(x.l?'border-color:var(--green);color:var(--green)':'border-color:var(--red);color:var(--red)'):(r[0]==='B'?'color:var(--red)':'color:var(--acc)');
+  return `<button class="chip" data-ref="${r}" style="${st}">${esc(it.short)}</button>`};
+const tbGroups=gs=>gs.map(g=>{const rs=g.refs.filter(item);if(!rs.length)return '';
+  return `<div class="tbg"><div><b>${fmt(g.kw)}</b>${g.ty?` <span class="muted small">— ${esc(g.ty)}</span>`:''}</div><div>${rs.map(refChip).join('')}${rs.length>1?`<button class="chip" style="background:var(--brand);color:var(--panel);border-color:var(--brand)" data-refs="${rs.join(',')}" data-nm="${esc(g.kw)}">모두 풀기 ▸</button>`:''}</div></div>`}).join('');
+
+VIEWS.textbook=()=>{setTitle('교과서','textbook');const T=TBK();
+  if(!T){main.innerHTML='<div class="card muted">교과서 데이터가 없습니다.</div>';return}
+  const last=REC.tbLast;const read=Object.keys(REC.tbr).length;let part=0;
+  main.innerHTML=`<p class="intro">${esc(T.title)} · 시험에 나온 부분이 <b style="color:var(--red)">빨강(원저)</b>·<b style="color:var(--acc)">파랑(응용모의)</b>으로 표시되어 있습니다.</p>
+  <div class="grid two">${last?tile('book','var(--c-topic)','이어 읽기',`p.${last} · ${esc(tbChapter(last).n+'장 '+tbChapter(last).title)}`,`data-tb="${last}"`):tile('book','var(--c-topic)','처음부터 읽기','1장 응용행동분석의 정의와 특성',`data-tb="22"`)}
+   <label class="tile" style="cursor:text"><div class="ic" style="background:var(--c-rec)">${svg('search')}</div><div class="t">쪽 이동</div><input id="tbgo" inputmode="numeric" placeholder="예: 414" style="width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:4px 8px;margin-top:4px;background:var(--panel2);color:var(--ink)"></label></div>
+  <div class="small muted" style="margin:10px 4px 0">읽은 쪽 ${read} / 750 ${bar(read,750,'var(--acc)')}</div>
+  ${T.chapters.map(c=>{const refs=tbChRefs(c);const b=refs.filter(r=>r[0]==='B').length,m=refs.length-b;let rd=0;for(let p=c.start;p<=c.end;p++)if(REC.tbr[p])rd++;
+    const head=c.part!==part?`<div class="sec-t">${c.part}부 · ${esc(c.part_title)}</div>`:'';part=c.part;
+    return head+`<div class="list">${row(c.n,esc(c.title),`p.${c.start}–${c.end} · 출제 <b style="color:var(--red)">${b}</b>·<b style="color:var(--acc)">${m}</b>${rd?` · 읽음 ${rd}/${c.end-c.start+1}`:''}`,`data-ch="${c.n}"`,bar(rd,c.end-c.start+1,'var(--acc)'))}</div>`}).join('')}`;
+  main.querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>goto('tb/'+b.dataset.tb));
+  main.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>goto('tbch/'+b.dataset.ch));
+  tbgo.onclick=e=>e.stopPropagation();
+  tbgo.onkeydown=e=>{if(e.key==='Enter'){const n=+tbgo.value;if(TBK().pages[n])goto('tb/'+n);else toast('22–771쪽 사이로 입력하세요')}}};
+
+VIEWS.tbch=n=>{const c=TBK().chapters.find(x=>x.n===+n);if(!c)return goto('textbook');setTitle(`${c.n}장 ${c.title}`,'textbook');
+  const refs=tbChRefs(c);const notes=TBK().notes.filter(x=>x.chapters.includes(c.n));
+  const pages=[];for(let p=c.start;p<=c.end;p++){const pg=TBK().pages[p];if(!pg)continue;const rs=tbPageRefs(p);pages.push([p,rs.length,pg.marks.length])}
+  main.innerHTML=`<div class="card"><h3>${c.n}장 ${esc(c.title)}</h3><div class="small muted">${c.part}부 ${esc(c.part_title)} · p.${c.start}–${c.end} · 출제 문항 ${refs.length}</div>
+   <div class="btns" style="margin-top:12px"><button class="btn pri" data-tb="${c.start}">읽기 시작</button>${notes.map(x=>`<button class="btn" data-nt="${x.id}">요약 노트${notes.length>1?' '+x.id.slice(-1).replace(/\d/,''):''}</button>`).join('')}${refs.length?`<button class="btn" id="chq">이 장 문제 ${refs.length} 풀기</button>`:''}</div></div>
+   <div class="sec-t">쪽 고르기 · 숫자는 그 쪽에서 나온 문항 수</div>
+   <div class="dots" style="grid-template-columns:repeat(auto-fill,minmax(58px,1fr))">${pages.map(([p,k])=>`<button data-tb="${p}" class="${REC.tbr[p]?'a':''}" style="height:44px;${k?'border-color:var(--red)':''}">${p}${k?`<br><small style="color:var(--red)">●${k}</small>`:''}</button>`).join('')}</div>`;
+  main.querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>goto('tb/'+b.dataset.tb));
+  main.querySelectorAll('[data-nt]').forEach(b=>b.onclick=()=>goto('tbnotes/'+b.dataset.nt));
+  $('#chq')?.addEventListener('click',()=>startQuiz(`${c.n}장 ${c.title} · 출제 문항`,refs))};
+
+let TBZ=1;
+VIEWS.tb=p=>{p=+p;const T=TBK();const pg=T&&T.pages[p];if(!pg)return goto('textbook');const c=tbChapter(p);
+  setTitle(`p.${p} · ${c.n}장 ${c.title}`,'textbook');REC.tbr[p]=1;REC.tbLast=p;saveRec();
+  const show=REC.tbHi!==0;const f=(D.figs||{})[pg.img]||{};
+  const boxes=show?pg.marks.map((m,k)=>{const hasB=m.g.some(g=>g.refs.some(r=>r[0]==='B')),hasM=m.g.some(g=>g.refs.some(r=>r[0]==='M'));
+    const cls=hasB&&hasM?'bm':hasB?'b':'m';const [x0,x1,y0,y1]=m.r;
+    return `<button class="tbm ${cls}" data-k="${k}" style="left:${x0*100}%;top:${y0*100}%;width:${(x1-x0)*100}%;height:${(y1-y0)*100}%" aria-label="출제 부분"></button>`}).join(''):'';
+  const allRefs=tbPageRefs(p);const notes=T.notes.filter(x=>x.chapters.includes(c.n));
+  main.innerHTML=`<div class="tbbar"><button class="btn" id="pp" ${T.pages[p-1]?'':'disabled'}>‹</button>
+    <span class="small"><b>p.${p}</b> <span class="muted">/ 771</span></span>
+    <button class="btn" id="zm">${TBZ>1?'축소':'확대'}</button><button class="btn" id="hi">${show?'표시 끄기':'표시 켜기'}</button>
+    <button class="btn" id="np" ${T.pages[p+1]?'':'disabled'}>›</button></div>
+   <div class="tbwrap" id="tbw"><div class="tbpage" style="width:${TBZ*100}%;${f.w?`aspect-ratio:${f.w}/${f.h}`:''}"><img data-fig="${pg.img}" alt="교과서 ${p}쪽">${boxes}</div></div>
+   ${pg.marks.length?`<div class="card" style="margin-top:12px"><h3>이 쪽에서 출제된 내용 <span class="muted small">${allRefs.length}문항</span></h3>
+     <p class="small muted" style="margin:0 0 6px">표시를 누르면 그 부분의 문항만 보입니다. 번호를 누르면 바로 풀 수 있어요.</p>
+     ${pg.marks.map(m=>tbGroups(m.g)).join('<hr class="tbhr">')}
+     ${allRefs.length>1?`<button class="btn pri" style="width:100%;margin-top:10px" data-refs="${allRefs.join(',')}" data-nm="교과서 p.${p} 문항">이 쪽 문항 모두 풀기 (${allRefs.length})</button>`:''}</div>`
+   :`<div class="small muted" style="margin:12px 4px">이 쪽에서는 출제된 문항이 없습니다.</div>`}
+   <div class="btns" style="margin-top:4px"><button class="btn" data-ch="${c.n}">${c.n}장 목차</button>${notes.map(x=>`<button class="btn" data-nt="${x.id}">요약 노트</button>`).join('')}</div>`;
+  pp.onclick=()=>tbStep(-1);np.onclick=()=>tbStep(1);
+  zm.onclick=()=>{TBZ=TBZ>1?1:2;route()};
+  hi.onclick=()=>{REC.tbHi=show?0:1;saveRec();route()};
+  main.querySelectorAll('.tbm').forEach(b=>b.onclick=e=>{e.stopPropagation();tbSheet(pg.marks[+b.dataset.k],p)});
+  main.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>goto('tbch/'+b.dataset.ch));
+  main.querySelectorAll('[data-nt]').forEach(b=>b.onclick=()=>goto('tbnotes/'+b.dataset.nt));
+  wireRefs(main);
+  // preload neighbours
+  [p+1,p-1].forEach(q=>{const x=T.pages[q];if(x)figURL(x.img).catch(()=>{})})};
+function tbStep(d){const m=location.hash.match(/^#tb\/(\d+)/);if(!m)return;const n=+m[1]+d;if(TBK().pages[n])history.replaceState(null,'','#tb/'+n),route()}
+function tbSheet(m,p){$('#sheet')?.remove();const s=document.createElement('div');s.id='sheet';
+  s.innerHTML=`<div class="sh"><div class="row" style="justify-content:space-between"><b>p.${p} · 이 부분에서 나온 문항</b><button class="btn" id="shx">닫기</button></div>${tbGroups(m.g)}</div>`;
+  s.onclick=e=>{if(e.target===s)s.remove()};document.body.appendChild(s);shx.onclick=()=>s.remove();wireRefs(s);
+  s.querySelectorAll('[data-ref],[data-refs]').forEach(b=>b.addEventListener('click',()=>s.remove()))}
+
+function mdLite(md){
+  const lines=String(md||'').split(/\n/);let out=[],ul=false;
+  const inline=t=>tbLinks(fmt(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])pp?\.\s?(\d{2,3})/g,(m,a,n)=>`${a}<a href="#tb/${n}" class="tbl">p.${n}</a>`));
+  for(const raw of lines){const l=raw.trimEnd();
+    if(/^\s*[-*]\s+/.test(l)){if(!ul){out.push('<ul>');ul=true}out.push('<li>'+inline(l.replace(/^\s*[-*]\s+/,''))+'</li>');continue}
+    if(ul){out.push('</ul>');ul=false}
+    if(/^#{1,2}\s/.test(l))out.push('<h3 style="margin-top:4px">'+inline(l.replace(/^#+\s/,''))+'</h3>');
+    else if(/^#{3,}\s/.test(l))out.push('<h4>'+inline(l.replace(/^#+\s/,''))+'</h4>');
+    else if(l.trim())out.push('<p>'+inline(l)+'</p>')}
+  if(ul)out.push('</ul>');return out.join('')}
+VIEWS.tbnotes=id=>{const n=TBK().notes.find(x=>x.id===id);if(!n)return goto('textbook');
+  setTitle(`요약 노트 · ${n.chapters.map(c=>c+'장').join('·')}`,'textbook');
+  main.innerHTML=`<p class="intro">교과서를 내용과 대조하면서 쓴 요약입니다. 쪽 번호를 누르면 그 쪽으로 갑니다.</p><div class="card prose">${mdLite(n.md)}</div>`};
+
 </script>
 </body></html>

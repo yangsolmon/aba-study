@@ -199,9 +199,57 @@ for code in ("define", "case", "neg", "blank", "combo", "calc", "graph", "order"
         types.append(d)
 out["guide"] = {"flows": flows, "pairs": pairs, "types": types}
 out["qtypes"] = {k: v["types"] for k, v in (jl(os.path.join(G_DIR, "qtypes.json"), {}) or {}).items()}
+
+# ---------- textbook (Cooper 『응용행동분석』 3판 한국어판): page images, highlights, study notes ----------
+TB = os.path.join(PRIV, "tb")                     # compressed page images pNNN.jpg (printed page numbers)
+TB_IMG = os.path.join(PRIV, "textbook", "pages")  # full-quality images, used to snap highlights to text lines
+if os.path.isdir(TB):
+    sys.path.insert(0, os.path.join(S, "work"))
+    from tb_regions import regions as tb_regions
+    regs, ref_pages = tb_regions(S, TB_IMG)
+    pages = {}
+    for f in sorted(os.listdir(TB)):
+        m = re.match(r"p(\d{3})\.jpg$", f)
+        if not m:
+            continue
+        data = open(os.path.join(TB, f), "rb").read()
+        fid = "t" + hashlib.sha1(data).hexdigest()[:14]
+        if fid not in FIGS:
+            open(os.path.join(FIGDIR, fid + ".jpg"), "wb").write(data)
+            w, h = Image.open(io.BytesIO(data)).size
+            FIGS[fid] = {"w": w, "h": h, "t": "jpg"}
+        pages[int(m.group(1))] = {"img": fid, "marks": regs.get(int(m.group(1)), [])}
+    CH = [(1, "응용행동분석의 정의와 특성", 22, 1), (2, "기본적 개념과 원리", 46, 1), (3, "목표 행동을 선택하고 정의하기", 68, 2),
+          (4, "행동 측정하기", 93, 2), (5, "행동측정의 질 높이고 평가하기", 120, 2), (6, "행동 데이터의 그래프 제시와 해석", 142, 3),
+          (7, "행동 변화 분석: 기본 가정과 전략", 170, 3), (8, "반전설계와 중다요소설계", 184, 3), (9, "중다기초선 설계와 준거변동 설계", 205, 3),
+          (10, "응용행동분석연구의 계획과 평가", 225, 3), (11, "정적강화", 258, 4), (12, "부적강화", 292, 4), (13, "강화스케줄", 305, 4),
+          (14, "정적벌", 328, 5), (15, "부적벌", 353, 5), (16, "동기조작", 372, 6), (17, "자극통제", 394, 6), (18, "언어행동", 410, 7),
+          (19, "등가-기반 교육", 450, 8), (20, "비등가관계로 생성적 학습 계획하기", 495, 8), (21, "모방, 모델링 및 관찰 학습", 526, 8),
+          (22, "행동형성", 539, 8), (23, "행동연쇄", 555, 8), (24, "소거", 578, 9), (25, "차별강화", 590, 9), (26, "선행중재", 606, 9),
+          (27, "기능행동평가", 620, 10), (28, "토큰경제, 집단유관, 그리고 유관계약", 646, 11), (29, "자기관리", 671, 11),
+          (30, "행동변화의 일반화와 유지", 704, 12), (31, "응용행동분석가들의 윤리적 및 직업적 책임", 746, 13)]
+    PARTS = {1: "서론과 기초적 개념", 2: "행동을 선택하고 정의하고 측정하기", 3: "행동 변화 평가와 분석", 4: "강화", 5: "벌",
+             6: "선행 변인", 7: "언어행동", 8: "새로운 행동을 발전시키기", 9: "비벌적 절차를 통한 행동 감소", 10: "기능 평가",
+             11: "특별 적용 방법", 12: "일반화된 행동변화 촉진", 13: "윤리"}
+    chapters = []
+    for k, (n, t, start, part) in enumerate(CH):
+        end = (CH[k + 1][2] - 1) if k + 1 < len(CH) else 771
+        chapters.append({"n": n, "title": t, "start": start, "end": end, "part": part, "part_title": PARTS[part]})
+    # study notes written while checking the content against the textbook (own words, with page numbers)
+    NOTE_CH = {"T01": [1], "T02": [2], "T03": [11, 12], "T04": [13], "T05": [24], "T06": [14, 15], "T07": [16],
+               "T08a": [17, 20], "T08b": [19], "T09": [18], "T10": [4, 5], "T11": [6], "T12a": [7, 8], "T12b": [9, 10],
+               "T13": [3, 27], "T14": [21, 22, 23], "T15": [25, 26], "T16": [28, 29], "T17": [30], "T18": [31]}
+    notes = []
+    for key, chs in NOTE_CH.items():
+        fn = os.path.join(S, "textbook", f"notes_{key}.md")
+        if os.path.exists(fn):
+            notes.append({"id": key, "topic": key[:3], "chapters": chs, "md": open(fn, encoding="utf-8-sig").read()})
+    out["textbook"] = {"title": "응용행동분석 (Cooper·Heron·Heward 3판 한국어판)", "chapters": chapters,
+                       "pages": pages, "notes": notes, "ref_pages": ref_pages}
+    print("textbook pages", len(pages), "with marks", sum(1 for v in pages.values() if v["marks"]), "notes", len(notes))
 out["figs"] = FIGS
 
 json.dump(out, open(os.path.join(PRIV, "content.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 size = os.path.getsize(os.path.join(PRIV, "content.json"))
-fsz = sum(os.path.getsize(os.path.join(FIGDIR, f + ".png")) for f in FIGS)
+fsz = sum(os.path.getsize(os.path.join(FIGDIR, f + "." + FIGS[f].get("t", "png"))) for f in FIGS)
 print(f"content.json {size/1e6:.2f} MB, {len(FIGS)} figures {fsz/1e6:.1f} MB")

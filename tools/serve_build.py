@@ -10,6 +10,10 @@ Usage:  python -I tools/serve_build.py        (from the aba-study folder)
 Then open http://127.0.0.1:8803/build
 """
 import base64
+import os
+import secrets
+import threading
+import time
 import gzip
 import json
 import mimetypes
@@ -26,6 +30,24 @@ PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8803
 OUTDIR = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else DOCS
 FIG = OUTDIR / "fig"
 ID_RE = re.compile(r"^[a-z][0-9a-f]{14}$")
+
+
+LOCK = threading.Lock()
+BUILD = {"token": None, "seen": 0.0}
+
+
+def atomic_write(path, data):
+    """write to a temp file, then move it into place (retrying while Windows holds the target open)"""
+    tmp = path.with_name(path.name + f".{secrets.token_hex(4)}.tmp")
+    tmp.write_bytes(data)
+    for k in range(20):
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError:
+            time.sleep(0.05 * (k + 1))
+    tmp.unlink(missing_ok=True)
+    raise PermissionError(f"could not replace {path.name}")
 
 
 def fig_ids():
@@ -53,9 +75,10 @@ class H(BaseHTTPRequestHandler):
             return self._send(200, json.dumps(fig_ids()), "application/json")
         m = re.fullmatch(r"/plain/fig/([a-z0-9]+)", p)
         if m and ID_RE.match(m.group(1)):
-            f = PRIV / "figs" / (m.group(1) + ".png")
-            if f.is_file():
-                return self._send(200, f.read_bytes(), "image/png")
+            for ext, mime in ((".png", "image/png"), (".jpg", "image/jpeg")):   # .jpg = textbook pages
+                f = PRIV / "figs" / (m.group(1) + ext)
+                if f.is_file():
+                    return self._send(200, f.read_bytes(), mime)
         if p == "/docs":
             self.send_response(301); self.send_header("Location", "/docs/"); self.end_headers(); return
         if p.startswith("/docs/"):
@@ -74,6 +97,32 @@ class H(BaseHTTPRequestHandler):
         if n <= 0 or n > 40_000_000:
             return self._send(400, "bad size", "text/plain")
         body = self.rfile.read(n)
+        # one build at a time: /save/begin hands out a token; every save must carry it
+        if self.path == "/save/begin":
+            with LOCK:
+                now = time.time()
+                if BUILD["token"] and now - BUILD["seen"] < 120:
+                    return self._send(409, "다른 창에서 이미 암호화하고 있습니다. 그 창이 끝날 때까지 기다리거나, 그 창을 닫고 2분 뒤에 다시 하세요.", "text/plain; charset=utf-8")
+                BUILD["token"], BUILD["seen"] = secrets.token_hex(8), now
+                return self._send(200, BUILD["token"], "text/plain")
+        if self.path == "/save/abort":             # the page reports its failure and releases the lock
+            with LOCK:                               # only the window that owns the build may release it
+                if BUILD["token"] and self.headers.get("X-Build") == BUILD["token"]:
+                    BUILD["token"] = None
+            sys.stderr.write("[build] CLIENT FAILED: " + body.decode("utf-8", "replace") + "\n")
+            return self._send(200, "ok", "text/plain")
+        if self.path.startswith("/save/"):
+            with LOCK:
+                if self.headers.get("X-Build") != BUILD["token"] or not BUILD["token"]:
+                    return self._send(409, "이 창의 암호화는 취소되었습니다(다른 창에서 새로 시작됨). 페이지를 새로 고쳐 다시 하세요.", "text/plain; charset=utf-8")
+                BUILD["seen"] = time.time()
+        try:
+            return self._save(body, n)
+        except Exception as e:                       # never drop the connection: report the problem
+            sys.stderr.write(f"[build] ERROR {self.path}: {e!r}\n")
+            return self._send(500, f"server error: {e}", "text/plain; charset=utf-8")
+
+    def _save(self, body, n):
         if self.path == "/save/core":
             try:
                 obj = json.loads(body)
@@ -84,14 +133,16 @@ class H(BaseHTTPRequestHandler):
             except Exception:
                 return self._send(400, "invalid payload", "text/plain")
             OUTDIR.mkdir(parents=True, exist_ok=True)
-            (OUTDIR / "core.json").write_text(json.dumps(obj), encoding="utf-8")
+            atomic_write(OUTDIR / "core.json", json.dumps(obj).encode("utf-8"))
+            with LOCK:
+                BUILD["token"] = None                # the core file is written last: build finished
             return self._send(200, json.dumps({"ok": True, "bytes": n}), "application/json")
         m = re.fullmatch(r"/save/fig/([a-z0-9]+)", self.path)
         if m and ID_RE.match(m.group(1)):
             if len(body) < 12 + 16:                  # iv + GCM tag at least
                 return self._send(400, "too short", "text/plain")
             FIG.mkdir(parents=True, exist_ok=True)
-            (FIG / (m.group(1) + ".bin")).write_bytes(body)
+            atomic_write(FIG / (m.group(1) + ".bin"), body)
             return self._send(200, "ok", "text/plain")
         if self.path == "/save/prune":              # remove figures no longer in the content
             keep = set(fig_ids())
@@ -103,7 +154,7 @@ class H(BaseHTTPRequestHandler):
 
     def log_message(self, fmt, *args):
         first = str(args[0]) if args else ""
-        if "/plain/fig/" in first or "/save/fig/" in first:
+        if ("/plain/fig/" in first or "/save/fig/" in first) and len(args) > 1 and str(args[1]) == "200":
             return
         sys.stderr.write("[build] " + (fmt % args) + "\n")
 
