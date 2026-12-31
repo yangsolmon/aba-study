@@ -689,7 +689,7 @@ VIEWS.tbch=n=>{const c=TBK().chapters.find(x=>x.n===+n);if(!c)return goto('textb
   const refs=tbChRefs(c);const notes=TBK().notes.filter(x=>x.chapters.includes(c.n));
   const pages=[];for(let p=c.start;p<=c.end;p++){const pg=TBK().pages[p];if(!pg)continue;const rs=tbPageRefs(p);pages.push([p,rs.length,pg.marks.length])}
   main.innerHTML=`<div class="card"><h3>${c.n}장 ${esc(c.title)}</h3><div class="small muted">${c.part}부 ${esc(c.part_title)} · p.${c.start}–${c.end} · 출제 문항 ${refs.length}</div>
-   <div class="btns" style="margin-top:12px"><button class="btn pri" data-tb="${c.start}">읽기 시작</button>${(TBK().veasy||{})[c.n]?`<button class="btn pri" data-vz="${c.n}">아주 쉬운 해설</button>`:''}${(TBK().easy||{})[c.n]?`<button class="btn pri" data-ez="${c.n}" style="background:var(--green);border-color:var(--green)">쉬운 해설</button>`:''}${notes.map(x=>`<button class="btn" data-nt="${x.id}">요약 노트${notes.length>1?' '+x.id.slice(-1).replace(/\d/,''):''}</button>`).join('')}${refs.length?`<button class="btn" id="chq">이 장 문제 ${refs.length} 풀기</button>`:''}</div></div>
+   <div class="btns" style="margin-top:12px"><button class="btn pri" data-tb="${c.start}">읽기 시작</button>${(TBK().veasy||{})[c.n]?`<button class="btn pri" data-vz="${c.n}">아주 쉬운 해설</button>`:''}${(TBK().easy||{})[c.n]?`<button class="btn pri" data-ez="${c.n}" style="background:var(--green);border-color:var(--green)">쉬운 해설</button>`:''}${notes.map(x=>`<button class="btn" data-nt="${x.id}">요약 노트${notes.length>1?' '+x.id.slice(-1).replace(/\d/,''):''}</button>`).join('')}${refs.length?`<button class="btn" id="chq">이 장 문제 ${refs.length} 풀기</button>`:''}${ytBtn(c.n)}</div></div>
    <div class="sec-t">쪽 고르기 · 숫자는 그 쪽에서 나온 문항 수</div>
    <div class="dots" style="grid-template-columns:repeat(auto-fill,minmax(58px,1fr))">${pages.map(([p,k])=>`<button data-tb="${p}" class="${REC.tbr[p]?'a':''}" style="height:44px;${k?'border-color:var(--red)':''}">${p}${k?`<br><small style="color:var(--red)">●${k}</small>`:''}</button>`).join('')}</div>`;
   main.querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>goto('tb/'+b.dataset.tb));
@@ -717,7 +717,7 @@ VIEWS.tb=p=>{p=+p;const T=TBK();const pg=T&&T.pages[p];if(!pg)return goto('textb
      ${pg.marks.map(m=>tbGroups(m.g)).join('<hr class="tbhr">')}
      ${allRefs.length>1?`<button class="btn pri" style="width:100%;margin-top:10px" data-refs="${allRefs.join(',')}" data-nm="교과서 p.${p} 문항">이 쪽 문항 모두 풀기 (${allRefs.length})</button>`:''}</div>`
    :`<div class="small muted" style="margin:12px 4px">이 쪽에서는 출제된 문항이 없습니다.</div>`}
-   <div class="btns" style="margin-top:4px"><button class="btn" data-ch="${c.n}">${c.n}장 목차</button>${(T.veasy||{})[c.n]?`<button class="btn" data-vz="${c.n}">${c.n}장 아주 쉬운 해설</button>`:''}${(T.easy||{})[c.n]?`<button class="btn" data-ez="${c.n}">${c.n}장 쉬운 해설</button>`:''}${notes.map(x=>`<button class="btn" data-nt="${x.id}">요약 노트</button>`).join('')}</div>`;
+   <div class="btns" style="margin-top:4px"><button class="btn" data-ch="${c.n}">${c.n}장 목차</button>${(T.veasy||{})[c.n]?`<button class="btn" data-vz="${c.n}">${c.n}장 아주 쉬운 해설</button>`:''}${(T.easy||{})[c.n]?`<button class="btn" data-ez="${c.n}">${c.n}장 쉬운 해설</button>`:''}${notes.map(x=>`<button class="btn" data-nt="${x.id}">요약 노트</button>`).join('')}${ytBtn(c.n)}</div>`;
   pp.onclick=()=>tbStep(-1);np.onclick=()=>tbStep(1);
   main.querySelector('.gls')?.addEventListener('toggle',e=>{REC.glsOff=e.target.open?0:1;saveRec()});
   zm.onclick=()=>{TBZ=TBZ>1?1:2;route()};
@@ -746,12 +746,15 @@ function mdLite(md){
     else if(/^#{3,}\s/.test(l))out.push('<h4>'+inline(l.replace(/^#+\s/,''))+'</h4>');
     else if(l.trim())out.push('<p>'+inline(l)+'</p>')}
   if(ul)out.push('</ul>');return out.join('')}
+// ChapterCast "Applied Behavior Analysis | Cooper 3rd Edition" playlist: one video per chapter
+const YT_LIST="PLXX8Ix3cr3QZfTdZwnzXlYA9A8nDUV8UQ",YT={1:"_kb2EY_ZU-4",2:"QdYmT5ybZ4g",3:"a-C2b96iTLs",4:"P3FJ-ToOaZM",5:"KWE4wGi3jkE",6:"u0EBbWDN0-Q",7:"hAdMMoyhcfE",8:"rOBMC9zTq2Q",9:"bOJnHX_A-7M",10:"9mSaEF6Bpfo",11:"WPeMunSUYpY",12:"DTl3W0j3xsw",13:"qudH6P4abEA",14:"KLi3P2Z3VD4",15:"sP5zFTszh9c",16:"19bSYk46kRc",17:"M7BaCHRh3Dk",18:"CqrpMkCcj6w",19:"c2szw3YUhxw",20:"qhDWgDGkG54",21:"WLZMwnt_n7s",22:"-lcxroksmYc",23:"JrR_9Q7wVMs",24:"eCC_RqmwVn8",25:"lAKZ5jZkbl0",26:"hL3XepzMj8M",27:"1YC3yRdh-Oo",28:"kOfhgxH3wY0",29:"11d-nfQDnnM",30:"vap68pVQR3E",31:"GiAmF6rdRGA"};
+const ytBtn=n=>YT[n]?`<a class="btn" href="https://www.youtube.com/watch?v=${YT[n]}&list=${YT_LIST}" target="_blank" rel="noopener">▶ ${n}장 영상 강의</a>`:'';
 function ezView(n,kind){const T=TBK();const h=T&&(T[kind]||{})[+n];const c=T&&T.chapters.find(x=>x.n===+n);if(!h||!c)return goto('textbook');
   const very=kind==='veasy',other=very?'easy':'veasy';
   setTitle(`${c.n}장 ${very?'아주 쉬운':'쉬운'} 해설`,'textbook');
   main.innerHTML=`<p class="intro">${very?`${c.n}장 ${esc(c.title)}을 중학생도 읽을 수 있게 아주 쉬운 말로 풀었습니다. 어려운 말 옆의 작은 글씨가 그 말의 뜻입니다.`:`${c.n}장 ${esc(c.title)}을 쉬운 말로 풀어 쓴 해설입니다. 시험 용어는 교과서 번역어 그대로입니다.`} 쪽 번호를 누르면 교과서 그 쪽으로 갑니다.</p>
    <div class="ez${very?' vz':''}">${h}</div>
-   <div class="btns" style="margin-top:16px"><button class="btn pri" data-tb="${c.start}">교과서 ${c.n}장 읽기</button>${(T[other]||{})[c.n]?`<button class="btn" id="oth">${very?'쉬운 해설':'아주 쉬운 해설'}</button>`:''}<button class="btn" data-ch="${c.n}">${c.n}장 목차</button></div>`;
+   <div class="btns" style="margin-top:16px"><button class="btn pri" data-tb="${c.start}">교과서 ${c.n}장 읽기</button>${(T[other]||{})[c.n]?`<button class="btn" id="oth">${very?'쉬운 해설':'아주 쉬운 해설'}</button>`:''}<button class="btn" data-ch="${c.n}">${c.n}장 목차</button>${ytBtn(c.n)}</div>`;
   main.querySelectorAll('[data-ezj]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.ezj)?.scrollIntoView({behavior:'smooth',block:'start'})});
   main.querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>goto('tb/'+b.dataset.tb));
   $('#oth')?.addEventListener('click',()=>goto((very?'tbeasy/':'tbveasy/')+c.n));
