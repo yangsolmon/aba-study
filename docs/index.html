@@ -834,13 +834,13 @@ function glsLayout(GL,GP,DD=[],EX=[]){
   const sp=$('#tbs');if(!sp)return;const pageEl=sp.querySelector('.tbpage'),cols={L:sp.querySelector('.glm.L'),R:sp.querySelector('.glm.R')};
   for(const s of ['L','R']){cols[s].innerHTML='';cols[s].style.minHeight=''}
   const pw=pageEl.clientWidth,ph=pageEl.clientHeight,gap=7;
-  sp.style.setProperty('--glfs',Math.max(7.5,pw/58*0.95).toFixed(2)+'px');
+  sp.style.setProperty('--glfs',Math.max(6.8,pw/77).toFixed(2)+'px');
   const top=6,vis=sp.clientHeight-6;let end=vis;
   const add=(side,html)=>{cols[side].insertAdjacentHTML('beforeend',html);return cols[side].lastElementChild};
   const H=o=>o.el.offsetHeight,sum=l=>l.reduce((a,o)=>a+H(o)+gap,0);
   const stack=l=>{let y=top;for(const o of l){o.y=Math.max(o.ay,y);y=o.y+H(o)+gap}let b=end;for(let i=l.length-1;i>=0;i--){const o=l[i];if(o.y+H(o)>b)o.y=b-H(o);b=o.y-gap}y=top;for(const o of l){o.y=Math.max(o.y,y);y=o.y+H(o)+gap}};
   const N={L:[],R:[]};for(const e of EX)N[e.side].push({...e,home:e.side,ay:e.y*ph-4,el:add(e.side,exHTML(e))});
-  const F=[1,.95,.9,.85],base=Math.max(7.5,pw/60);let fi=0;const setF=()=>sp.style.setProperty('--exfs',(base*F[fi]).toFixed(2)+'px');setF();
+  const F=[1,.95,.9,.85],base=Math.max(7.5,pw/69);let fi=0;const setF=()=>sp.style.setProperty('--exfs',(base*F[fi]).toFixed(2)+'px');setF();
   const over=s=>sum(N[s])>end-top;
   // a page that ends early: let the columns run on below it rather than shrink the letters
   if(over('L')||over('R'))end=Math.max(vis,ph-6);
