@@ -246,23 +246,34 @@ if os.path.isdir(TB):
             notes.append({"id": key, "topic": key[:3], "chapters": chs, "md": open(fn, encoding="utf-8-sig").read()})
     # plain-language chapter guides (PRIV/easy/chNN.html, written for this app): body of <main>, classes and anchors
     # prefixed so they cannot clash with the app's own CSS or its #hash routing
-    easy = {}
-    ez_dir = os.path.join(PRIV, "easy")
-    for fn in sorted(os.listdir(ez_dir)) if os.path.isdir(ez_dir) else []:
-        m = re.fullmatch(r"ch(\d+)\.html", fn)
-        if not m:
-            continue
-        h = open(os.path.join(ez_dir, fn), encoding="utf-8").read()
-        h = re.search(r"<main>(.*)</main>", h, re.S).group(1)
-        h = re.sub(r'class="([^"]+)"', lambda k: 'class="' + " ".join("ez-" + c for c in k.group(1).split()) + '"', h)
-        h = re.sub(r'id="(s\d+)"', r'id="ez-\1"', h)
-        h = re.sub(r'href="#(s\d+)"', r'href="javascript:void 0" data-ezj="ez-\1"', h)
-        h = re.sub(r'(<span class="ez-pg">)(.*?)(</span>)', lambda k: k.group(1) + re.sub(
-            r"p\.(\d{3})", r'<a href="#tb/\1" class="tbl">p.\1</a>', k.group(2)) + k.group(3), h)
-        easy[str(int(m.group(1)))] = h.strip()
+    def ez_load(sub):
+        res = {}
+        d = os.path.join(PRIV, sub)
+        for fn in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+            m = re.fullmatch(r"ch(\d+)\.html", fn)
+            if not m or (EZ_ALLOW is not None and str(int(m.group(1))) not in EZ_ALLOW.get(sub, ())): continue
+            h = open(os.path.join(d, fn), encoding="utf-8").read()
+            h = re.search(r"<main>(.*)</main>", h, re.S).group(1)
+            h = re.sub(r'class="([^"]+)"', lambda k: 'class="' + " ".join("ez-" + c for c in k.group(1).split()) + '"', h)
+            h = re.sub(r'id="(s\d+)"', r'id="ez-\1"', h)
+            h = re.sub(r'href="#(s\d+)"', r'href="javascript:void 0" data-ezj="ez-\1"', h)
+            h = re.sub(r'(<span class="ez-pg">)(.*?)(</span>)', lambda k: k.group(1) + re.sub(r"p\.(\d{3})", r'<a href="#tb/\1" class="tbl">p.\1</a>', k.group(2)) + k.group(3), h)
+            res[str(int(m.group(1)))] = h.strip()
+        return res
+    EZ_ALLOW = globals().get("EZ_ALLOW")   # optional {"easy": [...], "veasy": [...], "gloss": [...]} of chapters to include
+    easy = ez_load("easy")          # 쉬운 해설
+    veasy = ez_load("veasy")        # 아주 쉬운 해설 (middle-school level, inline <small class="gl"> glosses)
+    gloss = {}                      # per-page term glosses: PRIV/gloss/chNN.json = {"123": [["용어", "쉬운 뜻"], ...]}
+    gdir = os.path.join(PRIV, "gloss")
+    for fn in sorted(os.listdir(gdir)) if os.path.isdir(gdir) else []:
+        m = re.fullmatch(r"ch(\d+)\.json", fn)
+        if not m or (EZ_ALLOW is not None and str(int(m.group(1))) not in EZ_ALLOW.get("gloss", ())): continue
+        for pg, items in json.load(open(os.path.join(gdir, fn), encoding="utf-8")).items():
+            items = [[str(t).strip(), str(x).strip()] for t, x in items if str(t).strip() and str(x).strip()]
+            if items: gloss[str(int(pg))] = items
     out["textbook"] = {"title": "응용행동분석 (Cooper·Heron·Heward 3판 한국어판)", "chapters": chapters,
-                       "pages": pages, "notes": notes, "ref_pages": ref_pages, "easy": easy}
-    print("easy guides", sorted(easy, key=int))
+                       "pages": pages, "notes": notes, "ref_pages": ref_pages, "easy": easy, "veasy": veasy, "gloss": gloss}
+    print("easy guides", sorted(easy, key=int), "very easy", sorted(veasy, key=int), "gloss pages", len(gloss))
     print("textbook pages", len(pages), "with marks", sum(1 for v in pages.values() if v["marks"]), "notes", len(notes))
 out["figs"] = FIGS
 
