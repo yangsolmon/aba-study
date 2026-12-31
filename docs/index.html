@@ -178,6 +178,15 @@ mark{background:#ffe58a;color:inherit;border-radius:3px;padding:0 1px}
 .tbm.bm{background:linear-gradient(135deg,rgba(229,57,53,.16),rgba(37,99,235,.16));border-color:rgba(120,60,160,.8)}
 .tbg{margin:8px 0}.tbhr{border:0;border-top:1px dashed var(--line);margin:8px 0}
 a.tbl{color:var(--acc);font-weight:700;text-decoration:none;border-bottom:1px dotted var(--acc)}
+.relt{padding:9px 0;border-top:1px dashed var(--line,#334)}.relt:first-of-type{border-top:0}.relt>b{display:block;font-size:14px;margin-bottom:6px}
+.relr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.relc{font:600 12.5px/1 inherit;font-family:inherit;padding:7px 10px;border-radius:999px;border:1px solid currentColor;background:transparent;cursor:pointer;white-space:nowrap;min-height:30px}
+.relc.tb{color:var(--rc1)}.relc.ez{color:var(--rc2)}.relc.vz{color:var(--rc3)}.relc.lec{color:var(--rc4)}.relc.pod{color:var(--rc5)}.relc.drd{color:var(--rc6)}
+:root{--rc1:#2563eb;--rc2:#15803d;--rc3:#0f766e;--rc4:#c81e1e;--rc5:#7c3aed;--rc6:#a15c00}
+@media(prefers-color-scheme:dark){:root{--rc1:#8ab4ff;--rc2:#7ddc9a;--rc3:#6fd8cc;--rc4:#ff9a9a;--rc5:#c9a7ff;--rc6:#f2b866}}
+.ez .relbox{margin:4px 0 14px;font-size:13px}.ez .relbox:empty{display:none}
+#ytsum li{margin-bottom:10px}#ytsum .tmb{font:700 12px/1 inherit;font-family:inherit;color:#fff;background:#2563eb;border:0;border-radius:6px;padding:5px 7px;margin-right:5px;cursor:pointer}
+#ytsum li.now{outline:2px solid #2563eb;outline-offset:4px;border-radius:6px}#ytsum .relr{margin-top:6px}#ytsum .relr>small{flex-basis:100%;opacity:.75}
 #sheet{position:fixed;inset:0;z-index:25;background:rgba(8,12,18,.45);display:flex;align-items:flex-end}
 #sheet .sh{background:var(--panel);width:100%;max-height:70vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 16px)}
 .tblinks{margin-top:14px;font-size:.88rem}
@@ -718,12 +727,14 @@ VIEWS.tbch=n=>{const c=TBK().chapters.find(x=>x.n===+n);if(!c)return goto('textb
   const pages=[];for(let p=c.start;p<=c.end;p++){const pg=TBK().pages[p];if(!pg)continue;const rs=tbPageRefs(p);pages.push([p,rs.length,pg.marks.length])}
   main.innerHTML=`<div class="card"><h3>${c.n}장 ${esc(c.title)}</h3><div class="small muted">${c.part}부 ${esc(c.part_title)} · p.${c.start}–${c.end} · 출제 문항 ${refs.length}</div>
    <div class="btns" style="margin-top:12px"><button class="btn pri" data-tb="${c.start}">읽기 시작</button>${(TBK().veasy||{})[c.n]?`<button class="btn pri" data-vz="${c.n}">아주 쉬운 해설</button>`:''}${(TBK().easy||{})[c.n]?`<button class="btn pri" data-ez="${c.n}" style="background:var(--green);border-color:var(--green)">쉬운 해설</button>`:''}${notes.map(x=>`<button class="btn" data-nt="${x.id}">요약 노트${notes.length>1?' '+x.id.slice(-1).replace(/\d/,''):''}</button>`).join('')}${refs.length?`<button class="btn" id="chq">이 장 문제 ${refs.length} 풀기</button>`:''}${ytBtn(c.n)}</div></div>
+   <details class="card" id="relp" hidden><summary style="cursor:pointer;font-weight:700">내용별로 모아 보기 <span class="small muted">교과서·해설·영상·팟캐스트·Dr. D</span></summary><div class="relin" style="margin-top:8px"></div></details>
    <div class="sec-t">쪽 고르기 · 숫자는 그 쪽에서 나온 문항 수</div>
    <div class="dots" style="grid-template-columns:repeat(auto-fill,minmax(58px,1fr))">${pages.map(([p,k])=>`<button data-tb="${p}" class="${REC.tbr[p]?'a':''}" style="height:44px;${k?'border-color:var(--red)':''}">${p}${k?`<br><small style="color:var(--red)">●${k}</small>`:''}</button>`).join('')}</div>`;
   main.querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>goto('tb/'+b.dataset.tb));
   main.querySelectorAll('[data-nt]').forEach(b=>b.onclick=()=>goto('tbnotes/'+b.dataset.nt));
   main.querySelectorAll('[data-ez]').forEach(b=>b.onclick=()=>goto('tbeasy/'+b.dataset.ez));
   main.querySelectorAll('[data-vz]').forEach(b=>b.onclick=()=>goto('tbveasy/'+b.dataset.vz));
+  relFill('relp',relTopics(c.n),[]);
   $('#chq')?.addEventListener('click',()=>startQuiz(`${c.n}장 ${c.title} · 출제 문항`,refs))};
 
 let TBZ=1;
@@ -767,12 +778,14 @@ VIEWS.tb=p=>{p=+p;const T=TBK();const pg=T&&T.pages[p];if(!pg)return goto('textb
    ${show&&pg.marks.length?`<div class="tbleg muted"><span><i style="background:rgba(255,221,0,.6)"></i>원저 문항</span><span><i style="background:rgba(120,195,255,.6)"></i>응용모의 문항</span><span><i style="background:rgba(255,95,95,.6)"></i><b>둘 다 (더 중요)</b></span><span>● 그림·표 속 문항</span><span style="color:#d1203d">별 1개 1~2문항 · 2개 3~5문항 · 3개 6문항 이상</span><span>칠한 곳을 누르면 문항이 보여요</span></div>`:''}
    ${EX.length&&!glsSide&&glsOn?`<div class="exl">${EX.map(exHTML).join('')}</div>`:''}
    ${!glsSide&&glsOn?fnHTML(GL,'ph'):''}
+   <div class="card" id="relp" hidden style="margin-top:12px"><h3>같은 내용, 다른 자료로 보기</h3><p class="small muted" style="margin:0 0 4px">이 쪽 내용을 설명하는 해설·영상·팟캐스트·Dr. D 리뷰의 바로 그 부분으로 갑니다.</p><div class="relin"></div></div>
    ${pg.marks.length?`<div class="card" style="margin-top:12px"><h3>이 쪽에서 출제된 내용 <span class="muted small">${allRefs.length}문항</span></h3>
      <p class="small muted" style="margin:0 0 6px">표시를 누르면 그 부분의 문항만 보입니다. 번호를 누르면 바로 풀 수 있어요.</p>
      ${pg.marks.map(m=>tbGroups(m.g)).join('<hr class="tbhr">')}
      ${allRefs.length>1?`<button class="btn pri" style="width:100%;margin-top:10px" data-refs="${allRefs.join(',')}" data-nm="교과서 p.${p} 문항">이 쪽 문항 모두 풀기 (${allRefs.length})</button>`:''}</div>`
    :`<div class="small muted" style="margin:12px 4px">이 쪽에서는 출제된 문항이 없습니다.</div>`}
    <div class="btns" style="margin-top:4px"><button class="btn" data-ch="${c.n}">${c.n}장 목차</button>${(T.veasy||{})[c.n]?`<button class="btn" data-vz="${c.n}">${c.n}장 아주 쉬운 해설</button>`:''}${(T.easy||{})[c.n]?`<button class="btn" data-ez="${c.n}">${c.n}장 쉬운 해설</button>`:''}${notes.map(x=>`<button class="btn" data-nt="${x.id}">요약 노트</button>`).join('')}${ytBtn(c.n)}</div>`;
+  relFill('relp',relTopics(c.n).filter(x=>x.ps.has(p)),['tb']);
   pp.onclick=()=>tbStep(-1);np.onclick=()=>tbStep(1);
 
   zm.onclick=()=>{TBZ=TBZ>1?1:2;route()};
@@ -875,6 +888,37 @@ const POD_LIST="PLW3_XF5Afob4TtPg9YeCC_ru4KP4MbRA-",PODV={1:"j8C8xM3zG3I",2:"eDl
 const DRDV={1:"6zxI6pGwm2I",2:"MkEAycaXgZY",3:"HkSY1_2L_Is",4:"YzxUZD0quFM",5:"wc2BByzxq4k",6:"p-X1RbloQJo",7:"r7woi-x3hAg",8:"uKJqy8P3Qws",9:"6VYzxlclOsA",10:"WtW3Je2yrkE",11:"Qh2anXs3h8A",12:"zeNz6wjOu94",13:"MzZUTTqGDiI",14:"KlJiymfEtWA",15:"Ma8q6J4WnFE",16:"5ZCfRzLt__w",17:"k2w4yxLZEAA",18:"jXPt2Vnl0-A",19:"DwjZlWd_EVw",20:"_JrdLmYOe18",22:"hBwBN-xyLVc",23:"9uJGpvnPTtU",24:"ZCHkZUvPT8Q",25:"pD5O7-QYGWU",26:"EjpVTVMBlOU",27:"bLzKd0Pma6Q"};
 const ytBtn=n=>(YTV[n]?`<button class="btn" data-yt="${n}">▶ ${n}장 영상 강의</button>`:'')+(PODV[n]?`<button class="btn" data-pod="${n}">🎧 ${n}장 팟캐스트</button>`:'')+(DRDV[n]?`<button class="btn" data-drd="${n}">🎓 ${n}장 Dr. D 리뷰</button>`:'');
 let MEDIA=null;async function mediaSum(){if(MEDIA)return MEDIA;try{MEDIA=await (await fetch('media.json',{cache:'no-cache'})).json()}catch(e){MEDIA={}}return MEDIA}
+// ---- links between the same explanation in the textbook, guides, lectures, podcasts and Dr. D ----
+// media.json "map": for each summary item the topic numbers (= h2 numbers of the easy guide); "ve": very-easy h2 -> easy h2
+const relTop={},MK={lec:['▶','영상'],pod:['🎧','팟캐스트'],drd:['🎓','Dr. D']};let RELI=null;
+const relSec=t=>t.split(':').reduce((a,b)=>a*60+(+b||0),0);
+function relTopics(n){if(relTop[n])return relTop[n];const h=((TBK()||{}).easy||{})[n]||'',o=[];
+  for(const m of h.matchAll(/<h2 id="ez-s(\d+)">([\s\S]*?)<\/h2>/g)){const pg=(m[2].match(/<span class="ez-pg">([\s\S]*)/)||[])[1];if(!pg)continue;
+    const tx=pg.replace(/<[^>]+>/g,''),ps=new Set();for(const q of tx.matchAll(/(\d{3})(?:\s*[–-]\s*(\d{3}))?/g))for(let p=+q[1];p<=+(q[2]||q[1]);p++)ps.add(p);
+    if(ps.size)o.push({n:+n,i:+m[1],t:m[2].replace(/<span class="ez-(?:no|pg)">[\s\S]*?<\/span>/g,'').replace(/<[^>]+>/g,'').trim(),ps,p:+tx.match(/\d{3}/)[0]})}
+  return relTop[n]=o}
+async function relLoad(){const m=await mediaSum();if(RELI||!m.map)return RELI;const I={};
+  for(const k of ['lec','pod','drd'])for(const n in m.map[k]||{}){const ts=[...((m[k]||{})[n]||'').split('교과서와 연결')[0].matchAll(/<li>\s*<small>(.*?)<\/small>/g)].map(x=>x[1]);
+    m.map[k][n].forEach((a,j)=>a.forEach(x=>{const key=String(x).includes(':')?x:n+':'+x;((I[key]=I[key]||{})[k]=I[key][k]||[]).push({n:+n,j,t:ts[j]})}))}
+  I.ve={};for(const n in m.map.ve||{})for(const v in m.map.ve[n]){const key=n+':'+m.map.ve[n][v];(I.ve[key]=I.ve[key]||[]).push(+v)}
+  I.vr=m.map.ve||{};return RELI=I}
+function relChips(n,i,skip=[]){const T=relTopics(n).find(x=>x.i===+i);if(!T||!RELI)return '';const key=n+':'+i,R=RELI[key]||{},o=[];
+  const c=(cl,go,tx)=>o.push(`<button class="relc ${cl}" data-rel="${go}">${tx}</button>`);
+  if(!skip.includes('tb'))c('tb','tb:'+T.p,`📖 교과서 p.${T.p}`);
+  if(!skip.includes('easy'))c('ez',`easy:${n}:${i}`,'📗 쉬운 해설');
+  if(!skip.includes('veasy')&&(RELI.ve[key]||[]).length)c('vz',`veasy:${n}:${RELI.ve[key][0]}`,'🌱 아주 쉬운 해설');
+  for(const k of ['lec','pod','drd'])if(!skip.includes(k))[...(R[k]||[])].sort((a,b)=>(a.n!==+n)-(b.n!==+n)||a.n-b.n||a.j-b.j).slice(0,3).forEach(x=>c(k,`${k}:${x.n}:${relSec(x.t)}:${x.j}`,`${MK[k][0]} ${x.n!==+n?x.n+'장 ':''}${MK[k][1]} ${x.t}`));
+  return o.join('')}
+const relRow=(T,skip)=>`<div class="relt"><b>${esc(T.t.replace(/&gt;/g,'>').replace(/&lt;/g,'<').replace(/&amp;/g,'&'))}</b><div class="relr">${relChips(T.n,T.i,skip)}</div></div>`;
+function relFill(id,list,skip){relLoad().then(()=>{const e=document.getElementById(id);if(!e||!RELI||!list.length)return;e.hidden=false;e.querySelector('.relin').innerHTML=list.map(T=>relRow(T,skip)).join('')})}
+function relEz(root,n,kind){relLoad().then(()=>{if(!RELI||!root.isConnected)return;root.querySelectorAll('h2[id^="ez-s"]').forEach(h=>{const v=+h.id.slice(4),i=kind==='veasy'?(RELI.vr[n]||{})[v]:v;const x=i&&relChips(n,i,[kind]);if(!x)return;
+  const d=document.createElement('div');d.className='relbox relr';d.innerHTML=x;h.after(d)});relJump()})}
+function relJump(){const j=window.__relJ;if(!j)return;const e=document.getElementById(j);if(!e)return;window.__relJ=null;requestAnimationFrame(()=>scrollTo(0,e.getBoundingClientRect().top+scrollY-(document.querySelector(".ttsbar")?.offsetHeight||0)-72))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rel]');if(!b)return;e.preventDefault();e.stopPropagation();const [k,n,x,j]=b.dataset.rel.split(':');
+  if(k==='seek')return window.__ytSeek&&window.__ytSeek(+n);
+  if(MK[k])return ytPlay(+n,k,+x,+j);
+  $('#sheet')?.remove();ttsStop?.();if(k==='tb')return goto('tb/'+n);
+  window.__relJ='ez-s'+x;const h=(k==='easy'?'tbeasy/':'tbveasy/')+n;if(location.hash==='#'+h)relJump();else goto(h)});
 // play inside the app: captions on, Korean preferred (YouTube falls back to the original language if it has no Korean track)
 // YouTube player: captions on, switched to Korean (YouTube auto-translation when the video has no Korean track)
 let ytApi=null;
@@ -893,7 +937,7 @@ function ytKo(p,st){try{
     else p.setOption('captions','track',{languageCode:'en',kind:'asr',translationLanguage:ko2})}
   p.setOption('captions','fontSize',1);
   }catch(e){}return false}
-function ytPlay(n,kind){kind=kind||'lec';const VID={pod:PODV,drd:DRDV}[kind]||YTV,LIST={pod:POD_LIST,drd:''}[kind]??YT_LIST,LBL={pod:'팟캐스트',drd:'Dr. D 리뷰'}[kind]||'영상 강의';$('#sheet')?.remove();ttsStop?.();const s=document.createElement('div');s.id='sheet';
+function ytPlay(n,kind,at,hit){kind=kind||'lec';at=at||0;const VID={pod:PODV,drd:DRDV}[kind]||YTV,LIST={pod:POD_LIST,drd:''}[kind]??YT_LIST,LBL={pod:'팟캐스트',drd:'Dr. D 리뷰'}[kind]||'영상 강의';$('#sheet')?.remove();ttsStop?.();const s=document.createElement('div');s.id='sheet';
   const q=`cc_load_policy=1&cc_lang_pref=ko&hl=ko&rel=0&playsinline=1${LIST?'&list='+LIST:''}`;
   s.innerHTML=`<div class="sh"><div class="row" style="justify-content:space-between"><b>${n}장 ${LBL}</b><button class="btn" id="shx">닫기</button></div>
    <div style="position:relative;aspect-ratio:16/9;margin-top:10px;background:#000;border-radius:10px;overflow:hidden"><div id="ytp" style="position:absolute;inset:0;width:100%;height:100%"></div></div>
@@ -901,14 +945,17 @@ function ytPlay(n,kind){kind=kind||'lec';const VID={pod:PODV,drd:DRDV}[kind]||YT
    <p class="small muted" style="margin:4px 2px 0">한국어 자막은 YouTube 자동 번역입니다. 화면 속 영어 글자는 영상에 그려져 있어 바꿀 수 없습니다. 음성은 원래 영어입니다. YouTube가 한국어 음성(자동 더빙)을 제공하는 영상이면 ⚙ → 오디오 트랙 → 한국어로 바꿀 수 있습니다.</p>
    <div id="ytsum" class="small" style="margin-top:10px"></div><a class="btn" style="width:100%;margin-top:8px" href="https://www.youtube.com/watch?v=${VID[n]}${LIST?'&list='+LIST:''}" target="_blank" rel="noopener">YouTube 앱에서 열기</a></div>`;
   s.onclick=e=>{if(e.target===s)s.remove()};document.body.appendChild(s);shx.onclick=()=>s.remove();
-  mediaSum().then(m=>{const x=(m[kind]||{})[n],el=document.getElementById('ytsum');if(el&&x)el.innerHTML=`<details open style="border:1px solid var(--line,#334);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;font-weight:600">📝 한국어 내용 정리</summary>${x}</details>`});
+  mediaSum().then(m=>{const x=(m[kind]||{})[n],el=document.getElementById('ytsum');if(!el||!x)return;el.innerHTML=`<details open style="border:1px solid var(--line,#334);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;font-weight:600">📝 한국어 내용 정리</summary><p class="muted" style="margin:6px 0">파란 시각을 누르면 그 부분부터 재생하고, 아래 단추는 같은 내용을 다룬 다른 자료로 갑니다.</p>${x}</details>`;
+    relLoad().then(()=>{const M=((m.map||{})[kind]||{})[n]||[];(el.querySelector('ul')||el).querySelectorAll('li').forEach((li,j)=>{const t=li.querySelector('small');if(!t)return;if(j===hit)li.classList.add('now');
+      const b=document.createElement('button');b.className='tmb';b.dataset.rel='seek:'+relSec(t.textContent);b.textContent='▶ '+t.textContent;t.replaceWith(b);
+      (RELI?M[j]||[]:[]).forEach(k=>{const [cn,ci]=String(k).includes(':')?k.split(':'):[n,k];const T=relTopics(cn).find(z=>z.i===+ci);if(!T)return;const d=document.createElement('div');d.className='relr';d.innerHTML=`<small>${+cn!==n?cn+'장 ':''}${T.t}</small>`+relChips(cn,ci,[kind]);li.append(d)})})})});
   const st=t=>{const e=document.getElementById('ytst');if(e)e.textContent=t};
-  const plain=()=>{const box=document.getElementById('ytp');if(box)box.innerHTML=`<iframe src="https://www.youtube.com/embed/${VID[n]}?${q}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;st('자막이 한국어가 아니면 ⚙ → 자막 → 자동 번역 → 한국어를 고르세요.')};
+  const plain=()=>{window.__ytSeek=t=>{at=t;plain()};const box=document.getElementById('ytp');if(box&&box.tagName==='IFRAME')return void(box.src=`https://www.youtube.com/embed/${VID[n]}?${q}&start=${at}&autoplay=1`);if(box)box.innerHTML=`<iframe src="https://www.youtube.com/embed/${VID[n]}?${q}${at?`&start=${at}&autoplay=1`:''}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;st('자막이 한국어가 아니면 ⚙ → 자막 → 자동 번역 → 한국어를 고르세요.')};
   ytLoadApi().then(()=>{if(!document.getElementById('ytp'))return;let tries=0,done=false;
     const p=new YT.Player('ytp',{width:'100%',height:'100%',videoId:VID[n],
       host:'https://www.youtube.com',
-      playerVars:{cc_load_policy:1,cc_lang_pref:'ko',hl:'ko',rel:0,playsinline:1,...(LIST?{list:LIST,listType:'playlist'}:{}),origin:location.origin},
-      events:{onReady:()=>{try{p.loadModule('captions')}catch(e){}},
+      playerVars:{cc_load_policy:1,cc_lang_pref:'ko',hl:'ko',rel:0,playsinline:1,...(at?{start:at,autoplay:1}:{}),...(LIST?{list:LIST,listType:'playlist'}:{}),origin:location.origin},
+      events:{onReady:()=>{try{p.loadModule('captions')}catch(e){}window.__ytSeek=t=>{p.seekTo(t,true);p.playVideo();s.querySelector('.sh').scrollTo({top:0,behavior:'smooth'})};if(at){p.seekTo(at,true);p.playVideo()}},
         onApiChange:()=>{if(!done)done=ytKo(p,st)},
         onStateChange:ev=>{if(ev.data===1&&!done){const t=setInterval(()=>{if(!document.getElementById('ytp')||done||++tries>12){clearInterval(t);if(!done&&tries>12)st('자막이 한국어가 아니면 ⚙ → 자막 → 자동 번역 → 한국어를 고르세요.');return}
           try{p.loadModule('captions')}catch(e){}done=ytKo(p,st)},800)}}}});
@@ -959,7 +1006,7 @@ function ezView(n,kind){const T=TBK();const h=T&&(T[kind]||{})[+n];const c=T&&T.
   main.querySelectorAll('[data-ezj]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.ezj)?.scrollIntoView({behavior:'smooth',block:'start'})});
   main.querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>goto('tb/'+b.dataset.tb));
   $('#oth')?.addEventListener('click',()=>goto((very?'tbeasy/':'tbveasy/')+c.n));
-  ttsWire($('#ezroot'));
+  ttsWire($('#ezroot'));relEz($('#ezroot'),c.n,kind);
   main.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>goto('tbch/'+b.dataset.ch))}
 VIEWS.tbeasy=n=>ezView(n,'easy');
 VIEWS.tbveasy=n=>ezView(n,'veasy');
