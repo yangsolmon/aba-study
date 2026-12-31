@@ -246,6 +246,7 @@ const IC={
  shuffle:'<path d="M3 6h3.5c4 0 4.5 12 9 12H21"/><path d="M3 18h3.5c1.6 0 2.6-1.8 3.4-4"/><path d="M14 6h7"/><path d="m18 3 3 3-3 3"/><path d="m18 15 3 3-3 3"/>',
  sparkle:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="m6 6 2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
  redo:'<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/>',
+ resume:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/>',
  flag:'<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
  layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
@@ -382,7 +383,9 @@ VIEWS.home=()=>{setTitle('ABA 학습','home');
   <label class="search">${svg('search')}<input id="sq" placeholder="문제·해설·요약 검색 (예: 부적강화)" enterkeyhint="search"></label>
   ${REC.hint?'':`<div class="hint" style="margin-top:14px"><button class="x" id="hx">닫기</button><h3>처음이라면 이렇게</h3><ol>
    <li><b>주제</b>에서 핵심 정리를 읽고</li><li>그 주제의 <b>흐름도·대비표</b>로 판별 기준을 세운 뒤</li><li><b>문제</b>를 풀고, 틀린 것은 <b>오답 다시 풀기</b>로 반복하세요.</li></ol></div>`}
-  ${last&&last.refs?`<div class="sec-t">이어서 풀기</div>${row(svg('redo'),esc(last.title),`${last.i+1} / ${last.refs.length}번째 문항부터`,'id="resume"',bar(last.i,last.refs.length,'var(--acc)'))}`:''}
+  ${(last&&last.refs)||(D.textbook&&REC.tbLast)?`<div class="sec-t">이어서 하기</div><div class="list">
+   ${last&&last.refs?row(svg('resume'),'이어서 풀기 · '+esc(last.title),`${last.i+1} / ${last.refs.length}번째 문항부터`,'id="resume"',bar(last.i,last.refs.length,'var(--acc)')):''}
+   ${D.textbook&&REC.tbLast?row(svg('book'),'이어서 읽기 · 교과서',`p.${REC.tbLast}부터`,'data-go="tb/'+REC.tbLast+'"'):''}</div>`:''}
   <div class="sec-t">바로 시작</div>
   <div class="grid two">
    ${tile('shuffle','var(--c-prac)','랜덤 20문항','원저 + 응용모의 섞어서','data-q="rand20"')}
@@ -390,13 +393,7 @@ VIEWS.home=()=>{setTitle('ABA 학습','home');
    ${tile('redo','var(--red)','오답 다시 풀기',wrong.length+'문항','data-q="wrong"')}
    ${tile('star','var(--c-rec)','북마크',bm.length+'문항','data-q="bm"')}
   </div>
-  <div class="sec-t">공부하기</div>
-  <div class="list">
-   ${D.textbook?row(svg('book'),'교과서 읽기',REC.tbLast?`이어 읽기: p.${REC.tbLast}`:'31장 · 출제된 부분 표시 · 쪽마다 관련 문항','data-go="'+(REC.tbLast?'tb/'+REC.tbLast:'textbook')+'"'):''}
-   ${row(svg('layers'),'주제별 학습','18개 주제 · 핵심 정리 → 흐름도 → 대비표 → 문제','data-go="topics"')}
-   ${row(svg('pen'),'문제 풀기','원저 1,000 · 응용모의고사 1,000 · 랜덤조합 그림해설 10세트','data-go="practice"')}
-   ${row(svg('compass'),'풀이 전략','유형별 풀이법 · 판별 흐름도 · 개념 대비표 · O/X','data-go="strategy"')}
-  </div>`;
+`;
   sq.onkeydown=e=>{if(e.key==='Enter'&&sq.value.trim())goto('search/'+encodeURIComponent(sq.value.trim()))};
   $('#hx')?.addEventListener('click',()=>{REC.hint=1;saveRec();route()});
   $('#resume')?.addEventListener('click',()=>{SESSION={...last,answers:last.answers||{}};goto('quiz')});
