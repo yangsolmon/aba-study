@@ -21,10 +21,13 @@ meter,progress{width:100%}
 <label>비밀번호<input type="password" id="p1" autocomplete="new-password" required minlength="8"></label>
 <meter id="m" min="0" max="4" value="0"></meter>
 <label>비밀번호 확인<input type="password" id="p2" autocomplete="new-password" required></label>
+<label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted)"><input type="checkbox" id="auto" checked style="width:auto;margin-top:3px"><span><b>자동 암호화</b>: 이 탭을 열어 두는 동안 열쇠를 기억했다가, 원본이 바뀌면 알아서 다시 암호화합니다. 열쇠는 꺼낼 수 없는 형태로 이 탭의 메모리에만 있고, 탭을 닫거나 새로 고치면 사라집니다.</span></label>
 <button type="submit" id="b">암호화해서 저장</button>
 </form>
 <progress id="pg" max="1" value="0" hidden></progress>
 <div id="msg"></div>
+<div id="st" style="margin-top:10px;font-size:13px;color:var(--muted)"></div>
+<button type="button" id="forget" hidden style="background:var(--red)">열쇠 잊기 (자동 암호화 끄기)</button>
 </div>
 <script>
 const ITER=600000;
@@ -33,23 +36,36 @@ function score(p){let s=0;if(p.length>=12)s++;if(p.length>=16)s++;if(/[A-Za-z]/.
 p1.oninput=()=>m.value=score(p1.value);
 async function enc(key,bytes){const iv=crypto.getRandomValues(new Uint8Array(12));
  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes));const out=new Uint8Array(12+ct.length);out.set(iv);out.set(ct,12);return out}
-let TOKEN='';
+let TOKEN='',KEEP=null,BUSY=false;
+const now=()=>new Date().toLocaleTimeString('ko-KR',{hour12:false});
 f.onsubmit=async e=>{e.preventDefault();msg.className='';
  if(p1.value!==p2.value){msg.className='bad';msg.textContent='두 비밀번호가 다릅니다.';return}
  if(p1.value.length<8){msg.className='bad';msg.textContent='8자 이상으로 정하세요.';return}
- b.disabled=true;TOKEN='';msg.textContent='원본을 불러오는 중…';
+ b.disabled=true;msg.textContent='열쇠를 만드는 중… (몇 초 걸립니다)';
+ const salt=crypto.getRandomValues(new Uint8Array(16));
+ const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(p1.value),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:ITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt']);
+ p1.value='';p2.value='';m.value=0;
+ const ok=await build(key,salt,false);
+ if(ok&&auto.checked){KEEP={key,salt};f.hidden=true;forget.hidden=false;st.textContent='자동 암호화 켜짐 · 마지막 암호화 '+now()+' · 원본 변경을 기다리는 중'}
+ b.disabled=false};
+forget.onclick=()=>{KEEP=null;f.hidden=false;forget.hidden=true;st.textContent='자동 암호화 꺼짐. 열쇠를 잊었습니다.'};
+setInterval(async()=>{if(!KEEP||BUSY)return;
+ try{const v=await (await fetch('/plain/version',{cache:'no-store'})).json();
+  if(v.src&&v.src!==v.built){st.textContent='원본이 바뀌어 자동 암호화 중… ('+now()+')';
+   const ok=await build(KEEP.key,KEEP.salt,true);
+   st.textContent=ok?'자동 암호화 켜짐 · 마지막 암호화 '+now()+' · 원본 변경을 기다리는 중':'자동 암호화 실패 ('+now()+'). 20초 뒤 다시 시도합니다.'}}
+ catch(e){st.textContent='서버에 연결할 수 없습니다 ('+now()+'). 계속 기다립니다.'}},20000);
+async function build(key,salt,onlyMissing){if(BUSY)return false;BUSY=true;msg.className='';TOKEN='';msg.textContent='원본을 불러오는 중…';let OK=false;
  try{
   // one build at a time: the server refuses a second window
   const bg=await fetch('/save/begin',{method:'POST',body:'x'});
   if(!bg.ok)throw new Error(await bg.text());
   TOKEN=await bg.text();const H=t=>({'Content-Type':t,'X-Build':TOKEN});
-  const plain=new Uint8Array(await (await fetch('/plain/core',{cache:'no-store'})).arrayBuffer());
-  msg.textContent='열쇠를 만드는 중… (몇 초 걸립니다)';
-  const salt=crypto.getRandomValues(new Uint8Array(16));
-  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(p1.value),'PBKDF2',false,['deriveKey']);
-  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:ITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt']);
-  p1.value='';p2.value='';m.value=0;
-  const ids=await (await fetch('/plain/figlist',{cache:'no-store'})).json();
+  const pc=await fetch('/plain/core',{cache:'no-store'});const SRC=pc.headers.get('X-Src')||'';
+  const plain=new Uint8Array(await pc.arrayBuffer());
+  // auto mode keeps the same key and salt, so figures already encrypted with it stay valid
+  const ids=await (await fetch(onlyMissing?'/plain/figmissing':'/plain/figlist',{cache:'no-store'})).json();
   pg.hidden=false;pg.max=ids.length;let done=0;
   // figures first; the core file last, so the app never sees a new core with old figures
   const failed=[];let fatal=null;
@@ -75,11 +91,11 @@ f.onsubmit=async e=>{e.preventDefault();msg.className='';
   msg.textContent='본문 암호화 중…';
   const blob=await enc(key,plain);
   const body=JSON.stringify({v:2,kdf:'PBKDF2-SHA256',iter:ITER,salt:b64(salt),iv:b64(blob.subarray(0,12)),ct:b64(blob.subarray(12))});
-  const r=await fetch('/save/core',{method:'POST',headers:H('application/json'),body});
+  const r=await fetch('/save/core',{method:'POST',headers:{...H('application/json'),'X-Src':SRC},body});
   if(!r.ok)throw new Error(await r.text());
-  msg.className='ok';msg.textContent='완료. 본문 '+(body.length/1024/1024).toFixed(2)+' MB와 그림 '+done+'개를 암호화해 docs/에 저장했습니다'+(pr.removed?' (안 쓰는 그림 '+pr.removed+'개 정리)':'')+'.\n이제 이 창을 닫아도 됩니다.';
+  msg.className='ok';msg.textContent='완료. 본문 '+(body.length/1024/1024).toFixed(2)+' MB와 그림 '+done+'개를 암호화해 docs/에 저장했습니다'+(pr.removed?' (안 쓰는 그림 '+pr.removed+'개 정리)':'')+'.\n'+(auto.checked?'자동 암호화를 켜 두려면 이 탭을 열어 두세요.':'이제 이 창을 닫아도 됩니다.');OK=true;
  }catch(err){msg.className='bad';msg.textContent='실패: '+err.message;
   if(TOKEN)fetch('/save/abort',{method:'POST',headers:{'X-Build':TOKEN},body:String(err.message).slice(0,500)}).catch(()=>{})}
- b.disabled=false};
+ BUSY=false;return OK}
 </script>
 </body></html>

@@ -33,7 +33,7 @@ ID_RE = re.compile(r"^[a-z][0-9a-f]{14}$")
 
 
 LOCK = threading.Lock()
-BUILD = {"token": None, "seen": 0.0}
+BUILD = {"token": None, "seen": 0.0, "built_src": None}
 
 
 def atomic_write(path, data):
@@ -50,6 +50,12 @@ def atomic_write(path, data):
     raise PermissionError(f"could not replace {path.name}")
 
 
+def src_version():
+    """short hash of the plaintext content, so the build page can tell when it changed"""
+    import hashlib
+    return hashlib.sha256((PRIV / "content.json").read_bytes()).hexdigest()[:16]
+
+
 def fig_ids():
     return sorted(json.loads((PRIV / "content.json").read_text(encoding="utf-8"))["figs"])
 
@@ -62,6 +68,8 @@ class H(BaseHTTPRequestHandler):
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
+        if getattr(self, "_src", None):
+            self.send_header("X-Src", self._src)
         self.end_headers()
         self.wfile.write(body)
 
@@ -70,7 +78,14 @@ class H(BaseHTTPRequestHandler):
         if p in ("/", "/build"):
             return self._send(200, (ROOT / "tools" / "build.html").read_text(encoding="utf-8"), "text/html; charset=utf-8")
         if p == "/plain/core":                      # gzip of content.json, encrypted by the browser
-            return self._send(200, gzip.compress((PRIV / "content.json").read_bytes(), 9), "application/octet-stream")
+            raw = (PRIV / "content.json").read_bytes()
+            import hashlib
+            self._src = hashlib.sha256(raw).hexdigest()[:16]
+            return self._send(200, gzip.compress(raw, 9), "application/octet-stream")
+        if p == "/plain/version":                   # auto mode polls this: rebuild when src != built
+            return self._send(200, json.dumps({"src": src_version(), "built": BUILD["built_src"]}), "application/json")
+        if p == "/plain/figmissing":                # auto mode: only figures without an encrypted file yet
+            return self._send(200, json.dumps([i for i in fig_ids() if not (FIG / (i + ".bin")).is_file()]), "application/json")
         if p == "/plain/figlist":
             return self._send(200, json.dumps(fig_ids()), "application/json")
         m = re.fullmatch(r"/plain/fig/([a-z0-9]+)", p)
@@ -136,6 +151,8 @@ class H(BaseHTTPRequestHandler):
             atomic_write(OUTDIR / "core.json", json.dumps(obj).encode("utf-8"))
             with LOCK:
                 BUILD["token"] = None                # the core file is written last: build finished
+                src = self.headers.get("X-Src", "")
+                BUILD["built_src"] = src if re.fullmatch(r"[0-9a-f]{16}", src) else None
             return self._send(200, json.dumps({"ok": True, "bytes": n}), "application/json")
         m = re.fullmatch(r"/save/fig/([a-z0-9]+)", self.path)
         if m and ID_RE.match(m.group(1)):
