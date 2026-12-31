@@ -1,7 +1,7 @@
 // Offline support. Only ciphertext is ever cached; decrypted content lives in memory only.
 // Figures are requested as fig/<id>.bin?v=<salt tag>, so a new password (new salt) means new URLs:
 // they can be served cache-first. Everything else is network-first with the cache as fallback.
-const CACHE = 'aba-study-v28';
+const CACHE = 'aba-study-v29';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'core.json'];
 
 self.addEventListener('install', e => {

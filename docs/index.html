@@ -830,6 +830,11 @@ function glsLayout(GL,GP,DD=[]){
       const full=d.offsetWidth,area=full*d.offsetHeight,w=Math.max(56,Math.min(full,Math.sqrt(area*0.85)));
       if(w<full){d.style.width=w+'px';d.style[side==='L'?'left':'right']='auto';
         for(let k=0;k<4&&d.offsetWidth<d.offsetHeight*0.7&&d.offsetWidth<full;k++)d.style.width=Math.min(full,d.offsetWidth*1.12)+'px'}}
+    // crowded margin: give the notes the margin's full width (shorter boxes), then a smaller hand if still too tall,
+    // so they stay next to their words instead of piling up at the bottom
+    const tot=()=>list.reduce((a,o)=>a+o.el.offsetHeight+4,0);
+    if(list.length>1&&tot()>ph*0.62){for(const o of list)if(!o.dd){o.el.style.width='';o.el.style.left='';o.el.style.right='';}
+      for(const f of [0.92,0.85,0.78]){if(tot()<=ph*0.9)break;for(const o of list)if(!o.dd)o.el.style.fontSize=`calc(var(--glfs,10px) * ${1.18*f})`}}
     // stack: aim each box at its word, never overlap, keep inside the spread
     let y=oy;const gap=4;for(const o of list){const h=o.el.offsetHeight;const want=o.ay!=null?o.ay-12:y;o.y=Math.max(want,y);y=o.y+h+gap}
     let bottom=oy+ph;for(let k=list.length-1;k>=0;k--){const o=list[k],h=o.el.offsetHeight;if(o.y+h>bottom){o.y=Math.max(oy,bottom-h)}bottom=o.y-gap}
