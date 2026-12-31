@@ -90,7 +90,7 @@ class H(BaseHTTPRequestHandler):
             return self._send(200, json.dumps(fig_ids()), "application/json")
         m = re.fullmatch(r"/plain/fig/([a-z0-9]+)", p)
         if m and ID_RE.match(m.group(1)):
-            for ext, mime in ((".png", "image/png"), (".jpg", "image/jpeg")):   # .jpg = textbook pages
+            for ext, mime in ((".png", "image/png"), (".jpg", "image/jpeg"), (".mp3", "audio/mpeg")):   # .jpg = textbook pages
                 f = PRIV / "figs" / (m.group(1) + ext)
                 if f.is_file():
                     return self._send(200, f.read_bytes(), mime)

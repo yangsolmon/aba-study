@@ -1,14 +1,16 @@
 // Offline support. Only ciphertext is ever cached; decrypted content lives in memory only.
 // Figures are requested as fig/<id>.bin?v=<salt tag>, so a new password (new salt) means new URLs:
 // they can be served cache-first. Everything else is network-first with the cache as fallback.
-const CACHE = 'aba-study-v45';
+const CACHE = 'aba-study-v46';
+// recordings: kept across app versions, newest 120 parts only (about 60 MB)
+const AUDIO = 'aba-audio-1';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'core.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== AUDIO).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
@@ -18,6 +20,15 @@ self.addEventListener('fetch', e => {
       if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
       return r;
     })));
+    return;
+  }
+  if (url.pathname.includes('/fig/') && url.searchParams.has('aud')) {
+    e.respondWith(caches.open(AUDIO).then(async c => {
+      const hit = await c.match(e.request); if (hit) return hit;
+      const r = await fetch(e.request);
+      if (r.ok) { await c.put(e.request, r.clone()).catch(() => {}); const ks = await c.keys(); for (const k of ks.slice(0, Math.max(0, ks.length - 120))) await c.delete(k); }
+      return r;
+    }));
     return;
   }
   e.respondWith(
