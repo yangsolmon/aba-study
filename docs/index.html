@@ -167,7 +167,7 @@ body.inquiz main{padding-bottom:calc(env(safe-area-inset-bottom) + 150px)}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 130px);transform:translateX(-50%);background:#1f2a37;color:#fff;border-radius:12px;padding:9px 16px;font-size:.86rem;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 mark{background:#ffe58a;color:inherit;border-radius:3px;padding:0 1px}
-.tbbar{position:sticky;top:calc(env(safe-area-inset-top) + 57px);z-index:3;display:flex;align-items:center;gap:6px;background:var(--bg);padding:6px 0 8px}
+.tbbar{position:sticky;top:calc(env(safe-area-inset-top) + 57px);z-index:3;display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:var(--bg);padding:6px 0 8px}
 .tbbar .btn{min-height:38px;padding:6px 12px}.tbbar span{flex:1;text-align:center}
 .tbwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px;border:1px solid var(--line);background:#fff}
 .tbpage{position:relative;margin:0 auto}.tbpage img{display:block;width:100%;height:auto}
@@ -211,6 +211,17 @@ a.tbl{color:var(--acc);font-weight:700;text-decoration:none;border-bottom:1px do
 .tbm.pin{width:24px;height:24px;border-radius:50%;border:2px solid #fff;transform:translate(-35%,-35%);color:#fff;font:700 12px/20px system-ui;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .tbm.pin.b{background:#e0a800}.tbm.pin.m{background:#2f86d6}.tbm.pin.bm{background:#3a9d3a}
 .tbleg{font-size:12px;margin:6px 2px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tbleg i{display:inline-block;width:18px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.tbspread{position:relative;display:grid;grid-template-columns:20% 60% 20%;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.tbspread .tbwrap{border:0;border-radius:0}
+.tbspread.narrow{grid-template-columns:0 63% 37%}.tbspread.narrow .glm.L{visibility:hidden;overflow:hidden}
+.glm{position:relative;z-index:2}.glm.L .glc{right:calc(4px - var(--glin,0px))}.glm.R .glc{left:calc(4px - var(--glin,0px))}
+.glc{position:absolute;left:4px;right:4px;font-size:var(--glfs,10px);line-height:1.35;color:#3b3b3b;background:#fffaf0;border:1px solid #f0d9a8;border-radius:7px;padding:4px 6px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.glm.L .glc{border-right:3px solid #e8a33d}.glm.R .glc{border-left:3px solid #e8a33d}
+.glc b{color:#b4580e;font-weight:700}.glc .gn{display:inline-block;min-width:1.35em;height:1.35em;line-height:1.35em;border-radius:.7em;background:#e8a33d;color:#fff;font-size:.85em;text-align:center;margin-right:3px;vertical-align:1px}
+.tbspread.narrow .glc{padding:3px 5px}
+.gll{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.gll .l{fill:none;stroke:#e8a33d;stroke-width:1;opacity:.75}.gll .u{stroke:#e8a33d;stroke-width:1.6;opacity:.8}
+.tbbar>.small{white-space:nowrap}@media (max-width:480px){.tbbar .btn{padding:6px 9px;font-size:.85rem}}
 </style>
 </head>
 <body>
@@ -713,13 +724,14 @@ VIEWS.tb=p=>{p=+p;const T=TBK();const pg=T&&T.pages[p];if(!pg)return goto('textb
     if(m.f){const n=new Set(m.g.flatMap(g=>g.refs)).size;return `<button class="tbm pin ${cls}" data-k="${k}" style="left:${x0*100}%;top:${y0*100}%" aria-label="그림·표에서 출제">${n}</button>`}
     return `<button class="tbm ${cls}" data-k="${k}" style="left:${x0*100}%;top:${y0*100}%;width:${(x1-x0)*100}%;height:${(y1-y0)*100}%" aria-label="출제 부분"></button>`}).join(''):'';
   const allRefs=tbPageRefs(p);const notes=T.notes.filter(x=>x.chapters.includes(c.n));
+  const GL=(T.gloss||{})[p]||[],GP=(T.glossPos||{})[p]||[];const glsSide=GL.length&&REC.glsOff!==1&&TBZ===1;
   main.innerHTML=`<div class="tbbar"><button class="btn" id="pp" ${T.pages[p-1]?'':'disabled'}>‹</button>
     <span class="small"><b>p.${p}</b> <span class="muted">/ 771</span></span>
-    <button class="btn" id="zm">${TBZ>1?'축소':'확대'}</button><button class="btn" id="hi">${show?'표시 끄기':'표시 켜기'}</button>
+    <button class="btn" id="zm">${TBZ>1?'축소':'확대'}</button><button class="btn" id="hi">${show?'표시 끄기':'표시 켜기'}</button>${GL.length?`<button class="btn" id="gl">${REC.glsOff===1?'풀이 켜기':'풀이 끄기'}</button>`:''}
     <button class="btn" id="np" ${T.pages[p+1]?'':'disabled'}>›</button></div>
-   <div class="tbwrap" id="tbw"><div class="tbpage" style="width:${TBZ*100}%;${f.w?`aspect-ratio:${f.w}/${f.h}`:''}"><img data-fig="${pg.img}" alt="교과서 ${p}쪽">${boxes}</div></div>
+   ${glsSide?`<div class="tbspread" id="tbs"><div class="glm L"></div>`:''}<div class="tbwrap" id="tbw"><div class="tbpage" style="width:${TBZ*100}%;${f.w?`aspect-ratio:${f.w}/${f.h}`:''}"><img data-fig="${pg.img}" alt="교과서 ${p}쪽">${boxes}</div></div>${glsSide?`<div class="glm R"></div><svg class="gll" aria-hidden="true"></svg></div>`:''}
    ${show&&pg.marks.length?`<div class="tbleg muted"><span><i style="background:rgba(255,221,0,.75)"></i>원저 문항</span><span><i style="background:rgba(120,195,255,.75)"></i>응용모의 문항</span><span><i style="background:rgba(150,225,110,.8)"></i>둘 다</span><span>● 그림·표 속 문항</span><span>칠한 곳을 누르면 문항이 보여요</span></div>`:''}
-   ${(T.gloss||{})[p]?`<details class="card gls" ${REC.glsOff?'':'open'}><summary>이 쪽 용어 풀이 <span class="muted small">${T.gloss[p].length}개</span></summary><dl>${T.gloss[p].map(([t,x])=>`<dt>${esc(t)}</dt><dd>${esc(x)}</dd>`).join('')}</dl></details>`:''}
+   ${(T.gloss||{})[p]&&!glsSide&&REC.glsOff!==1?`<details class="card gls" open><summary>이 쪽 용어 풀이 <span class="muted small">${T.gloss[p].length}개</span></summary><dl>${T.gloss[p].map(([t,x])=>`<dt>${esc(t)}</dt><dd>${esc(x)}</dd>`).join('')}</dl></details>`:''}
    ${pg.marks.length?`<div class="card" style="margin-top:12px"><h3>이 쪽에서 출제된 내용 <span class="muted small">${allRefs.length}문항</span></h3>
      <p class="small muted" style="margin:0 0 6px">표시를 누르면 그 부분의 문항만 보입니다. 번호를 누르면 바로 풀 수 있어요.</p>
      ${pg.marks.map(m=>tbGroups(m.g)).join('<hr class="tbhr">')}
@@ -727,9 +739,14 @@ VIEWS.tb=p=>{p=+p;const T=TBK();const pg=T&&T.pages[p];if(!pg)return goto('textb
    :`<div class="small muted" style="margin:12px 4px">이 쪽에서는 출제된 문항이 없습니다.</div>`}
    <div class="btns" style="margin-top:4px"><button class="btn" data-ch="${c.n}">${c.n}장 목차</button>${(T.veasy||{})[c.n]?`<button class="btn" data-vz="${c.n}">${c.n}장 아주 쉬운 해설</button>`:''}${(T.easy||{})[c.n]?`<button class="btn" data-ez="${c.n}">${c.n}장 쉬운 해설</button>`:''}${notes.map(x=>`<button class="btn" data-nt="${x.id}">요약 노트</button>`).join('')}${ytBtn(c.n)}</div>`;
   pp.onclick=()=>tbStep(-1);np.onclick=()=>tbStep(1);
-  main.querySelector('.gls')?.addEventListener('toggle',e=>{REC.glsOff=e.target.open?0:1;saveRec()});
+
   zm.onclick=()=>{TBZ=TBZ>1?1:2;route()};
   hi.onclick=()=>{REC.tbHi=show?0:1;saveRec();route()};
+  $('#gl')?.addEventListener('click',()=>{REC.glsOff=REC.glsOff===1?0:1;saveRec();route()});
+  if(glsSide){const im=main.querySelector('.tbpage img');const go=()=>glsLayout(GL,GP);
+    if(im.complete&&im.naturalWidth)requestAnimationFrame(go);else im.addEventListener('load',go,{once:true});
+    clearTimeout(window.__glsT);window.__glsT=setTimeout(go,600);
+    window.onresize=()=>{clearTimeout(window.__glsR);window.__glsR=setTimeout(()=>$('#tbs')&&glsLayout(GL,GP),150)}}
   main.querySelectorAll('.tbm').forEach(b=>b.onclick=e=>{e.stopPropagation();tbSheet(pg.marks[+b.dataset.k],p)});
   main.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>goto('tbch/'+b.dataset.ch));
   main.querySelectorAll('[data-nt]').forEach(b=>b.onclick=()=>goto('tbnotes/'+b.dataset.nt));
@@ -738,6 +755,42 @@ VIEWS.tb=p=>{p=+p;const T=TBK();const pg=T&&T.pages[p];if(!pg)return goto('textb
   wireRefs(main);
   // preload neighbours
   [p+1,p-1].forEach(q=>{const x=T.pages[q];if(x)figURL(x.img).catch(()=>{})})};
+/* Glossary callouts in the page margins, each tied to its word on the page by a thin curved line.
+   Wide screens use both margins (left-column words go left, right-column words go right);
+   narrow screens use one wider right margin. Callouts never sit on the page itself. */
+function glsLayout(GL,GP){
+  const sp=$('#tbs');if(!sp)return;const pageEl=sp.querySelector('.tbpage'),svgEl=sp.querySelector('.gll');
+  const narrow=sp.clientWidth<640;sp.classList.toggle('narrow',narrow);
+  const mL=sp.querySelector('.glm.L'),mR=sp.querySelector('.glm.R');mL.innerHTML='';mR.innerHTML='';
+  const S=sp.getBoundingClientRect(),P=pageEl.getBoundingClientRect();
+  const ox=P.left-S.left,oy=P.top-S.top,pw=P.width,ph=P.height;
+  // body text in the scans is about 1/58 of the page width; callouts are set a little smaller than that
+  sp.style.setProperty('--glfs',Math.max(6.5,pw/58*0.88).toFixed(2)+'px');
+  // the scan has its own white margin (body text starts ~4.6% in); pull callouts into it so the gap
+  // between body text and callout is a fifth of what it was
+  sp.style.setProperty('--glin',((0.046*pw+4)*0.8).toFixed(1)+'px');
+  const items=GL.map(([t,x],i)=>{const b=GP[i];const side=narrow?'R':(b?((b[0]+b[2])/2<.5?'L':'R'):(i%2?'R':'L'));
+    return {i,t,x,b,side,ay:b?oy+(b[1]+b[3])/2*ph:null}});
+  const cols={L:mL,R:mR};
+  for(const side of ['L','R']){
+    const col=cols[side];const list=items.filter(o=>o.side===side).sort((a,b)=>(a.ay??1e9)-(b.ay??1e9));
+    for(const o of list){const d=document.createElement('div');d.className='glc';d.innerHTML=`<span class="gn">${o.i+1}</span><b>${esc(o.t)}</b> ${esc(o.x)}`;col.appendChild(d);o.el=d}
+    // stack: aim each box at its word, never overlap, keep inside the spread
+    let y=oy;const gap=4;for(const o of list){const h=o.el.offsetHeight;const want=o.ay!=null?o.ay-12:y;o.y=Math.max(want,y);y=o.y+h+gap}
+    let bottom=oy+ph;for(let k=list.length-1;k>=0;k--){const o=list[k],h=o.el.offsetHeight;if(o.y+h>bottom){o.y=Math.max(oy,bottom-h)}bottom=o.y-gap}
+    // a second downward pass in case pushing up made boxes collide at the top
+    y=0;for(const o of list){o.y=Math.max(o.y,y);o.el.style.top=o.y+'px';y=o.y+o.el.offsetHeight+gap}
+    col.style.minHeight=y+'px';
+  }
+  sp.style.minHeight=Math.max(...[mL,mR].map(c=>c.scrollHeight),oy+ph)+'px';
+  // leader lines + word underlines
+  svgEl.setAttribute('width',S.width);svgEl.setAttribute('height',sp.offsetHeight);
+  let g='';for(const o of items){if(!o.b||!o.el)continue;
+    const [x0,y0,x1,y1]=o.b;const wx0=ox+x0*pw,wx1=ox+x1*pw,wy=oy+y1*ph+1;
+    const er=o.el.getBoundingClientRect();const bx=o.side==='L'?er.right-S.left:er.left-S.left,by=er.top-S.top+9;
+    const sx=o.side==='L'?wx0:wx1,sy=oy+(y0+y1)/2*ph;const mx=(sx+bx)/2;
+    g+=`<path class="u" d="M${wx0} ${wy}H${wx1}"/><path class="l" d="M${sx} ${sy}C${mx} ${sy},${mx} ${by},${bx} ${by}"/>`}
+  svgEl.innerHTML=g}
 function tbStep(d){const m=location.hash.match(/^#tb\/(\d+)/);if(!m)return;const n=+m[1]+d;if(TBK().pages[n])history.replaceState(null,'','#tb/'+n),route()}
 function tbSheet(m,p){$('#sheet')?.remove();const s=document.createElement('div');s.id='sheet';
   s.innerHTML=`<div class="sh"><div class="row" style="justify-content:space-between"><b>p.${p} · 이 부분에서 나온 문항</b><button class="btn" id="shx">닫기</button></div>${tbGroups(m.g)}</div>`;
