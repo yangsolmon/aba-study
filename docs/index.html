@@ -211,9 +211,9 @@ a.tbl{color:var(--acc);font-weight:700;text-decoration:none;border-bottom:1px do
 .tbm.pin{width:24px;height:24px;border-radius:50%;border:2px solid #fff;transform:translate(-35%,-35%);color:#fff;font:700 12px/20px system-ui;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .tbm.pin.b{background:#e0a800}.tbm.pin.m{background:#2f86d6}.tbm.pin.bm{background:#3a9d3a}
 .tbleg{font-size:12px;margin:6px 2px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tbleg i{display:inline-block;width:18px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
-.tbspread{position:relative;display:grid;grid-template-columns:20% 60% 20%;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.tbspread{position:relative;display:grid;grid-template-columns:15% 70% 15%;background:#fff;border-radius:10px;border:1px solid var(--line)}
 .tbspread .tbwrap{border:0;border-radius:0}
-.tbspread.narrow{grid-template-columns:0 63% 37%}.tbspread.narrow .glm.L{visibility:hidden;overflow:hidden}
+.tbspread.narrow{grid-template-columns:0 70% 30%}.tbspread.narrow .glm.L{visibility:hidden;overflow:hidden}
 .glm{position:relative;z-index:2}.glm.L .glc{right:calc(4px - var(--glin,0px))}.glm.R .glc{left:calc(4px - var(--glin,0px))}
 .glc{position:absolute;left:4px;right:4px;font-size:var(--glfs,10px);line-height:1.35;color:#3b3b3b;background:#fffaf0;border:1px solid #f0d9a8;border-radius:7px;padding:4px 6px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
 .glm.L .glc{border-right:3px solid #e8a33d}.glm.R .glc{border-left:3px solid #e8a33d}
@@ -785,9 +785,9 @@ function glsLayout(GL,GP){
     const col=cols[side];const list=items.filter(o=>o.side===side).sort((a,b)=>(a.ay??1e9)-(b.ay??1e9));
     for(const o of list){const d=document.createElement('div');d.className='glc';d.innerHTML=`<span class="gn">${o.i+1}</span><b>${esc(o.t)}</b> ${esc(o.x)}`;col.appendChild(d);o.el=d;
       // a little closer to square: shrink the box width until it is about 1.4 times as wide as tall
-      const full=d.offsetWidth,area=full*d.offsetHeight,w=Math.max(64,Math.min(full,Math.sqrt(area*1.4)));
+      const full=d.offsetWidth,area=full*d.offsetHeight,w=Math.max(56,Math.min(full,Math.sqrt(area*0.85)));
       if(w<full){d.style.width=w+'px';d.style[side==='L'?'left':'right']='auto';
-        for(let k=0;k<4&&d.offsetWidth<d.offsetHeight*1.15&&d.offsetWidth<full;k++)d.style.width=Math.min(full,d.offsetWidth*1.15)+'px'}}
+        for(let k=0;k<4&&d.offsetWidth<d.offsetHeight*0.7&&d.offsetWidth<full;k++)d.style.width=Math.min(full,d.offsetWidth*1.12)+'px'}}
     // stack: aim each box at its word, never overlap, keep inside the spread
     let y=oy;const gap=4;for(const o of list){const h=o.el.offsetHeight;const want=o.ay!=null?o.ay-12:y;o.y=Math.max(want,y);y=o.y+h+gap}
     let bottom=oy+ph;for(let k=list.length-1;k>=0;k--){const o=list[k],h=o.el.offsetHeight;if(o.y+h>bottom){o.y=Math.max(oy,bottom-h)}bottom=o.y-gap}
