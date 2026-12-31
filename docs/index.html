@@ -964,8 +964,12 @@ function ytPlay(n,kind,at,hit){kind=kind||'lec';at=at||0;const VID={pod:PODV,drd
   }).catch(plain)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-yt],[data-pod],[data-drd]');if(b){e.preventDefault();b.dataset.pod?ytPlay(+b.dataset.pod,'pod'):b.dataset.drd?ytPlay(+b.dataset.drd,'drd'):ytPlay(+b.dataset.yt,'lec')}});
 // read-aloud for the guides (browser speech, Korean voice; nothing leaves the phone)
-const TTS={q:[],i:0,on:false,paused:false,rate:+(localStorage.ttsRate||1)};
-function ttsVoice(){const v=speechSynthesis.getVoices().filter(v=>/^ko/i.test(v.lang));return v.find(x=>/google|natural|online/i.test(x.name))||v[0]||null}
+const TTS={q:[],i:0,on:false,paused:false,rate:+(localStorage.ttsRate||1),tm:0};
+// most natural Korean voice first; the old built-in ones last
+const ttsRank=v=>/natural|neural/i.test(v.name)?(/sun-?hi/i.test(v.name)?0:1):/premium|프리미엄/i.test(v.name)?2:/enhanced|고품질|향상/i.test(v.name)?3:/google/i.test(v.name)?4:/yuna|유나|siri/i.test(v.name)?5:/heami/i.test(v.name)?9:7;
+const ttsVoices=()=>speechSynthesis.getVoices().filter(v=>/^ko/i.test(v.lang)).sort((a,b)=>ttsRank(a)-ttsRank(b));
+function ttsVoice(){const v=ttsVoices();return v.find(x=>x.voiceURI===localStorage.ttsVoice)||v[0]||null}
+function ttsFill(){const s=$('#ttsv');if(!s)return;const v=ttsVoices(),c=ttsVoice();s.hidden=v.length<2;s.innerHTML=v.map((x,i)=>`<option value="${i}" ${x===c?'selected':''}>${esc(x.name.replace(/^Microsoft /,'').replace(/ - Korean.*$/,'').replace(/ Online \(Natural\)/,' (자연스러움)'))}</option>`).join('')}
 function ttsQueue(root){const out=[];
   root.querySelectorAll('h2,h3,h4,p,li,tr,summary,details>p,details>div').forEach(el=>{
     if(el.closest('.ez-toc'))return;if(el.tagName==='LI'&&el.querySelector('p,li'))return;if(el.tagName==='P'&&el.closest('li'))return;
@@ -979,16 +983,22 @@ function ttsQueue(root){const out=[];
     if(buf.trim())out.push({el,t:buf})});
   return out}
 function ttsMark(){document.querySelectorAll('.tts-on').forEach(x=>x.classList.remove('tts-on'));const it=TTS.q[TTS.i];if(TTS.on&&it){it.el.classList.add('tts-on');const r=it.el.getBoundingClientRect();if(r.top<120||r.bottom>innerHeight-80)it.el.scrollIntoView({block:'center',behavior:'smooth'})}}
-function ttsNext(){if(!TTS.on)return;if(TTS.i>=TTS.q.length){ttsStop();return}
-  const u=new SpeechSynthesisUtterance(TTS.q[TTS.i].t);u.lang='ko-KR';const v=ttsVoice();if(v)u.voice=v;u.rate=TTS.rate;
-  u.onend=()=>{if(!TTS.on||TTS.paused)return;TTS.i++;ttsNext()};u.onerror=e=>{if(e.error==='interrupted'||e.error==='canceled')return;TTS.i++;ttsNext()};
+function ttsNext(){clearTimeout(TTS.tm);if(!TTS.on)return;if(TTS.i>=TTS.q.length){ttsStop();return}
+  const u=new SpeechSynthesisUtterance(TTS.q[TTS.i].t);u.lang='ko-KR';const v=ttsVoice();if(v)u.voice=v;
+  // brighter, livelier delivery: headings and questions a little higher, a short breath between paragraphs
+  const it=TTS.q[TTS.i],hd=/^H[2-4]$|^SUMMARY$/.test(it.el.tagName),ask=/\?\s*$/.test(it.t),nat=v&&ttsRank(v)<4;
+  u.pitch=(nat?1.03:1.12)+(hd||ask?.06:0);u.rate=Math.min(2,TTS.rate*(nat?1.03:1.08)*(hd?.96:1));
+  const gap=()=>{const nx=TTS.q[TTS.i+1];return !nx||nx.el===it.el?40:hd?380:220};
+  u.onend=()=>{if(!TTS.on||TTS.paused)return;const g=gap();TTS.i++;clearTimeout(TTS.tm);TTS.tm=setTimeout(()=>{if(TTS.on&&!TTS.paused&&!speechSynthesis.speaking)ttsNext()},g)};u.onerror=e=>{if(e.error==='interrupted'||e.error==='canceled')return;TTS.i++;ttsNext()};
   ttsMark();speechSynthesis.speak(u)}
-function ttsStop(){if(!('speechSynthesis' in window))return;TTS.on=false;TTS.paused=false;speechSynthesis.cancel();document.querySelectorAll('.tts-on').forEach(x=>x.classList.remove('tts-on'));const b=$('#ttsp');if(b)b.textContent='▶ 듣기'}
+function ttsStop(){if(!('speechSynthesis' in window))return;clearTimeout(TTS.tm);TTS.on=false;TTS.paused=false;speechSynthesis.cancel();document.querySelectorAll('.tts-on').forEach(x=>x.classList.remove('tts-on'));const b=$('#ttsp');if(b)b.textContent='▶ 듣기'}
 function ttsBar(root){if(!('speechSynthesis' in window))return '';
   return `<div class="ttsbar"><button class="btn pri" id="ttsp">▶ 듣기</button><button class="btn" id="ttss">■ 정지</button><button class="btn" id="ttsb">⏮</button><button class="btn" id="ttsf">⏭</button>
    <select id="ttsr" aria-label="읽기 속도">${[0.8,1,1.2,1.4,1.7].map(r=>`<option value="${r}" ${r==TTS.rate?'selected':''}>${r}배</option>`).join('')}</select>
+   <select id="ttsv" aria-label="목소리" hidden></select>
    <span class="small muted">듣는 중에 문단을 누르면 거기서부터 읽어요</span></div>`}
-function ttsWire(root){if(!('speechSynthesis' in window))return;speechSynthesis.getVoices();
+function ttsWire(root){if(!('speechSynthesis' in window))return;ttsFill();speechSynthesis.onvoiceschanged=ttsFill;
+  $('#ttsv').onchange=e=>{const v=ttsVoices()[+e.target.value];if(v)localStorage.ttsVoice=v.voiceURI;if(TTS.on&&!TTS.paused){speechSynthesis.cancel();ttsNext()}};
   const start=i=>{speechSynthesis.cancel();TTS.q=ttsQueue(root);TTS.i=Math.max(0,Math.min(i,TTS.q.length-1));TTS.on=true;TTS.paused=false;$('#ttsp').textContent='⏸ 일시정지';ttsNext()};
   const firstVisible=()=>{const q=ttsQueue(root);const k=q.findIndex(x=>x.el.getBoundingClientRect().top>110);return k<0?0:k};
   $('#ttsp').onclick=()=>{if(!TTS.on)return start(firstVisible());
