@@ -749,16 +749,44 @@ function mdLite(md){
     else if(l.trim())out.push('<p>'+inline(l)+'</p>')}
   if(ul)out.push('</ul>');return out.join('')}
 // ChapterCast "Applied Behavior Analysis | Cooper 3rd Edition" playlist: one video per chapter
-const YT_LIST="PLXX8Ix3cr3QZfTdZwnzXlYA9A8nDUV8UQ",YT={1:"_kb2EY_ZU-4",2:"QdYmT5ybZ4g",3:"a-C2b96iTLs",4:"P3FJ-ToOaZM",5:"KWE4wGi3jkE",6:"u0EBbWDN0-Q",7:"hAdMMoyhcfE",8:"rOBMC9zTq2Q",9:"bOJnHX_A-7M",10:"9mSaEF6Bpfo",11:"WPeMunSUYpY",12:"DTl3W0j3xsw",13:"qudH6P4abEA",14:"KLi3P2Z3VD4",15:"sP5zFTszh9c",16:"19bSYk46kRc",17:"M7BaCHRh3Dk",18:"CqrpMkCcj6w",19:"c2szw3YUhxw",20:"qhDWgDGkG54",21:"WLZMwnt_n7s",22:"-lcxroksmYc",23:"JrR_9Q7wVMs",24:"eCC_RqmwVn8",25:"lAKZ5jZkbl0",26:"hL3XepzMj8M",27:"1YC3yRdh-Oo",28:"kOfhgxH3wY0",29:"11d-nfQDnnM",30:"vap68pVQR3E",31:"GiAmF6rdRGA"};
-const ytBtn=n=>YT[n]?`<button class="btn" data-yt="${n}">▶ ${n}장 영상 강의</button>`:'';
+const YT_LIST="PLXX8Ix3cr3QZfTdZwnzXlYA9A8nDUV8UQ",YTV={1:"_kb2EY_ZU-4",2:"QdYmT5ybZ4g",3:"a-C2b96iTLs",4:"P3FJ-ToOaZM",5:"KWE4wGi3jkE",6:"u0EBbWDN0-Q",7:"hAdMMoyhcfE",8:"rOBMC9zTq2Q",9:"bOJnHX_A-7M",10:"9mSaEF6Bpfo",11:"WPeMunSUYpY",12:"DTl3W0j3xsw",13:"qudH6P4abEA",14:"KLi3P2Z3VD4",15:"sP5zFTszh9c",16:"19bSYk46kRc",17:"M7BaCHRh3Dk",18:"CqrpMkCcj6w",19:"c2szw3YUhxw",20:"qhDWgDGkG54",21:"WLZMwnt_n7s",22:"-lcxroksmYc",23:"JrR_9Q7wVMs",24:"eCC_RqmwVn8",25:"lAKZ5jZkbl0",26:"hL3XepzMj8M",27:"1YC3yRdh-Oo",28:"kOfhgxH3wY0",29:"11d-nfQDnnM",30:"vap68pVQR3E",31:"GiAmF6rdRGA"};
+const ytBtn=n=>YTV[n]?`<button class="btn" data-yt="${n}">▶ ${n}장 영상 강의</button>`:'';
 // play inside the app: captions on, Korean preferred (YouTube falls back to the original language if it has no Korean track)
-function ytPlay(n){$('#sheet')?.remove();const s=document.createElement('div');s.id='sheet';
+// YouTube player: captions on, switched to Korean (YouTube auto-translation when the video has no Korean track)
+let ytApi=null;
+function ytLoadApi(){if(ytApi)return ytApi;ytApi=new Promise((res,rej)=>{
+  if(window.YT&&YT.Player)return res();const prev=window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady=()=>{prev&&prev();res()};
+  const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=()=>{ytApi=null;rej()};document.head.appendChild(sc);
+  setTimeout(()=>rej(),12000)});return ytApi}
+function ytKo(p,st){try{
+  const cur=p.getOption('captions','track')||{};if(cur.languageCode==='ko'||(cur.translationLanguage&&cur.translationLanguage.languageCode==='ko')){st('한국어 자막 켜짐');return true}
+  const tl=p.getOption('captions','tracklist')||[];const ko=tl.find(t=>/^ko/.test(t.languageCode));
+  if(ko)p.setOption('captions','track',{languageCode:ko.languageCode});
+  else if(tl.length){const src=tl.find(t=>/^en/.test(t.languageCode))||tl[0];p.setOption('captions','track',{languageCode:src.languageCode,translationLanguage:{languageCode:'ko'}})}
+  else p.setOption('captions','track',{languageCode:'ko'});
+  p.setOption('captions','fontSize',1);
+  }catch(e){}return false}
+function ytPlay(n){$('#sheet')?.remove();ttsStop?.();const s=document.createElement('div');s.id='sheet';
   const q=`cc_load_policy=1&cc_lang_pref=ko&hl=ko&rel=0&playsinline=1&list=${YT_LIST}`;
-  s.innerHTML=`<div class="sh"><div class="row" style="justify-content:space-between"><b>${n}장 영상 강의 <span class="muted small">(영어 음성)</span></b><button class="btn" id="shx">닫기</button></div>
-   <div style="position:relative;aspect-ratio:16/9;margin-top:10px;background:#000;border-radius:10px;overflow:hidden"><iframe src="https://www.youtube.com/embed/${YT[n]}?${q}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-   <p class="small muted" style="margin:8px 2px 0">화면 아래 영어 글자는 영상에 그려져 있는 것이라 바꿀 수 없습니다. YouTube 자막(CC)이 있으면 켜진 채로, 한국어를 먼저 골라 시작합니다(⚙ → 자막 → 자동 번역 → 한국어). 한국어 음성은 영상 제작자가 올린 경우에만 ⚙ → 오디오 트랙에 나옵니다.</p>
-   <a class="btn" style="width:100%;margin-top:8px" href="https://www.youtube.com/watch?v=${YT[n]}&list=${YT_LIST}" target="_blank" rel="noopener">YouTube 앱에서 열기</a></div>`;
-  s.onclick=e=>{if(e.target===s)s.remove()};document.body.appendChild(s);shx.onclick=()=>s.remove()}
+  s.innerHTML=`<div class="sh"><div class="row" style="justify-content:space-between"><b>${n}장 영상 강의</b><button class="btn" id="shx">닫기</button></div>
+   <div style="position:relative;aspect-ratio:16/9;margin-top:10px;background:#000;border-radius:10px;overflow:hidden"><div id="ytp" style="position:absolute;inset:0;width:100%;height:100%"></div></div>
+   <p class="small" id="ytst" style="margin:8px 2px 0;color:#2563eb">재생하면 자막을 한국어로 바꿉니다…</p>
+   <p class="small muted" style="margin:4px 2px 0">한국어 자막은 YouTube 자동 번역입니다. 화면 속 영어 글자는 영상에 그려져 있어 바꿀 수 없습니다. 음성은 원래 영어입니다. YouTube가 한국어 음성(자동 더빙)을 제공하는 영상이면 ⚙ → 오디오 트랙 → 한국어로 바꿀 수 있습니다.</p>
+   <a class="btn" style="width:100%;margin-top:8px" href="https://www.youtube.com/watch?v=${YTV[n]}&list=${YT_LIST}" target="_blank" rel="noopener">YouTube 앱에서 열기</a></div>`;
+  s.onclick=e=>{if(e.target===s)s.remove()};document.body.appendChild(s);shx.onclick=()=>s.remove();
+  const st=t=>{const e=document.getElementById('ytst');if(e)e.textContent=t};
+  const plain=()=>{const box=document.getElementById('ytp');if(box)box.innerHTML=`<iframe src="https://www.youtube.com/embed/${YTV[n]}?${q}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;st('자막이 한국어가 아니면 ⚙ → 자막 → 자동 번역 → 한국어를 고르세요.')};
+  ytLoadApi().then(()=>{if(!document.getElementById('ytp'))return;let tries=0,done=false;
+    const p=new YT.Player('ytp',{width:'100%',height:'100%',videoId:YTV[n],
+      host:'https://www.youtube.com',
+      playerVars:{cc_load_policy:1,cc_lang_pref:'ko',hl:'ko',rel:0,playsinline:1,list:YT_LIST,listType:'playlist',origin:location.origin},
+      events:{onReady:()=>{try{p.loadModule('captions')}catch(e){}},
+        onApiChange:()=>{if(!done)done=ytKo(p,st)},
+        onStateChange:ev=>{if(ev.data===1&&!done){const t=setInterval(()=>{if(!document.getElementById('ytp')||done||++tries>12){clearInterval(t);if(!done&&tries>12)st('자막이 한국어가 아니면 ⚙ → 자막 → 자동 번역 → 한국어를 고르세요.');return}
+          try{p.loadModule('captions')}catch(e){}done=ytKo(p,st)},800)}}}});
+    const f=document.querySelector('#ytp');if(f&&f.tagName==='IFRAME'){f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';f.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen');f.setAttribute('allowfullscreen','')}
+  }).catch(plain)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-yt]');if(b){e.preventDefault();ytPlay(+b.dataset.yt)}});
 // read-aloud for the guides (browser speech, Korean voice; nothing leaves the phone)
 const TTS={q:[],i:0,on:false,paused:false,rate:+(localStorage.ttsRate||1)};
