@@ -222,6 +222,9 @@ a.tbl{color:var(--acc);font-weight:700;text-decoration:none;border-bottom:1px do
 .gll{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
 .gll .l{fill:none;stroke:#e8a33d;stroke-width:.5;opacity:.85}.gll .u{stroke:#e8a33d;stroke-width:.8;opacity:.85}
 .tbbar>.small{white-space:nowrap}@media (max-width:480px){.tbbar .btn{padding:6px 9px;font-size:.85rem}}
+.tbstar{position:absolute;z-index:3;transform:translate(-100%,-35%);font-size:max(7px,1.05vw);line-height:1;letter-spacing:-.5px;color:#e0559a;text-shadow:0 0 2px #fff,0 0 2px #fff;pointer-events:none;white-space:nowrap}
+.tbstar.s2{color:#e0559a}.tbstar.s3{color:#d1203d}
+@media (min-width:900px){.tbstar{font-size:10px}}
 </style>
 </head>
 <body>
@@ -720,7 +723,11 @@ VIEWS.tb=p=>{p=+p;const T=TBK();const pg=T&&T.pages[p];if(!pg)return goto('textb
   const boxes=show?pg.marks.map((m,k)=>{const hasB=m.g.some(g=>g.refs.some(r=>r[0]==='B')),hasM=m.g.some(g=>g.refs.some(r=>r[0]==='M'));
     const cls=hasB&&hasM?'bm':hasB?'b':'m';const [x0,x1,y0,y1]=m.r;
     // highlighter strokes on the text lines; a figure or picture gets a small numbered tag instead
-    if(m.l&&m.l.length)return m.l.map(([a,b,c,d])=>`<button class="tbm hl ${cls}" data-k="${k}" style="left:${a*100}%;top:${c*100}%;width:${(b-a)*100}%;height:${(d-c)*100}%" aria-label="출제 부분"></button>`).join('');
+    if(m.l&&m.l.length){
+      // how often this passage is asked: 1-2 questions ★, 3-5 ★★, 6 or more ★★★, at the start of its first line
+      const nq=new Set(m.g.flatMap(g=>g.refs)).size,ns=nq>=6?3:nq>=3?2:1,f=[...m.l].sort((u,v)=>u[2]-v[2]||u[0]-v[0])[0];
+      return m.l.map(([a,b,c,d])=>`<button class="tbm hl ${cls}" data-k="${k}" style="left:${a*100}%;top:${c*100}%;width:${(b-a)*100}%;height:${(d-c)*100}%" aria-label="출제 부분"></button>`).join('')
+        +`<span class="tbstar s${ns}" style="left:${f[0]*100}%;top:${f[2]*100}%" title="${nq}문항 출제" aria-label="출제 빈도 ${ns}단계, ${nq}문항">${'★'.repeat(ns)}</span>`}
     if(m.f){const n=new Set(m.g.flatMap(g=>g.refs)).size;return `<button class="tbm pin ${cls}" data-k="${k}" style="left:${x0*100}%;top:${y0*100}%" aria-label="그림·표에서 출제">${n}</button>`}
     return `<button class="tbm ${cls}" data-k="${k}" style="left:${x0*100}%;top:${y0*100}%;width:${(x1-x0)*100}%;height:${(y1-y0)*100}%" aria-label="출제 부분"></button>`}).join(''):'';
   const allRefs=tbPageRefs(p);const notes=T.notes.filter(x=>x.chapters.includes(c.n));
@@ -730,7 +737,7 @@ VIEWS.tb=p=>{p=+p;const T=TBK();const pg=T&&T.pages[p];if(!pg)return goto('textb
     <button class="btn" id="zm">${TBZ>1?'축소':'확대'}</button><button class="btn" id="hi">${show?'표시 끄기':'표시 켜기'}</button>${GL.length?`<button class="btn" id="gl">${REC.glsOff===1?'풀이 켜기':'풀이 끄기'}</button>`:''}
     <button class="btn" id="np" ${T.pages[p+1]?'':'disabled'}>›</button></div>
    ${glsSide?`<div class="tbspread" id="tbs"><div class="glm L"></div>`:''}<div class="tbwrap" id="tbw"><div class="tbpage" style="width:${TBZ*100}%;${f.w?`aspect-ratio:${f.w}/${f.h}`:''}"><img data-fig="${pg.img}" alt="교과서 ${p}쪽">${boxes}</div></div>${glsSide?`<div class="glm R"></div><svg class="gll" aria-hidden="true"></svg></div>`:''}
-   ${show&&pg.marks.length?`<div class="tbleg muted"><span><i style="background:rgba(255,221,0,.75)"></i>원저 문항</span><span><i style="background:rgba(120,195,255,.75)"></i>응용모의 문항</span><span><i style="background:rgba(150,225,110,.8)"></i>둘 다</span><span>● 그림·표 속 문항</span><span>칠한 곳을 누르면 문항이 보여요</span></div>`:''}
+   ${show&&pg.marks.length?`<div class="tbleg muted"><span><i style="background:rgba(255,221,0,.75)"></i>원저 문항</span><span><i style="background:rgba(120,195,255,.75)"></i>응용모의 문항</span><span><i style="background:rgba(150,225,110,.8)"></i>둘 다</span><span>● 그림·표 속 문항</span><span style="color:#d1203d">★ 1~2문항 ★★ 3~5 ★★★ 6문항 이상</span><span>칠한 곳을 누르면 문항이 보여요</span></div>`:''}
    ${GL.length&&!glsSide&&REC.glsOff!==1?`<details class="card gls" open><summary>이 쪽 용어 풀이 <span class="muted small">${GL.length}개</span></summary><dl>${GL.map(([t,x])=>`<dt>${esc(t)}</dt><dd>${esc(x)}</dd>`).join('')}</dl></details>`:''}
    ${pg.marks.length?`<div class="card" style="margin-top:12px"><h3>이 쪽에서 출제된 내용 <span class="muted small">${allRefs.length}문항</span></h3>
      <p class="small muted" style="margin:0 0 6px">표시를 누르면 그 부분의 문항만 보입니다. 번호를 누르면 바로 풀 수 있어요.</p>
