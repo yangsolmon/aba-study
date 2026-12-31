@@ -206,15 +206,6 @@ a.tbl{color:var(--acc);font-weight:700;text-decoration:none;border-bottom:1px do
 .ez.vz{font-size:1.02rem;line-height:1.85}
 .gls{margin:12px 0 0}.gls summary{cursor:pointer;font-weight:700}.gls dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.9rem}.gls dt{font-weight:700;color:var(--acc);white-space:nowrap}.gls dd{margin:0;color:var(--sub)}@media (max-width:520px){.gls dl{grid-template-columns:1fr}.gls dd{margin:0 0 6px}}
 .ez ul,.ez ol{margin:6px 0;padding-left:1.3em}.ez li{margin:3px 0}.ez .ez-toc a{text-decoration:none;cursor:pointer}
-.flip{position:fixed;z-index:40;pointer-events:none;perspective:2200px}
-.flip .base,.flip .leaf{position:absolute;inset:0}.flip img{display:block;width:100%;height:100%}
-.flip .leaf{transform-style:preserve-3d;transform-origin:left center;transition:transform .65s cubic-bezier(.45,.05,.35,1)}
-.flip .fr,.flip .bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
-.flip .bk{transform:rotateY(180deg);background:linear-gradient(to left,#ece6d8,#f8f4ea 40%,#ddd5c3)}
-.flip .fr::after{content:'';position:absolute;inset:0;background:linear-gradient(to left,rgba(0,0,0,.35),rgba(0,0,0,.06) 45%,rgba(255,255,255,.08) 70%,rgba(0,0,0,0));opacity:0;transition:opacity .65s}
-.flip .shade{position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.28),rgba(0,0,0,0) 55%);opacity:0;transition:opacity .65s}
-.flip.fwd .leaf{transform:rotateY(0)}.flip.fwd.go .leaf{transform:rotateY(-180deg)}.flip.fwd.go .fr::after{opacity:1}.flip.fwd .shade{opacity:.9}.flip.fwd.go .shade{opacity:0}
-.flip.back .leaf{transform:rotateY(-180deg)}.flip.back.go .leaf{transform:rotateY(0)}.flip.back .fr::after{opacity:1}.flip.back.go .fr::after{opacity:0}.flip.back.go .shade{opacity:.9}
 </style>
 </head>
 <body>
@@ -719,7 +710,7 @@ VIEWS.tb=p=>{p=+p;const T=TBK();const pg=T&&T.pages[p];if(!pg)return goto('textb
   const allRefs=tbPageRefs(p);const notes=T.notes.filter(x=>x.chapters.includes(c.n));
   main.innerHTML=`<div class="tbbar"><button class="btn" id="pp" ${T.pages[p-1]?'':'disabled'}>‹</button>
     <span class="small"><b>p.${p}</b> <span class="muted">/ 771</span></span>
-    <button class="btn" id="zm">${TBZ>1?'축소':'확대'}</button><button class="btn" id="hi">${show?'표시 끄기':'표시 켜기'}</button><button class="btn" id="fl" title="책장 넘김 효과">${REC.flipOff===1?'넘김 켜기':'넘김 끄기'}</button>
+    <button class="btn" id="zm">${TBZ>1?'축소':'확대'}</button><button class="btn" id="hi">${show?'표시 끄기':'표시 켜기'}</button>
     <button class="btn" id="np" ${T.pages[p+1]?'':'disabled'}>›</button></div>
    <div class="tbwrap" id="tbw"><div class="tbpage" style="width:${TBZ*100}%;${f.w?`aspect-ratio:${f.w}/${f.h}`:''}"><img data-fig="${pg.img}" alt="교과서 ${p}쪽">${boxes}</div></div>
    ${(T.gloss||{})[p]?`<details class="card gls" ${REC.glsOff?'':'open'}><summary>이 쪽 용어 풀이 <span class="muted small">${T.gloss[p].length}개</span></summary><dl>${T.gloss[p].map(([t,x])=>`<dt>${esc(t)}</dt><dd>${esc(x)}</dd>`).join('')}</dl></details>`:''}
@@ -732,7 +723,7 @@ VIEWS.tb=p=>{p=+p;const T=TBK();const pg=T&&T.pages[p];if(!pg)return goto('textb
   pp.onclick=()=>tbStep(-1);np.onclick=()=>tbStep(1);
   main.querySelector('.gls')?.addEventListener('toggle',e=>{REC.glsOff=e.target.open?0:1;saveRec()});
   zm.onclick=()=>{TBZ=TBZ>1?1:2;route()};
-  hi.onclick=()=>{REC.tbHi=show?0:1;saveRec();route()};fl.onclick=()=>{REC.flipOff=REC.flipOff===1?0:1;saveRec();route()};
+  hi.onclick=()=>{REC.tbHi=show?0:1;saveRec();route()};
   main.querySelectorAll('.tbm').forEach(b=>b.onclick=e=>{e.stopPropagation();tbSheet(pg.marks[+b.dataset.k],p)});
   main.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>goto('tbch/'+b.dataset.ch));
   main.querySelectorAll('[data-nt]').forEach(b=>b.onclick=()=>goto('tbnotes/'+b.dataset.nt));
@@ -741,19 +732,7 @@ VIEWS.tb=p=>{p=+p;const T=TBK();const pg=T&&T.pages[p];if(!pg)return goto('textb
   wireRefs(main);
   // preload neighbours
   [p+1,p-1].forEach(q=>{const x=T.pages[q];if(x)figURL(x.img).catch(()=>{})})};
-function tbStep(d){const m=location.hash.match(/^#tb\/(\d+)/);if(!m)return;const n=+m[1]+d;const T=TBK();if(!T.pages[n])return;
-  // page-turn effect: forward = the current page lifts from the right edge and folds over to the left;
-  // back = the previous page swings in from the left and lies down over the current one
-  let ov=null;const im=document.querySelector('.tbpage img');
-  if(REC.flipOff!==1&&TBZ===1&&im&&im.src&&im.complete&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const r=im.getBoundingClientRect(),nu=FIGURL.get(T.pages[n].img);
-    if(r.width&&(d>0||nu)){ov=document.createElement('div');ov.className='flip '+(d>0?'fwd':'back');
-      ov.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
-      ov.innerHTML=d>0?`<div class="shade"></div><div class="leaf"><div class="fr"><img src="${im.src}"></div><div class="bk"></div></div>`
-        :`<div class="base"><img src="${im.src}"><div class="shade"></div></div><div class="leaf"><div class="fr"><img src="${nu}"></div><div class="bk"></div></div>`;
-      document.body.appendChild(ov)}}
-  history.replaceState(null,'','#tb/'+n);route();
-  if(ov){ov.getBoundingClientRect();requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.add('go')));setTimeout(()=>ov.remove(),720)}}
+function tbStep(d){const m=location.hash.match(/^#tb\/(\d+)/);if(!m)return;const n=+m[1]+d;if(TBK().pages[n])history.replaceState(null,'','#tb/'+n),route()}
 function tbSheet(m,p){$('#sheet')?.remove();const s=document.createElement('div');s.id='sheet';
   s.innerHTML=`<div class="sh"><div class="row" style="justify-content:space-between"><b>p.${p} · 이 부분에서 나온 문항</b><button class="btn" id="shx">닫기</button></div>${tbGroups(m.g)}</div>`;
   s.onclick=e=>{if(e.target===s)s.remove()};document.body.appendChild(s);shx.onclick=()=>s.remove();wireRefs(s);
