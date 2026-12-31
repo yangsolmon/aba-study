@@ -228,6 +228,9 @@ a.tbl{color:var(--acc);font-weight:700;text-decoration:none;border-bottom:1px do
 .tbstar{position:absolute;z-index:3;transform:translate(calc(-100% - 2px),-20%);font-size:max(5px,.53vw);line-height:1;letter-spacing:-.5px;color:#e0559a;text-shadow:0 0 2px #fff,0 0 2px #fff;pointer-events:none;white-space:nowrap}
 .tbstar.R{transform:translate(2px,-20%)}.tbstar i{font-style:normal;display:block}.tbstar.s2{color:#e0559a}.tbstar.s3{color:#d1203d}
 @media (min-width:900px){.tbstar{font-size:5px}}
+.gld{position:absolute;left:50%;width:min(52px,80%);aspect-ratio:1;transform:translateX(-50%) rotate(-6deg);opacity:.92;filter:drop-shadow(1px 1px 0 rgba(0,0,0,.08))}
+.gld.r{transform:translateX(-50%) rotate(7deg)}.gld svg{width:100%;height:100%;display:block}
+.glm.L .gld{left:calc(50% + var(--glin,0px)/2)}.glm.R .gld{left:calc(50% - var(--glin,0px)/2)}
 </style>
 </head>
 <body>
@@ -736,10 +739,13 @@ VIEWS.tb=p=>{p=+p;const T=TBK();const pg=T&&T.pages[p];if(!pg)return goto('textb
     if(m.f){const n=new Set(m.g.flatMap(g=>g.refs)).size;return `<button class="tbm pin ${cls}" data-k="${k}" style="left:${x0*100}%;top:${y0*100}%" aria-label="그림·표에서 출제">${n}</button>`}
     return `<button class="tbm ${cls}" data-k="${k}" style="left:${x0*100}%;top:${y0*100}%;width:${(x1-x0)*100}%;height:${(y1-y0)*100}%" aria-label="출제 부분"></button>`}).join(''):'';
   const allRefs=tbPageRefs(p);const notes=T.notes.filter(x=>x.chapters.includes(c.n));
-  const GL0=(T.gloss||{})[p]||[],GP0=(T.glossPos||{})[p]||[],CI=(T.glossCore||{})[p];const GL=CI?CI.map(i=>GL0[i]):GL0,GP=CI?CI.map(i=>GP0[i]):GP0;const glsSide=GL.length&&REC.glsOff!==1&&TBZ===1;
+  const GL0=(T.gloss||{})[p]||[],GP0=(T.glossPos||{})[p]||[],CI=(T.glossCore||{})[p];const GL=CI?CI.map(i=>GL0[i]):GL0,GP=CI?CI.map(i=>GP0[i]):GP0;const DD=show?(()=>{const seen=new Set(),o=[];for(const m of pg.marks){if(!m.l||!m.l.length)continue;const nq=new Set(m.g.flatMap(g=>g.refs)).size;if(nq<6)continue;
+      const svg=DOODLE(m.g.map(g=>g.kw),c.n);if(seen.has(svg))continue;seen.add(svg);const x0=Math.min(...m.l.map(b=>b[0])),y0=Math.min(...m.l.map(b=>b[2])),y1=Math.max(...m.l.map(b=>b[3]));
+      o.push({svg,side:x0>.47?'R':'L',y:(y0+y1)/2});if(o.length>=2)break}return o})():[];
+  const glsSide=(GL.length||DD.length)&&REC.glsOff!==1&&TBZ===1;
   main.innerHTML=`<div class="tbbar"><button class="btn" id="pp" ${T.pages[p-1]?'':'disabled'}>‹</button>
     <span class="small"><b>p.${p}</b> <span class="muted">/ 771</span></span>
-    <button class="btn" id="zm">${TBZ>1?'축소':'확대'}</button><button class="btn" id="hi">${show?'표시 끄기':'표시 켜기'}</button>${GL.length?`<button class="btn" id="gl">${REC.glsOff===1?'풀이 켜기':'풀이 끄기'}</button>`:''}
+    <button class="btn" id="zm">${TBZ>1?'축소':'확대'}</button><button class="btn" id="hi">${show?'표시 끄기':'표시 켜기'}</button>${GL.length||DD.length?`<button class="btn" id="gl">${REC.glsOff===1?'풀이 켜기':'풀이 끄기'}</button>`:''}
     <button class="btn" id="np" ${T.pages[p+1]?'':'disabled'}>›</button></div>
    ${glsSide?`<div class="tbspread" id="tbs"><div class="glm L"></div>`:''}<div class="tbwrap" id="tbw"><div class="tbpage" style="width:${TBZ*100}%;${f.w?`aspect-ratio:${f.w}/${f.h}`:''}"><img data-fig="${pg.img}" alt="교과서 ${p}쪽">${boxes}</div></div>${glsSide?`<div class="glm R"></div><svg class="gll" aria-hidden="true"></svg></div>`:''}
    ${show&&pg.marks.length?`<div class="tbleg muted"><span><i style="background:rgba(255,221,0,.75)"></i>원저 문항</span><span><i style="background:rgba(120,195,255,.75)"></i>응용모의 문항</span><span><i style="background:rgba(150,225,110,.8)"></i>둘 다</span><span>● 그림·표 속 문항</span><span style="color:#d1203d">별 1개 1~2문항 · 2개 3~5문항 · 3개 6문항 이상</span><span>칠한 곳을 누르면 문항이 보여요</span></div>`:''}
@@ -755,10 +761,10 @@ VIEWS.tb=p=>{p=+p;const T=TBK();const pg=T&&T.pages[p];if(!pg)return goto('textb
   zm.onclick=()=>{TBZ=TBZ>1?1:2;route()};
   hi.onclick=()=>{REC.tbHi=show?0:1;saveRec();route()};
   $('#gl')?.addEventListener('click',()=>{REC.glsOff=REC.glsOff===1?0:1;saveRec();route()});
-  if(glsSide){const im=main.querySelector('.tbpage img');const go=()=>glsLayout(GL,GP);
+  if(glsSide){const im=main.querySelector('.tbpage img');const go=()=>glsLayout(GL,GP,DD);
     if(im.complete&&im.naturalWidth)requestAnimationFrame(go);else im.addEventListener('load',go,{once:true});
     clearTimeout(window.__glsT);window.__glsT=setTimeout(go,600);document.fonts&&document.fonts.ready.then(()=>$('#tbs')&&go());
-    window.onresize=()=>{clearTimeout(window.__glsR);window.__glsR=setTimeout(()=>$('#tbs')&&glsLayout(GL,GP),150)}}
+    window.onresize=()=>{clearTimeout(window.__glsR);window.__glsR=setTimeout(()=>$('#tbs')&&glsLayout(GL,GP,DD),150)}}
   main.querySelectorAll('.tbm').forEach(b=>b.onclick=e=>{e.stopPropagation();tbSheet(pg.marks[+b.dataset.k],p)});
   main.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>goto('tbch/'+b.dataset.ch));
   main.querySelectorAll('[data-nt]').forEach(b=>b.onclick=()=>goto('tbnotes/'+b.dataset.nt));
@@ -770,7 +776,38 @@ VIEWS.tb=p=>{p=+p;const T=TBK();const pg=T&&T.pages[p];if(!pg)return goto('textb
 /* Glossary callouts in the page margins, each tied to its word on the page by a thin curved line.
    Wide screens use both margins (left-column words go left, right-column words go right);
    narrow screens use one wider right margin. Callouts never sit on the page itself. */
-function glsLayout(GL,GP){
+/* Hand-drawn doodles for the margins beside the most-asked passages (★★★), picked by topic. */
+const DOODLE=(()=>{const S=(c,b)=>`<svg viewBox="0 0 48 48" fill="none" stroke="#3b3b3b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${b.replace(/@/g,c)}</svg>`;
+const D={
+trophy:S('#ffd34d','<path d="M15 9h18c0 9-2 15-9 16-7-1-9-7-9-16z" fill="@"/><path d="M15 12c-5-1-7 2-6 5s4 4 7 3M33 12c5-1 7 2 6 5s-4 4-7 3M24 25v7M17 38h14l-2-6H19z"/><path d="M21 14l1.5 3 3 .3-2.2 2 .6 3-2.9-1.6" stroke-width="1.2"/>'),
+umbrella:S('#8fd0ff','<path d="M7 24c1-9 8-15 17-15s16 6 17 15c-3-2-6-2-8 0-3-2-6-2-9 0-3-2-6-2-9 0-2-2-5-2-8 0z" fill="@"/><path d="M24 24v13c0 3 4 3 4 0"/><path d="M10 6l2 3M38 5l-2 3M24 2v3" stroke-dasharray="2 3"/>'),
+storm:S('#c9c9d6','<path d="M12 22c-5 0-6-7-1-8 0-6 8-8 11-3 3-4 11-3 11 3 6 0 6 8 0 8z" fill="@"/><path d="M24 22l-5 9h6l-4 10 10-13h-6l3-6z" fill="#ffd34d"/>'),
+water:S('#9fdcff','<path d="M14 12h20l-3 28H17z"/><path d="M15.5 24h17l-1.6 16H17z" fill="@"/><path d="M33 6c2 3 3 5 1 7s-4-1-3-3 1-3 2-4z" fill="@"/><path d="M19 30h0M26 34h0" stroke-width="2.4"/>'),
+traffic:S('#3b3b3b','<rect x="16" y="5" width="16" height="36" rx="5" fill="#f2f2f2"/><circle cx="24" cy="13" r="4" fill="#ff6b6b"/><circle cx="24" cy="23" r="4" fill="#ffd34d"/><circle cx="24" cy="33" r="4" fill="#5ed37a"/><path d="M24 41v5"/>'),
+speech:S('#ffe08a','<path d="M6 10c0-3 2-5 5-5h16c3 0 5 2 5 5v8c0 3-2 5-5 5H16l-6 5 1-5c-3 0-5-2-5-5z" fill="@"/><path d="M42 20c0-2-1-4-4-4h-2M22 27v5c0 3 2 5 5 5h7l6 5-1-5c3 0 4-2 4-5v-7" fill="#c9f2c7"/><path d="M12 13h14M12 17h9" stroke-width="1.3"/>'),
+equal:S('#ffd3e2','<rect x="5" y="9" width="11" height="11" rx="2" fill="@"/><circle cx="37" cy="14.5" r="6" fill="#cfe8ff"/><path d="M24 34l-6 7h12z" fill="#c9f2c7"/><path d="M18 13h12M18 17h12M12 24l7 8M36 24l-7 8" stroke-dasharray="1 3"/>'),
+mirror:S('#cfe8ff','<ellipse cx="24" cy="20" rx="12" ry="15" fill="@"/><path d="M24 35v8M17 44h14"/><circle cx="20" cy="18" r="1" fill="#3b3b3b"/><circle cx="28" cy="18" r="1" fill="#3b3b3b"/><path d="M19 25c3 3 7 3 10 0M31 9l3 4" /> '),
+stairs:S('#ffd34d','<path d="M5 42h9v-8h9v-8h9v-8h9v-8" /><circle cx="39" cy="6" r="3" fill="@"/><path d="M9 38l3-3M18 30l3-3M27 22l3-3" stroke-dasharray="1 2.5"/>'),
+chain:S('#d9d9d9','<rect x="4" y="18" width="16" height="10" rx="5" fill="none"/><rect x="16" y="18" width="16" height="10" rx="5" transform="rotate(-8 24 23)"/><rect x="28" y="16" width="16" height="10" rx="5" transform="rotate(6 36 21)"/><path d="M8 34l3 3M39 31l2 3" stroke-width="1.2"/>'),
+candle:S('#ffd3e2','<rect x="18" y="20" width="12" height="22" rx="2" fill="@"/><path d="M24 20v-4"/><path d="M24 15c-3-4 1-6 0-10 4 3 3 7 0 10z" stroke-dasharray="2 2"/><path d="M28 9c2-2 4-1 5-3M30 13c3 0 4 1 6 0" stroke-width="1.2"/><path d="M14 42h20"/>'),
+balance:S('#c9f2c7','<path d="M24 6v34M14 42h20M8 14h32"/><path d="M8 14l-5 11h10zM40 14l-5 11h10z" fill="@"/><path d="M3 25c1 3 9 3 10 0M35 25c1 3 9 3 10 0"/>'),
+magnifier:S('#cfe8ff','<circle cx="20" cy="20" r="12" fill="@"/><path d="M29 29l12 12" stroke-width="3.2"/><path d="M14 18c1-4 4-6 7-6" stroke-width="1.3"/><text x="16" y="25" font-size="11" font-family="Gaegu,sans-serif" fill="#3b3b3b" stroke="none">왜?</text>'),
+stopwatch:S('#fff59a','<circle cx="24" cy="27" r="15" fill="@"/><path d="M21 6h6M24 6v6M37 13l3-3M24 27l6-6"/><path d="M24 15v2M36 27h-2M24 39v-2M12 27h2" stroke-width="1.3"/>'),
+clipboard:S('#fff59a','<rect x="10" y="8" width="28" height="35" rx="3" fill="@"/><rect x="18" y="5" width="12" height="6" rx="2" fill="#d9d9d9"/><path d="M15 20l3 3 5-6M15 31l3 3 5-6M27 20h7M27 31h7"/>'),
+graph:S('#5ed37a','<path d="M7 6v35h36"/><path d="M10 34l7-6 6 3 7-11 6 2 6-12" stroke="#2f86d6" stroke-width="2"/><circle cx="17" cy="28" r="1.6" fill="#3b3b3b"/><circle cx="30" cy="20" r="1.6" fill="#3b3b3b"/><circle cx="42" cy="10" r="1.6" fill="#3b3b3b"/>'),
+switch:S('#ffd3e2','<path d="M6 30h8V14h10v16h10V14h8" /><text x="7" y="11" font-size="8" font-family="Gaegu,sans-serif" fill="#3b3b3b" stroke="none">A</text><text x="16" y="11" font-size="8" font-family="Gaegu,sans-serif" fill="#3b3b3b" stroke="none">B</text><text x="26" y="11" font-size="8" font-family="Gaegu,sans-serif" fill="#3b3b3b" stroke="none">A</text><text x="35" y="11" font-size="8" font-family="Gaegu,sans-serif" fill="#3b3b3b" stroke="none">B</text><path d="M6 38h36" stroke-dasharray="2 3"/>'),
+coin:S('#ffd34d','<ellipse cx="19" cy="24" rx="12" ry="12" fill="@"/><ellipse cx="31" cy="28" rx="11" ry="11" fill="#ffe08a"/><path d="M31 22v12M28 25c0-2 6-2 6 0s-6 2-6 4 6 2 6 0" stroke-width="1.3"/>'),
+check:S('#c9f2c7','<rect x="9" y="7" width="30" height="34" rx="3" fill="@"/><path d="M14 16l2 2 4-4M14 25l2 2 4-4M14 34h5M24 16h10M24 25h10M24 34h8"/><path d="M36 38l6-12" stroke-width="2.4"/>'),
+globe:S('#9fdcff','<circle cx="24" cy="24" r="16" fill="@"/><path d="M8 24h32M24 8c-6 5-6 27 0 32M24 8c6 5 6 27 0 32"/><path d="M14 15c4 2 6 0 8 3s-2 5-6 5M30 30c3-2 6 0 6 3" fill="#c9f2c7"/>'),
+scales:S('#ffe08a','<path d="M24 6v34M16 42h16M10 12h28"/><path d="M10 12l-6 12M10 12l6 12M38 12l-6 12M38 12l6 12"/><path d="M4 24c2 4 10 4 12 0zM32 24c2 4 10 4 12 0z" fill="@"/><circle cx="24" cy="6" r="2" fill="@"/>'),
+target:S('#ff8f8f','<circle cx="22" cy="26" r="15" fill="#fff"/><circle cx="22" cy="26" r="10" fill="@"/><circle cx="22" cy="26" r="5" fill="#fff"/><path d="M22 26L42 6M36 6h6v6"/>'),
+bell:S('#ffd34d','<path d="M13 33c2-2 3-5 3-12 0-5 4-9 8-9s8 4 8 9c0 7 1 10 3 12z" fill="@"/><path d="M11 33h26M21 37c0 3 6 3 6 0M24 12V8"/><path d="M6 16c1-3 3-5 5-6M42 16c-1-3-3-5-5-6" stroke-width="1.2"/>'),
+dice:S('#fff','<rect x="8" y="8" width="20" height="20" rx="4" fill="@" transform="rotate(-10 18 18)"/><rect x="22" y="20" width="18" height="18" rx="4" fill="#ffd3e2" transform="rotate(12 31 29)"/><circle cx="15" cy="14" r="1.6" fill="#3b3b3b"/><circle cx="21" cy="21" r="1.6" fill="#3b3b3b"/><circle cx="31" cy="29" r="1.6" fill="#3b3b3b"/>'),
+bulb:S('#fff59a','<path d="M24 6c-8 0-12 6-12 11 0 6 5 8 6 13h12c1-5 6-7 6-13 0-5-4-11-12-11z" fill="@"/><path d="M19 34h10M20 38h8M22 42h4M24 30v-8l-3-3M24 22l3-3"/>')};
+const RULES=[[/윤리|동의|비밀|직업적/,'scales'],[/일반화|유지/,'globe'],[/자기관리|자기 ?(기록|감독|교수)/,'check'],[/토큰|집단유관|계약/,'coin'],[/기능(적)? ?(행동)?평가|FBA|FA |FA$|조건 EO|통제조건|놀이|관심/,'magnifier'],[/차별강화|DR[AIOL]|대체|FCT|습관반전/,'balance'],[/소거/,'candle'],[/연쇄|과제분석/,'chain'],[/행동형성|조형|근사/,'stairs'],[/모방|모델/,'mirror'],[/등가|대칭|이행|반사|일치·상징|관계/,'equal'],[/맨드|택트|인트라버벌|언어|에코익|텍스추얼|청자|PECS/,'speech'],[/자극통제|SD|변별|촉구|용암|차폐|뒤덮기/,'traffic'],[/MO|EO|동기|포만|박탈|제지효과|유발/,'water'],[/벌|반응대가|타임아웃/,'storm'],[/부적강화|회피|도피/,'umbrella'],[/CRF|FR|VR|FI|VI|스케줄|매칭법칙|비율긴장|복합|혼합|동시/,'dice'],[/조건반응|조건화|반응적|무조건/,'bell'],[/IOA|일치도|관찰자|타당|신뢰|표류/,'clipboard'],[/그래프|경향|수준|가변|메디안|평균|중앙값|극단값/,'graph'],[/반전|중다|기초선|설계|준거변동/,'switch'],[/지속|지연|빈도|비율|측정|간격|시간표집|IRT|크기|기준도달/,'stopwatch'],[/표적|목표 ?행동|사회적 타당/,'target'],[/강화/,'trophy']];
+const CH={1:'bulb',2:'bulb',3:'target',4:'stopwatch',5:'clipboard',6:'graph',7:'graph',8:'switch',9:'switch',10:'switch',11:'trophy',12:'umbrella',13:'dice',14:'storm',15:'storm',16:'water',17:'traffic',18:'speech',19:'equal',20:'equal',21:'mirror',22:'stairs',23:'chain',24:'candle',25:'balance',26:'traffic',27:'magnifier',28:'coin',29:'check',30:'globe',31:'scales'};
+return (kws,ch)=>{for(const k of kws)for(const [re,n] of RULES)if(re.test(k))return D[n];return D[CH[ch]||'bulb']}})();
+function glsLayout(GL,GP,DD=[]){
   const sp=$('#tbs');if(!sp)return;const pageEl=sp.querySelector('.tbpage'),svgEl=sp.querySelector('.gll');
   const narrow=sp.clientWidth<640;sp.classList.toggle('narrow',narrow);
   const mL=sp.querySelector('.glm.L'),mR=sp.querySelector('.glm.R');mL.innerHTML='';mR.innerHTML='';
@@ -783,10 +820,12 @@ function glsLayout(GL,GP){
   sp.style.setProperty('--glin',((0.046*pw+4)*0.8).toFixed(1)+'px');
   const items=GL.map(([t,x],i)=>{const b=GP[i];const side=narrow?'R':(b?((b[0]+b[2])/2<.5?'L':'R'):(i%2?'R':'L'));
     return {i,t,x,b,side,ay:b?oy+(b[1]+b[3])/2*ph:null}});
+  DD.forEach((d,k)=>items.push({dd:d.svg,side:narrow?'R':d.side,ay:oy+d.y*ph,k}));
   const cols={L:mL,R:mR};
   for(const side of ['L','R']){
     const col=cols[side];const list=items.filter(o=>o.side===side).sort((a,b)=>(a.ay??1e9)-(b.ay??1e9));
-    for(const o of list){const d=document.createElement('div');d.className='glc';d.innerHTML=`<span class="gn">${o.i+1}</span><b>${esc(o.t)}</b> ${esc(o.x)}`;col.appendChild(d);o.el=d;
+    for(const o of list){if(o.dd){const d=document.createElement('div');d.className='gld'+(o.k%2?' r':'');d.innerHTML=o.dd;col.appendChild(d);o.el=d;continue}
+      const d=document.createElement('div');d.className='glc';d.innerHTML=`<span class="gn">${o.i+1}</span><b>${esc(o.t)}</b> ${esc(o.x)}`;col.appendChild(d);o.el=d;
       // a little closer to square: shrink the box width until it is about 1.4 times as wide as tall
       const full=d.offsetWidth,area=full*d.offsetHeight,w=Math.max(56,Math.min(full,Math.sqrt(area*0.85)));
       if(w<full){d.style.width=w+'px';d.style[side==='L'?'left':'right']='auto';
@@ -801,7 +840,7 @@ function glsLayout(GL,GP){
   sp.style.minHeight=Math.max(...[mL,mR].map(c=>c.scrollHeight),oy+ph)+'px';
   // leader lines + word underlines
   svgEl.setAttribute('width',S.width);svgEl.setAttribute('height',sp.offsetHeight);
-  let g='';for(const o of items){if(!o.b||!o.el)continue;
+  let g='';for(const o of items){if(o.dd||!o.b||!o.el)continue;
     const [x0,y0,x1,y1]=o.b;const wx0=ox+x0*pw,wx1=ox+x1*pw,wy=oy+y1*ph+1;
     const er=o.el.getBoundingClientRect();const bx=o.side==='L'?er.right-S.left:er.left-S.left,by=er.top-S.top+9;
     const sx=o.side==='L'?wx0:wx1,sy=oy+(y0+y1)/2*ph;const mx=(sx+bx)/2;
