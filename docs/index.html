@@ -180,6 +180,27 @@ a.tbl{color:var(--acc);font-weight:700;text-decoration:none;border-bottom:1px do
 #sheet{position:fixed;inset:0;z-index:25;background:rgba(8,12,18,.45);display:flex;align-items:flex-end}
 #sheet .sh{background:var(--panel);width:100%;max-height:70vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 16px)}
 .tblinks{margin-top:14px;font-size:.88rem}
+.ez{line-height:1.75;word-break:keep-all}
+.ez h1{display:none}.ez .ez-sub{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+.ez h2{scroll-margin-top:calc(env(safe-area-inset-top) + 72px);font-size:1.08rem;margin:30px 0 8px;padding-top:10px;border-top:2px solid var(--line);color:var(--acc)}
+.ez h2 .ez-no{display:inline-block;min-width:1.6em;color:var(--amber)}
+.ez h3{font-size:1rem;margin:18px 0 6px}.ez p{margin:8px 0}
+.ez .ez-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.ez .ez-key{background:var(--accbg);border-left:5px solid var(--acc);border-radius:8px;padding:10px 12px;margin:10px 0}
+.ez .ez-tip{background:var(--amberbg);border-left:5px solid var(--amber);border-radius:8px;padding:10px 12px;margin:10px 0}
+.ez .ez-big{font-size:1.05rem}.ez .ez-ex{color:var(--sub);font-size:.93rem}
+.ez .ez-pg{color:var(--muted);font-size:.8rem;font-weight:400;white-space:nowrap}
+.ez .ez-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ez table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.88rem;background:var(--panel);min-width:520px}
+.ez th,.ez td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}.ez th{background:var(--soft)}
+.ez b.ez-t{color:var(--acc)}
+.ez .ez-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media (max-width:620px){.ez .ez-grid{grid-template-columns:1fr}}
+.ez .ez-box{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel)}.ez .ez-box h4{margin:0 0 4px}
+.ez .ez-up{border-top:4px solid var(--green)}.ez .ez-down{border-top:4px solid var(--amber)}
+.ez details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}.ez summary{cursor:pointer;font-weight:700}
+.ez .ez-formula{text-align:center;padding:8px;background:var(--panel);border:1px dashed var(--acc);border-radius:10px;margin:10px 0}
+.ez .ez-formula span{display:inline-block;padding:2px 8px;border-radius:6px;margin:2px;background:var(--soft)}
+.ez ul,.ez ol{margin:6px 0;padding-left:1.3em}.ez li{margin:3px 0}.ez .ez-toc a{text-decoration:none;cursor:pointer}
 </style>
 </head>
 <body>
@@ -655,7 +676,7 @@ VIEWS.textbook=()=>{setTitle('교과서','textbook');const T=TBK();
   <div class="small muted" style="margin:10px 4px 0">읽은 쪽 ${read} / 750 ${bar(read,750,'var(--acc)')}</div>
   ${T.chapters.map(c=>{const refs=tbChRefs(c);const b=refs.filter(r=>r[0]==='B').length,m=refs.length-b;let rd=0;for(let p=c.start;p<=c.end;p++)if(REC.tbr[p])rd++;
     const head=c.part!==part?`<div class="sec-t">${c.part}부 · ${esc(c.part_title)}</div>`:'';part=c.part;
-    return head+`<div class="list">${row(c.n,esc(c.title),`p.${c.start}–${c.end} · 출제 <b style="color:var(--red)">${b}</b>·<b style="color:var(--acc)">${m}</b>${rd?` · 읽음 ${rd}/${c.end-c.start+1}`:''}`,`data-ch="${c.n}"`,bar(rd,c.end-c.start+1,'var(--acc)'))}</div>`}).join('')}`;
+    return head+`<div class="list">${row(c.n,esc(c.title),`${(T.easy||{})[c.n]?'<span class="pill" style="background:var(--greenbg);color:var(--green)">쉬운 해설</span>':''}p.${c.start}–${c.end} · 출제 <b style="color:var(--red)">${b}</b>·<b style="color:var(--acc)">${m}</b>${rd?` · 읽음 ${rd}/${c.end-c.start+1}`:''}`,`data-ch="${c.n}"`,bar(rd,c.end-c.start+1,'var(--acc)'))}</div>`}).join('')}`;
   main.querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>goto('tb/'+b.dataset.tb));
   main.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>goto('tbch/'+b.dataset.ch));
   tbgo.onclick=e=>e.stopPropagation();
@@ -665,11 +686,12 @@ VIEWS.tbch=n=>{const c=TBK().chapters.find(x=>x.n===+n);if(!c)return goto('textb
   const refs=tbChRefs(c);const notes=TBK().notes.filter(x=>x.chapters.includes(c.n));
   const pages=[];for(let p=c.start;p<=c.end;p++){const pg=TBK().pages[p];if(!pg)continue;const rs=tbPageRefs(p);pages.push([p,rs.length,pg.marks.length])}
   main.innerHTML=`<div class="card"><h3>${c.n}장 ${esc(c.title)}</h3><div class="small muted">${c.part}부 ${esc(c.part_title)} · p.${c.start}–${c.end} · 출제 문항 ${refs.length}</div>
-   <div class="btns" style="margin-top:12px"><button class="btn pri" data-tb="${c.start}">읽기 시작</button>${notes.map(x=>`<button class="btn" data-nt="${x.id}">요약 노트${notes.length>1?' '+x.id.slice(-1).replace(/\d/,''):''}</button>`).join('')}${refs.length?`<button class="btn" id="chq">이 장 문제 ${refs.length} 풀기</button>`:''}</div></div>
+   <div class="btns" style="margin-top:12px"><button class="btn pri" data-tb="${c.start}">읽기 시작</button>${(TBK().easy||{})[c.n]?`<button class="btn pri" data-ez="${c.n}" style="background:var(--green);border-color:var(--green)">쉬운 해설</button>`:''}${notes.map(x=>`<button class="btn" data-nt="${x.id}">요약 노트${notes.length>1?' '+x.id.slice(-1).replace(/\d/,''):''}</button>`).join('')}${refs.length?`<button class="btn" id="chq">이 장 문제 ${refs.length} 풀기</button>`:''}</div></div>
    <div class="sec-t">쪽 고르기 · 숫자는 그 쪽에서 나온 문항 수</div>
    <div class="dots" style="grid-template-columns:repeat(auto-fill,minmax(58px,1fr))">${pages.map(([p,k])=>`<button data-tb="${p}" class="${REC.tbr[p]?'a':''}" style="height:44px;${k?'border-color:var(--red)':''}">${p}${k?`<br><small style="color:var(--red)">●${k}</small>`:''}</button>`).join('')}</div>`;
   main.querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>goto('tb/'+b.dataset.tb));
   main.querySelectorAll('[data-nt]').forEach(b=>b.onclick=()=>goto('tbnotes/'+b.dataset.nt));
+  main.querySelectorAll('[data-ez]').forEach(b=>b.onclick=()=>goto('tbeasy/'+b.dataset.ez));
   $('#chq')?.addEventListener('click',()=>startQuiz(`${c.n}장 ${c.title} · 출제 문항`,refs))};
 
 let TBZ=1;
@@ -690,13 +712,14 @@ VIEWS.tb=p=>{p=+p;const T=TBK();const pg=T&&T.pages[p];if(!pg)return goto('textb
      ${pg.marks.map(m=>tbGroups(m.g)).join('<hr class="tbhr">')}
      ${allRefs.length>1?`<button class="btn pri" style="width:100%;margin-top:10px" data-refs="${allRefs.join(',')}" data-nm="교과서 p.${p} 문항">이 쪽 문항 모두 풀기 (${allRefs.length})</button>`:''}</div>`
    :`<div class="small muted" style="margin:12px 4px">이 쪽에서는 출제된 문항이 없습니다.</div>`}
-   <div class="btns" style="margin-top:4px"><button class="btn" data-ch="${c.n}">${c.n}장 목차</button>${notes.map(x=>`<button class="btn" data-nt="${x.id}">요약 노트</button>`).join('')}</div>`;
+   <div class="btns" style="margin-top:4px"><button class="btn" data-ch="${c.n}">${c.n}장 목차</button>${(T.easy||{})[c.n]?`<button class="btn" data-ez="${c.n}">${c.n}장 쉬운 해설</button>`:''}${notes.map(x=>`<button class="btn" data-nt="${x.id}">요약 노트</button>`).join('')}</div>`;
   pp.onclick=()=>tbStep(-1);np.onclick=()=>tbStep(1);
   zm.onclick=()=>{TBZ=TBZ>1?1:2;route()};
   hi.onclick=()=>{REC.tbHi=show?0:1;saveRec();route()};
   main.querySelectorAll('.tbm').forEach(b=>b.onclick=e=>{e.stopPropagation();tbSheet(pg.marks[+b.dataset.k],p)});
   main.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>goto('tbch/'+b.dataset.ch));
   main.querySelectorAll('[data-nt]').forEach(b=>b.onclick=()=>goto('tbnotes/'+b.dataset.nt));
+  main.querySelectorAll('[data-ez]').forEach(b=>b.onclick=()=>goto('tbeasy/'+b.dataset.ez));
   wireRefs(main);
   // preload neighbours
   [p+1,p-1].forEach(q=>{const x=T.pages[q];if(x)figURL(x.img).catch(()=>{})})};
@@ -716,6 +739,14 @@ function mdLite(md){
     else if(/^#{3,}\s/.test(l))out.push('<h4>'+inline(l.replace(/^#+\s/,''))+'</h4>');
     else if(l.trim())out.push('<p>'+inline(l)+'</p>')}
   if(ul)out.push('</ul>');return out.join('')}
+VIEWS.tbeasy=n=>{const T=TBK();const h=T&&(T.easy||{})[+n];const c=T&&T.chapters.find(x=>x.n===+n);if(!h||!c)return goto('textbook');
+  setTitle(`${c.n}장 쉬운 해설`,'textbook');
+  main.innerHTML=`<p class="intro">${c.n}장 ${esc(c.title)}을 쉬운 말로 풀어 쓴 해설입니다. 시험 용어는 교과서 번역어 그대로이고, 쪽 번호를 누르면 교과서 그 쪽으로 갑니다.</p>
+   <div class="ez">${h}</div>
+   <div class="btns" style="margin-top:16px"><button class="btn pri" data-tb="${c.start}">교과서 ${c.n}장 읽기</button><button class="btn" data-ch="${c.n}">${c.n}장 목차</button></div>`;
+  main.querySelectorAll('[data-ezj]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.ezj)?.scrollIntoView({behavior:'smooth',block:'start'})});
+  main.querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>goto('tb/'+b.dataset.tb));
+  main.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>goto('tbch/'+b.dataset.ch))};
 VIEWS.tbnotes=id=>{const n=TBK().notes.find(x=>x.id===id);if(!n)return goto('textbook');
   setTitle(`요약 노트 · ${n.chapters.map(c=>c+'장').join('·')}`,'textbook');
   main.innerHTML=`<p class="intro">교과서를 내용과 대조하면서 쓴 요약입니다. 쪽 번호를 누르면 그 쪽으로 갑니다.</p><div class="card prose">${mdLite(n.md)}</div>`};

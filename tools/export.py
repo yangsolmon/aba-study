@@ -244,8 +244,25 @@ if os.path.isdir(TB):
         fn = os.path.join(S, "textbook", f"notes_{key}.md")
         if os.path.exists(fn):
             notes.append({"id": key, "topic": key[:3], "chapters": chs, "md": open(fn, encoding="utf-8-sig").read()})
+    # plain-language chapter guides (PRIV/easy/chNN.html, written for this app): body of <main>, classes and anchors
+    # prefixed so they cannot clash with the app's own CSS or its #hash routing
+    easy = {}
+    ez_dir = os.path.join(PRIV, "easy")
+    for fn in sorted(os.listdir(ez_dir)) if os.path.isdir(ez_dir) else []:
+        m = re.fullmatch(r"ch(\d+)\.html", fn)
+        if not m:
+            continue
+        h = open(os.path.join(ez_dir, fn), encoding="utf-8").read()
+        h = re.search(r"<main>(.*)</main>", h, re.S).group(1)
+        h = re.sub(r'class="([^"]+)"', lambda k: 'class="' + " ".join("ez-" + c for c in k.group(1).split()) + '"', h)
+        h = re.sub(r'id="(s\d+)"', r'id="ez-\1"', h)
+        h = re.sub(r'href="#(s\d+)"', r'href="javascript:void 0" data-ezj="ez-\1"', h)
+        h = re.sub(r'(<span class="ez-pg">)(.*?)(</span>)', lambda k: k.group(1) + re.sub(
+            r"p\.(\d{3})", r'<a href="#tb/\1" class="tbl">p.\1</a>', k.group(2)) + k.group(3), h)
+        easy[str(int(m.group(1)))] = h.strip()
     out["textbook"] = {"title": "응용행동분석 (Cooper·Heron·Heward 3판 한국어판)", "chapters": chapters,
-                       "pages": pages, "notes": notes, "ref_pages": ref_pages}
+                       "pages": pages, "notes": notes, "ref_pages": ref_pages, "easy": easy}
+    print("easy guides", sorted(easy, key=int))
     print("textbook pages", len(pages), "with marks", sum(1 for v in pages.values() if v["marks"]), "notes", len(notes))
 out["figs"] = FIGS
 
