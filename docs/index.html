@@ -774,7 +774,11 @@ function glsLayout(GL,GP){
   const cols={L:mL,R:mR};
   for(const side of ['L','R']){
     const col=cols[side];const list=items.filter(o=>o.side===side).sort((a,b)=>(a.ay??1e9)-(b.ay??1e9));
-    for(const o of list){const d=document.createElement('div');d.className='glc';d.innerHTML=`<span class="gn">${o.i+1}</span><b>${esc(o.t)}</b> ${esc(o.x)}`;col.appendChild(d);o.el=d}
+    for(const o of list){const d=document.createElement('div');d.className='glc';d.innerHTML=`<span class="gn">${o.i+1}</span><b>${esc(o.t)}</b> ${esc(o.x)}`;col.appendChild(d);o.el=d;
+      // a little closer to square: shrink the box width until it is about 1.4 times as wide as tall
+      const full=d.offsetWidth,area=full*d.offsetHeight,w=Math.max(64,Math.min(full,Math.sqrt(area*1.4)));
+      if(w<full){d.style.width=w+'px';d.style[side==='L'?'left':'right']='auto';
+        for(let k=0;k<4&&d.offsetWidth<d.offsetHeight*1.15&&d.offsetWidth<full;k++)d.style.width=Math.min(full,d.offsetWidth*1.15)+'px'}}
     // stack: aim each box at its word, never overlap, keep inside the spread
     let y=oy;const gap=4;for(const o of list){const h=o.el.offsetHeight;const want=o.ay!=null?o.ay-12:y;o.y=Math.max(want,y);y=o.y+h+gap}
     let bottom=oy+ph;for(let k=list.length-1;k>=0;k--){const o=list[k],h=o.el.offsetHeight;if(o.y+h>bottom){o.y=Math.max(oy,bottom-h)}bottom=o.y-gap}
