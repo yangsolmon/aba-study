@@ -200,6 +200,8 @@ a.tbl{color:var(--acc);font-weight:700;text-decoration:none;border-bottom:1px do
 .ez details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}.ez summary{cursor:pointer;font-weight:700}
 .ez .ez-formula{text-align:center;padding:8px;background:var(--panel);border:1px dashed var(--acc);border-radius:10px;margin:10px 0}
 .ez .ez-formula span{display:inline-block;padding:2px 8px;border-radius:6px;margin:2px;background:var(--soft)}
+.ttsbar{position:sticky;top:calc(env(safe-area-inset-top) + 56px);z-index:5;display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;margin:0 0 12px}.ttsbar .btn{min-height:38px;padding:6px 12px}.ttsbar select{font:inherit;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.ez .tts-on{background:var(--amberbg);border-radius:6px;box-shadow:0 0 0 4px var(--amberbg)}
 .ez .ez-gl{font-size:.76em;color:var(--muted);font-weight:400;margin:0 1px}
 .ez.vz{font-size:1.02rem;line-height:1.85}
 .gls{margin:12px 0 0}.gls summary{cursor:pointer;font-weight:700}.gls dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.9rem}.gls dt{font-weight:700;color:var(--acc);white-space:nowrap}.gls dd{margin:0;color:var(--sub)}@media (max-width:520px){.gls dl{grid-template-columns:1fr}.gls dd{margin:0 0 6px}}
@@ -357,7 +359,7 @@ let SESSION=null;
 const VIEWS={};
 const ROOTS=['home','textbook','topics','practice','strategy','stats'];
 function goto(h){if(location.hash==='#'+h)route();else location.hash=h}
-window.addEventListener('hashchange',route);
+window.addEventListener('hashchange',()=>{ttsStop();route()});
 back.onclick=()=>history.length>1?history.back():goto('home');
 tabs.onclick=e=>{const b=e.target.closest('button');if(b)goto(b.dataset.go)};
 function setTitle(t,tab){title.textContent=t;for(const b of tabs.children)b.classList.toggle('on',b.dataset.go===tab);
@@ -758,15 +760,51 @@ function ytPlay(n){$('#sheet')?.remove();const s=document.createElement('div');s
    <a class="btn" style="width:100%;margin-top:8px" href="https://www.youtube.com/watch?v=${YT[n]}&list=${YT_LIST}" target="_blank" rel="noopener">YouTube 앱에서 열기</a></div>`;
   s.onclick=e=>{if(e.target===s)s.remove()};document.body.appendChild(s);shx.onclick=()=>s.remove()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-yt]');if(b){e.preventDefault();ytPlay(+b.dataset.yt)}});
+// read-aloud for the guides (browser speech, Korean voice; nothing leaves the phone)
+const TTS={q:[],i:0,on:false,paused:false,rate:+(localStorage.ttsRate||1)};
+function ttsVoice(){const v=speechSynthesis.getVoices().filter(v=>/^ko/i.test(v.lang));return v.find(x=>/google|natural|online/i.test(x.name))||v[0]||null}
+function ttsQueue(root){const out=[];
+  root.querySelectorAll('h2,h3,h4,p,li,tr,summary,details>p,details>div').forEach(el=>{
+    if(el.closest('.ez-toc'))return;if(el.tagName==='LI'&&el.querySelector('p,li'))return;if(el.tagName==='P'&&el.closest('li'))return;
+    const c=el.cloneNode(true);c.querySelectorAll('.ez-pg,.ez-no').forEach(x=>x.remove());
+    c.querySelectorAll('td,th').forEach(x=>x.append('. '));
+    let t=c.textContent.replace(/\s+/g,' ').replace(/S\s?D\b/g,'에스디').replace(/→/g,', ').replace(/[·•]/g,', ').trim();
+    if(!t)return;
+    // split long text so mobile engines do not cut it off
+    const parts=t.match(/[^.?!。]+[.?!。]?\s*/g)||[t];let buf='';
+    for(const s of parts){if((buf+s).length>180&&buf){out.push({el,t:buf});buf=''}buf+=s}
+    if(buf.trim())out.push({el,t:buf})});
+  return out}
+function ttsMark(){document.querySelectorAll('.tts-on').forEach(x=>x.classList.remove('tts-on'));const it=TTS.q[TTS.i];if(TTS.on&&it){it.el.classList.add('tts-on');const r=it.el.getBoundingClientRect();if(r.top<120||r.bottom>innerHeight-80)it.el.scrollIntoView({block:'center',behavior:'smooth'})}}
+function ttsNext(){if(!TTS.on)return;if(TTS.i>=TTS.q.length){ttsStop();return}
+  const u=new SpeechSynthesisUtterance(TTS.q[TTS.i].t);u.lang='ko-KR';const v=ttsVoice();if(v)u.voice=v;u.rate=TTS.rate;
+  u.onend=()=>{if(!TTS.on||TTS.paused)return;TTS.i++;ttsNext()};u.onerror=e=>{if(e.error==='interrupted'||e.error==='canceled')return;TTS.i++;ttsNext()};
+  ttsMark();speechSynthesis.speak(u)}
+function ttsStop(){if(!('speechSynthesis' in window))return;TTS.on=false;TTS.paused=false;speechSynthesis.cancel();document.querySelectorAll('.tts-on').forEach(x=>x.classList.remove('tts-on'));const b=$('#ttsp');if(b)b.textContent='▶ 듣기'}
+function ttsBar(root){if(!('speechSynthesis' in window))return '';
+  return `<div class="ttsbar"><button class="btn pri" id="ttsp">▶ 듣기</button><button class="btn" id="ttss">■ 정지</button><button class="btn" id="ttsb">⏮</button><button class="btn" id="ttsf">⏭</button>
+   <select id="ttsr" aria-label="읽기 속도">${[0.8,1,1.2,1.4,1.7].map(r=>`<option value="${r}" ${r==TTS.rate?'selected':''}>${r}배</option>`).join('')}</select>
+   <span class="small muted">듣는 중에 문단을 누르면 거기서부터 읽어요</span></div>`}
+function ttsWire(root){if(!('speechSynthesis' in window))return;speechSynthesis.getVoices();
+  const start=i=>{speechSynthesis.cancel();TTS.q=ttsQueue(root);TTS.i=Math.max(0,Math.min(i,TTS.q.length-1));TTS.on=true;TTS.paused=false;$('#ttsp').textContent='⏸ 일시정지';ttsNext()};
+  const firstVisible=()=>{const q=ttsQueue(root);const k=q.findIndex(x=>x.el.getBoundingClientRect().top>110);return k<0?0:k};
+  $('#ttsp').onclick=()=>{if(!TTS.on)return start(firstVisible());
+    if(TTS.paused){TTS.paused=false;$('#ttsp').textContent='⏸ 일시정지';ttsNext()}else{TTS.paused=true;speechSynthesis.cancel();$('#ttsp').textContent='▶ 이어 듣기'}};
+  $('#ttss').onclick=ttsStop;
+  $('#ttsb').onclick=()=>{if(TTS.on){speechSynthesis.cancel();TTS.i=Math.max(0,TTS.i-1);TTS.paused=false;$('#ttsp').textContent='⏸ 일시정지';ttsNext()}};
+  $('#ttsf').onclick=()=>{if(TTS.on){speechSynthesis.cancel();TTS.i=Math.min(TTS.q.length-1,TTS.i+1);TTS.paused=false;$('#ttsp').textContent='⏸ 일시정지';ttsNext()}};
+  $('#ttsr').onchange=e=>{TTS.rate=+e.target.value;localStorage.ttsRate=TTS.rate;if(TTS.on&&!TTS.paused){speechSynthesis.cancel();ttsNext()}};
+  root.addEventListener('click',e=>{if(!TTS.on||e.target.closest('a,button,summary'))return;const q=ttsQueue(root);const k=q.findIndex(x=>x.el===e.target.closest('h2,h3,h4,p,li,tr'));if(k>=0)start(k)})}
 function ezView(n,kind){const T=TBK();const h=T&&(T[kind]||{})[+n];const c=T&&T.chapters.find(x=>x.n===+n);if(!h||!c)return goto('textbook');
   const very=kind==='veasy',other=very?'easy':'veasy';
   setTitle(`${c.n}장 ${very?'아주 쉬운':'쉬운'} 해설`,'textbook');
   main.innerHTML=`<p class="intro">${very?`${c.n}장 ${esc(c.title)}을 중학생도 읽을 수 있게 아주 쉬운 말로 풀었습니다. 어려운 말 옆의 작은 글씨가 그 말의 뜻입니다.`:`${c.n}장 ${esc(c.title)}을 쉬운 말로 풀어 쓴 해설입니다. 시험 용어는 교과서 번역어 그대로입니다.`} 쪽 번호를 누르면 교과서 그 쪽으로 갑니다.</p>
-   <div class="ez${very?' vz':''}">${h}</div>
+   ${ttsBar()}<div class="ez${very?' vz':''}" id="ezroot">${h}</div>
    <div class="btns" style="margin-top:16px"><button class="btn pri" data-tb="${c.start}">교과서 ${c.n}장 읽기</button>${(T[other]||{})[c.n]?`<button class="btn" id="oth">${very?'쉬운 해설':'아주 쉬운 해설'}</button>`:''}<button class="btn" data-ch="${c.n}">${c.n}장 목차</button>${ytBtn(c.n)}</div>`;
   main.querySelectorAll('[data-ezj]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.ezj)?.scrollIntoView({behavior:'smooth',block:'start'})});
   main.querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>goto('tb/'+b.dataset.tb));
   $('#oth')?.addEventListener('click',()=>goto((very?'tbeasy/':'tbveasy/')+c.n));
+  ttsWire($('#ezroot'));
   main.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>goto('tbch/'+b.dataset.ch))}
 VIEWS.tbeasy=n=>ezView(n,'easy');
 VIEWS.tbveasy=n=>ezView(n,'veasy');
