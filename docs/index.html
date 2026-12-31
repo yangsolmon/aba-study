@@ -208,29 +208,33 @@ a.tbl{color:var(--acc);font-weight:700;text-decoration:none;border-bottom:1px do
 .gls{margin:12px 0 0}.gls summary{cursor:pointer;font-weight:700}.gls dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.9rem}.gls dt{font-weight:700;color:var(--acc);white-space:nowrap}.gls dd{margin:0;color:var(--sub)}@media (max-width:520px){.gls dl{grid-template-columns:1fr}.gls dd{margin:0 0 6px}}
 .ez ul,.ez ol{margin:6px 0;padding-left:1.3em}.ez li{margin:3px 0}.ez .ez-toc a{text-decoration:none;cursor:pointer}
 .tbm.hl{border:0;border-radius:2px;mix-blend-mode:multiply}
-.tbm.hl.b{background:rgba(255,221,0,.5)}.tbm.hl.m{background:rgba(120,195,255,.5)}.tbm.hl.bm{background:rgba(255,95,95,.5)}
+.tbm.hl.dup{background:transparent}.tbm.hl.b{background:rgba(255,221,0,.5)}.tbm.hl.m{background:rgba(120,195,255,.5)}.tbm.hl.bm{background:rgba(255,95,95,.5)}
 .tbm.pin{width:24px;height:24px;border-radius:50%;border:2px solid #fff;transform:translate(-35%,-35%);color:#fff;font:700 12px/20px system-ui;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .tbm.pin.b{background:#e0a800}.tbm.pin.m{background:#2f86d6}.tbm.pin.bm{background:#d9363e}
 .tbleg{font-size:12px;margin:6px 2px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tbleg i{display:inline-block;width:18px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
-.tbspread{position:relative;display:grid;grid-template-columns:15% 70% 15%;background:#fff;border-radius:10px;border:1px solid var(--line)}
-.tbspread .tbwrap{border:0;border-radius:0}
-.tbspread.narrow{grid-template-columns:0 70% 30%}.tbspread.narrow .glm.L{visibility:hidden;overflow:hidden}
-.glm{position:relative;z-index:2}.glm.L .glc{right:calc(4px - var(--glin,0px))}.glm.R .glc{left:calc(4px - var(--glin,0px))}
-.glc{position:absolute;left:4px;right:4px;font-family:'Gaegu','Nanum Pen Script','Comic Sans MS',cursive,sans-serif;font-size:calc(var(--glfs,10px) * 1.18);line-height:1.12;color:#3a3220;background:var(--pi,#fff59a);border:0;border-radius:0 0 2px 10px/0 0 2px 6px;padding:7px 6px 6px;box-shadow:0 1px 1px rgba(0,0,0,.12),2px 4px 5px -2px rgba(0,0,0,.28);transform:rotate(var(--rot,0deg))}
-.glc::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:rgba(0,0,0,.06)}
-.glc:nth-child(4n+1){--rot:-1.6deg;--pi:#fff59a}.glc:nth-child(4n+2){--rot:1.3deg;--pi:#ffd3e2}.glc:nth-child(4n+3){--rot:-.7deg;--pi:#c9f2c7}.glc:nth-child(4n){--rot:1.8deg;--pi:#cfe8ff}
-
-.glc b{color:#b4410c;font-weight:700}.glc .gn{display:inline-block;min-width:1.35em;height:1.35em;line-height:1.35em;border-radius:.7em;background:#e8a33d;color:#fff;font-size:.85em;text-align:center;margin-right:3px;vertical-align:1px}
-.tbspread.narrow .glc{padding:3px 5px}
-.gll{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
-.gll .l{fill:none;stroke:#e8a33d;stroke-width:.5;opacity:.85}.gll .u{stroke:#e8a33d;stroke-width:.8;opacity:.85}
-.tbbar>.small{white-space:nowrap}@media (max-width:480px){.tbbar .btn{padding:6px 9px;font-size:.85rem}}
+.tbspread{--w:min(calc(100vw - 48px),1160px);position:relative;display:grid;grid-template-columns:minmax(0,1fr) calc(var(--pw)*var(--vis)) minmax(0,1fr);--pw:calc(var(--w)*.6);grid-template-rows:auto 1fr;width:var(--w);margin-left:calc((100% - var(--w))/2);background:#fbfaf6;border-radius:10px;border:1px solid var(--line);overflow:hidden}
+.tbspread .tbwrap{border:0;border-radius:0;overflow:visible;grid-column:2;grid-row:1}.tbspread .fn{grid-column:2;grid-row:2;margin:0;padding:8px 12px 14px;border-top:1px solid #ddd8c8}
+.glm{position:relative;grid-row:1/3;background:#fbfaf6}.glm.L{grid-column:1;border-right:1px solid #ddd8c8}.glm.R{grid-column:3;border-left:1px solid #ddd8c8}
+.glm>*{position:absolute;box-sizing:border-box}.glm.L>*{left:7px;right:3px}.glm.R>*{left:3px;right:7px}
+.tbspread .tbpage{width:var(--pw)!important;margin-left:calc(var(--pw)*var(--cl)*-1)}.tbspread .tbpage img{clip-path:inset(0 calc(var(--cr)*100%) 0 calc(var(--cl)*100%))}
+.tbspread .tbstar{font-size:max(4.5px,.45vw);transform:translate(calc(-100% - 1px),-20%)}.tbspread .tbstar.R{transform:translate(1px,-20%)}
+.fn{border-top:1px solid #777;padding-top:6px;columns:2;column-gap:18px;color:#444;font-size:var(--glfs,8px);line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;background:none}
+.fn div{break-inside:avoid;padding-left:1.7em;text-indent:-1.7em;margin-bottom:.15em}.fn sup{display:inline-block;width:1.7em;text-indent:0;color:#0f766e;font-weight:700;font-size:1em;vertical-align:baseline}.fn b{color:#222}
+.fn.ph{background:#fbfaf6;border:0;border-radius:10px;columns:1;font-size:.86rem;line-height:1.55;padding:12px 14px;margin-top:12px}
+.fnu{position:absolute;pointer-events:none;z-index:3}.fnu i{position:absolute;left:100%;top:0;transform:translate(-15%,-42%);font:700 max(6.5px,.6vw)/1 sans-serif;color:#0b6b63;text-shadow:0 0 1.5px #fff,0 0 1.5px #fff}
+.exn{--c:#e0b400;--bg:#fffbe3;font-size:var(--exfs,9px);line-height:1.42;color:#2b2b2b;background:var(--bg);border-radius:0;padding:.5em .6em .55em;word-break:keep-all;overflow-wrap:anywhere;cursor:pointer}
+.exn.m{--c:#4a9be0;--bg:#eff7ff}.exn.bm{--c:#e2555a;--bg:#fff1f0}
+.glm .exn{border-top:2px solid var(--c)}
+.exn b{display:block;font-size:1.1em;line-height:1.3;color:color-mix(in srgb,var(--c) 62%,#000);margin-bottom:.15em}
+.exn span{display:block;padding-left:.8em;text-indent:-.8em;margin-top:.12em}.exn span::before{content:"";display:inline-block;width:.32em;height:.32em;border-radius:50%;background:var(--c);margin-right:.48em;vertical-align:.2em}
+.exn i{display:block;font-style:normal;color:#555;margin-top:.25em}.exn i::before{content:"예) ";font-weight:700;color:color-mix(in srgb,var(--c) 70%,#000)}
+.exl{display:grid;gap:8px;margin-top:12px}.exl .exn{border-radius:8px;font-size:.95rem;line-height:1.6;border-left:4px solid var(--c)}
+.tbbar>.small{white-space:nowrap}@media (max-width:480px){.tbbar{gap:4px;flex-wrap:nowrap}.tbbar .btn{padding:6px 7px;font-size:.78rem;white-space:nowrap}.tbbar>.small{font-size:.78rem}}
 .tbstar{position:absolute;z-index:3;transform:translate(calc(-100% - 2px),-20%);font-size:max(5px,.53vw);line-height:1;letter-spacing:-.5px;color:#e0559a;text-shadow:0 0 2px #fff,0 0 2px #fff;pointer-events:none;white-space:nowrap}
 .tbstar.R{transform:translate(2px,-20%)}.tbstar i{font-style:normal;display:block}.tbstar.s2{color:#e0559a}.tbstar.s3{color:#d1203d}
 @media (min-width:900px){.tbstar{font-size:5px}}
-.gld{position:absolute;left:50%;width:min(52px,80%);aspect-ratio:1;transform:translateX(-50%) rotate(-6deg);opacity:.92;filter:drop-shadow(1px 1px 0 rgba(0,0,0,.08))}
-.gld.r{transform:translateX(-50%) rotate(7deg)}.gld svg{width:100%;height:100%;display:block}
-.glm.L .gld{left:calc(50% + var(--glin,0px)/2)}.glm.R .gld{left:calc(50% - var(--glin,0px)/2)}
+.glm>.gld{left:0;right:0;margin:0 auto;width:min(46px,60%);aspect-ratio:1;transform:rotate(-6deg);opacity:.92;filter:drop-shadow(1px 1px 0 rgba(0,0,0,.08))}
+.glm>.gld.r{transform:rotate(7deg)}.gld svg{width:100%;height:100%;display:block}
 </style>
 </head>
 <body>
@@ -726,6 +730,11 @@ let TBZ=1;
 VIEWS.tb=p=>{p=+p;const T=TBK();const pg=T&&T.pages[p];if(!pg)return goto('textbook');const c=tbChapter(p);
   setTitle(`p.${p} · ${c.n}장 ${c.title}`,'textbook');REC.tbr[p]=1;REC.tbLast=p;saveRec();
   const show=REC.tbHi!==0;const f=(D.figs||{})[pg.img]||{};
+  const mCls=pg.marks.map(m=>{const r=m.g.flatMap(g=>g.refs),B=r.some(x=>x[0]==='B'),M=r.some(x=>x[0]==='M');return B&&M?'bm':B?'b':'m'}),paint={};
+  {const A=[];pg.marks.forEach((m,k)=>(m.l||[]).forEach((b,i)=>A.push({k,i,b})));
+   for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++){const u=A[i],v=A[j];const w=Math.min(u.b[1],v.b[1])-Math.max(u.b[0],v.b[0]),h=Math.min(u.b[3],v.b[3])-Math.max(u.b[2],v.b[2]);
+     if(w>.5*Math.min(u.b[1]-u.b[0],v.b[1]-v.b[0])&&h>.5*Math.min(u.b[3]-u.b[2],v.b[3]-v.b[2])){let a=u,b=v;while(a.own)a=a.own;while(b.own)b=b.own;if(a===b)continue;if(b.b[1]-b.b[0]>a.b[1]-a.b[0])[a,b]=[b,a];b.own=a;a.c=(a.c||mCls[a.k])===(b.c||mCls[b.k])?(a.c||mCls[a.k]):'bm'}}
+   for(const o of A)if(o.own)paint[o.k+'_'+o.i]='dup';else if(o.c)paint[o.k+'_'+o.i]=o.c}
   const boxes=show?pg.marks.map((m,k)=>{const hasB=m.g.some(g=>g.refs.some(r=>r[0]==='B')),hasM=m.g.some(g=>g.refs.some(r=>r[0]==='M'));
     const cls=hasB&&hasM?'bm':hasB?'b':'m';const [x0,x1,y0,y1]=m.r;
     // highlighter strokes on the text lines; a figure or picture gets a small numbered tag instead
@@ -734,22 +743,28 @@ VIEWS.tb=p=>{p=+p;const T=TBK();const pg=T&&T.pages[p];if(!pg)return goto('textb
       const nq=new Set(m.g.flatMap(g=>g.refs)).size,ns=nq>=6?3:nq>=3?2:1,f=[...m.l].sort((u,v)=>u[2]-v[2]||u[0]-v[0])[0];
       // outer margin: left-column passages get their stars on the left edge of the page, right-column ones on the right
       const sideR=Math.min(...m.l.map(b=>b[0]))>.47;
-      return m.l.map(([a,b,c,d])=>`<button class="tbm hl ${cls}" data-k="${k}" style="left:${a*100}%;top:${c*100}%;width:${(b-a)*100}%;height:${(d-c)*100}%" aria-label="출제 부분"></button>`).join('')
+      return m.l.map(([a,b,c,d],i)=>`<button class="tbm hl ${paint[k+'_'+i]||cls}" data-k="${k}" style="left:${a*100}%;top:${c*100}%;width:${(b-a)*100}%;height:${(d-c)*100}%" aria-label="출제 부분"></button>`).join('')
         +`<span class="tbstar s${ns} ${sideR?'R':'L'}" style="left:${(sideR?Math.max(...m.l.map(b=>b[1])):Math.min(...m.l.map(b=>b[0])))*100}%;top:${f[2]*100}%" title="${nq}문항 출제" aria-label="출제 빈도 ${ns}단계, ${nq}문항">${'★'.repeat(ns)}</span>`}
     if(m.f){const n=new Set(m.g.flatMap(g=>g.refs)).size;return `<button class="tbm pin ${cls}" data-k="${k}" style="left:${x0*100}%;top:${y0*100}%" aria-label="그림·표에서 출제">${n}</button>`}
     return `<button class="tbm ${cls}" data-k="${k}" style="left:${x0*100}%;top:${y0*100}%;width:${(x1-x0)*100}%;height:${(y1-y0)*100}%" aria-label="출제 부분"></button>`}).join(''):'';
   const allRefs=tbPageRefs(p);const notes=T.notes.filter(x=>x.chapters.includes(c.n));
-  const GL0=(T.gloss||{})[p]||[],GP0=(T.glossPos||{})[p]||[],CI=(T.glossCore||{})[p];const GL=CI?CI.map(i=>GL0[i]):GL0,GP=CI?CI.map(i=>GP0[i]):GP0;const DD=show?(()=>{const seen=new Set(),o=[];for(const m of pg.marks){if(!m.l||!m.l.length)continue;const nq=new Set(m.g.flatMap(g=>g.refs)).size;if(nq<6)continue;
+  const GL0=(T.gloss||{})[p]||[],GP0=(T.glossPos||{})[p]||[],CI=(T.glossCore||{})[p];const GQ=(CI||GL0.map((_,i)=>i)).map(i=>({g:GL0[i],b:GP0[i]})).filter(o=>o.g).sort((u,v)=>!u.b?(v.b?1:0):!v.b?-1:(u.b[0]>.47)-(v.b[0]>.47)||u.b[1]-v.b[1]||u.b[0]-v.b[0]);const GL=GQ.map(o=>o.g),GP=GQ.map(o=>o.b);const DD=show?(()=>{const seen=new Set(),o=[];for(const m of pg.marks){if(!m.l||!m.l.length)continue;const nq=new Set(m.g.flatMap(g=>g.refs)).size;if(nq<6)continue;
       const svg=DOODLE(m.g.map(g=>g.kw),c.n);if(seen.has(svg))continue;seen.add(svg);const x0=Math.min(...m.l.map(b=>b[0])),y0=Math.min(...m.l.map(b=>b[2])),y1=Math.max(...m.l.map(b=>b[3]));
       o.push({svg,side:x0>.47?'R':'L',y:(y0+y1)/2});if(o.length>=2)break}return o})():[];
-  const glsSide=(GL.length||DD.length)&&REC.glsOff!==1&&TBZ===1;
+  const EX=((T.expl||{})[p]||[]).map((e,k)=>{if(!e||!pg.marks[k])return null;const m=pg.marks[k],rs=m.g.flatMap(g=>g.refs),B=rs.some(r=>r[0]==='B'),M=rs.some(r=>r[0]==='M');
+    const L=m.l&&m.l.length?m.l:[m.r];const y0=Math.min(...L.map(b=>b[2])),f=L.find(b=>b[2]===y0);const side=(Math.min(...L.map(b=>b[0]))+Math.max(...L.map(b=>b[1])))/2<.5?'L':'R';
+    return {k,h:e[0],t:e[1],x:e[2],cls:B&&M?'bm':M?'m':'b',side:L.some(b=>b[1]-b[0]>.55)||m.f?side:(f[0]+f[1])/2<.5?'L':'R',y:y0+.006,L}}).filter(Boolean).sort((a,b)=>a.side===b.side?a.y-b.y:a.side==='L'?-1:1);
+  const wide=innerWidth>=700,glsOn=REC.glsOff!==1;const glsSide=(GL.length||DD.length||EX.length)&&glsOn&&TBZ===1&&wide;
+  // side blank kept beside the text: a third of the former distance between text and explanation box
+  const CR=(pg.tx?[pg.tx[0],1-pg.tx[1]]:[.02,.02]).map(b=>Math.max(0,b-Math.min(.022,Math.max(.008,(b+.013)/3-.006))).toFixed(4));
   main.innerHTML=`<div class="tbbar"><button class="btn" id="pp" ${T.pages[p-1]?'':'disabled'}>‹</button>
     <span class="small"><b>p.${p}</b> <span class="muted">/ 771</span></span>
-    <button class="btn" id="zm">${TBZ>1?'축소':'확대'}</button><button class="btn" id="hi">${show?'표시 끄기':'표시 켜기'}</button>${GL.length||DD.length?`<button class="btn" id="gl">${REC.glsOff===1?'풀이 켜기':'풀이 끄기'}</button>`:''}
+    <button class="btn" id="zm">${TBZ>1?'축소':'확대'}</button><button class="btn" id="hi">${show?'표시 끄기':'표시 켜기'}</button>${GL.length||DD.length||EX.length?`<button class="btn" id="gl">${REC.glsOff===1?'풀이 켜기':'풀이 끄기'}</button>`:''}
     <button class="btn" id="np" ${T.pages[p+1]?'':'disabled'}>›</button></div>
-   ${glsSide?`<div class="tbspread" id="tbs"><div class="glm L"></div>`:''}<div class="tbwrap" id="tbw"><div class="tbpage" style="width:${TBZ*100}%;${f.w?`aspect-ratio:${f.w}/${f.h}`:''}"><img data-fig="${pg.img}" alt="교과서 ${p}쪽">${boxes}</div></div>${glsSide?`<div class="glm R"></div><svg class="gll" aria-hidden="true"></svg></div>`:''}
+   ${glsSide?`<div class="tbspread" id="tbs" style="--cl:${CR[0]};--cr:${CR[1]};--vis:${(1-CR[0]-CR[1]).toFixed(4)}"><div class="glm L"></div>`:''}<div class="tbwrap" id="tbw"><div class="tbpage" style="width:${TBZ*100}%;${f.w?`aspect-ratio:${f.w}/${f.h}`:''}"><img data-fig="${pg.img}" alt="교과서 ${p}쪽">${boxes}${glsOn?GP.map((b,i)=>b?`<span class="fnu" style="left:${b[0]*100}%;top:${b[1]*100}%;width:${(b[2]-b[0])*100}%;height:${(b[3]-b[1])*100}%"><i>${i+1}</i></span>`:'').join(''):''}</div></div>${glsSide?`<div class="glm R"></div>${fnHTML(GL)}</div>`:''}
    ${show&&pg.marks.length?`<div class="tbleg muted"><span><i style="background:rgba(255,221,0,.75)"></i>원저 문항</span><span><i style="background:rgba(120,195,255,.75)"></i>응용모의 문항</span><span><i style="background:rgba(255,95,95,.75)"></i><b>둘 다 (더 중요)</b></span><span>● 그림·표 속 문항</span><span style="color:#d1203d">별 1개 1~2문항 · 2개 3~5문항 · 3개 6문항 이상</span><span>칠한 곳을 누르면 문항이 보여요</span></div>`:''}
-   ${GL.length&&!glsSide&&REC.glsOff!==1?`<details class="card gls" open><summary>이 쪽 용어 풀이 <span class="muted small">${GL.length}개</span></summary><dl>${GL.map(([t,x])=>`<dt>${esc(t)}</dt><dd>${esc(x)}</dd>`).join('')}</dl></details>`:''}
+   ${EX.length&&!glsSide&&glsOn?`<div class="exl">${EX.map(exHTML).join('')}</div>`:''}
+   ${!glsSide&&glsOn?fnHTML(GL,'ph'):''}
    ${pg.marks.length?`<div class="card" style="margin-top:12px"><h3>이 쪽에서 출제된 내용 <span class="muted small">${allRefs.length}문항</span></h3>
      <p class="small muted" style="margin:0 0 6px">표시를 누르면 그 부분의 문항만 보입니다. 번호를 누르면 바로 풀 수 있어요.</p>
      ${pg.marks.map(m=>tbGroups(m.g)).join('<hr class="tbhr">')}
@@ -761,10 +776,12 @@ VIEWS.tb=p=>{p=+p;const T=TBK();const pg=T&&T.pages[p];if(!pg)return goto('textb
   zm.onclick=()=>{TBZ=TBZ>1?1:2;route()};
   hi.onclick=()=>{REC.tbHi=show?0:1;saveRec();route()};
   $('#gl')?.addEventListener('click',()=>{REC.glsOff=REC.glsOff===1?0:1;saveRec();route()});
-  if(glsSide){const im=main.querySelector('.tbpage img');const go=()=>glsLayout(GL,GP,DD);
+  if(glsSide){const im=main.querySelector('.tbpage img');const go=()=>glsLayout(GL,GP,DD,EX);
     if(im.complete&&im.naturalWidth)requestAnimationFrame(go);else im.addEventListener('load',go,{once:true});
     clearTimeout(window.__glsT);window.__glsT=setTimeout(go,600);document.fonts&&document.fonts.ready.then(()=>$('#tbs')&&go());
-    window.onresize=()=>{clearTimeout(window.__glsR);window.__glsR=setTimeout(()=>$('#tbs')&&glsLayout(GL,GP,DD),150)}}
+    }
+  const wasWide=wide;window.onresize=()=>{clearTimeout(window.__glsR);window.__glsR=setTimeout(()=>{if(!/^#tb\/\d/.test(location.hash))return;if((innerWidth>=700)!==wasWide)route();else if($('#tbs'))glsLayout(GL,GP,DD,EX)},150)};
+  main.querySelectorAll('.exl .exn').forEach(b=>b.onclick=()=>tbSheet(pg.marks[+b.dataset.k],p));
   main.querySelectorAll('.tbm').forEach(b=>b.onclick=e=>{e.stopPropagation();tbSheet(pg.marks[+b.dataset.k],p)});
   main.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>goto('tbch/'+b.dataset.ch));
   main.querySelectorAll('[data-nt]').forEach(b=>b.onclick=()=>goto('tbnotes/'+b.dataset.nt));
@@ -807,53 +824,34 @@ bulb:S('#fff59a','<path d="M24 6c-8 0-12 6-12 11 0 6 5 8 6 13h12c1-5 6-7 6-13 0-
 const RULES=[[/윤리|동의|비밀|직업적/,'scales'],[/일반화|유지/,'globe'],[/자기관리|자기 ?(기록|감독|교수)/,'check'],[/토큰|집단유관|계약/,'coin'],[/기능(적)? ?(행동)?평가|FBA|FA |FA$|조건 EO|통제조건|놀이|관심/,'magnifier'],[/차별강화|DR[AIOL]|대체|FCT|습관반전/,'balance'],[/소거/,'candle'],[/연쇄|과제분석/,'chain'],[/행동형성|조형|근사/,'stairs'],[/모방|모델/,'mirror'],[/등가|대칭|이행|반사|일치·상징|관계/,'equal'],[/맨드|택트|인트라버벌|언어|에코익|텍스추얼|청자|PECS/,'speech'],[/자극통제|SD|변별|촉구|용암|차폐|뒤덮기/,'traffic'],[/MO|EO|동기|포만|박탈|제지효과|유발/,'water'],[/벌|반응대가|타임아웃/,'storm'],[/부적강화|회피|도피/,'umbrella'],[/CRF|FR|VR|FI|VI|스케줄|매칭법칙|비율긴장|복합|혼합|동시/,'dice'],[/조건반응|조건화|반응적|무조건/,'bell'],[/IOA|일치도|관찰자|타당|신뢰|표류/,'clipboard'],[/그래프|경향|수준|가변|메디안|평균|중앙값|극단값/,'graph'],[/반전|중다|기초선|설계|준거변동/,'switch'],[/지속|지연|빈도|비율|측정|간격|시간표집|IRT|크기|기준도달/,'stopwatch'],[/표적|목표 ?행동|사회적 타당/,'target'],[/강화/,'trophy']];
 const CH={1:'bulb',2:'bulb',3:'target',4:'stopwatch',5:'clipboard',6:'graph',7:'graph',8:'switch',9:'switch',10:'switch',11:'trophy',12:'umbrella',13:'dice',14:'storm',15:'storm',16:'water',17:'traffic',18:'speech',19:'equal',20:'equal',21:'mirror',22:'stairs',23:'chain',24:'candle',25:'balance',26:'traffic',27:'magnifier',28:'coin',29:'check',30:'globe',31:'scales'};
 return (kws,ch)=>{for(const k of kws)for(const [re,n] of RULES)if(re.test(k))return D[n];return D[CH[ch]||'bulb']}})();
-function glsLayout(GL,GP,DD=[]){
-  const sp=$('#tbs');if(!sp)return;const pageEl=sp.querySelector('.tbpage'),svgEl=sp.querySelector('.gll');
-  const narrow=sp.clientWidth<640;sp.classList.toggle('narrow',narrow);
-  const mL=sp.querySelector('.glm.L'),mR=sp.querySelector('.glm.R');mL.innerHTML='';mR.innerHTML='';
-  const S=sp.getBoundingClientRect(),P=pageEl.getBoundingClientRect();
-  const ox=P.left-S.left,oy=P.top-S.top,pw=P.width,ph=P.height;
-  // body text in the scans is about 1/58 of the page width; callouts are set a little smaller than that
-  sp.style.setProperty('--glfs',Math.max(6.5,pw/58*0.88).toFixed(2)+'px');
-  // the scan has its own white margin (body text starts ~4.6% in); pull callouts into it so the gap
-  // between body text and callout is a fifth of what it was
-  sp.style.setProperty('--glin',((0.046*pw+4)*0.8).toFixed(1)+'px');
-  const items=GL.map(([t,x],i)=>{const b=GP[i];const side=narrow?'R':(b?((b[0]+b[2])/2<.5?'L':'R'):(i%2?'R':'L'));
-    return {i,t,x,b,side,ay:b?oy+(b[1]+b[3])/2*ph:null}});
-  DD.forEach((d,k)=>items.push({dd:d.svg,side:narrow?'R':d.side,ay:oy+d.y*ph,k}));
-  const cols={L:mL,R:mR};
-  for(const side of ['L','R']){
-    const col=cols[side];const list=items.filter(o=>o.side===side).sort((a,b)=>(a.ay??1e9)-(b.ay??1e9));
-    for(const o of list){if(o.dd){const d=document.createElement('div');d.className='gld'+(o.k%2?' r':'');d.innerHTML=o.dd;col.appendChild(d);o.el=d;continue}
-      const d=document.createElement('div');d.className='glc';d.innerHTML=`<span class="gn">${o.i+1}</span><b>${esc(o.t)}</b> ${esc(o.x)}`;col.appendChild(d);o.el=d;
-      // a little closer to square: shrink the box width until it is about 1.4 times as wide as tall
-      const full=d.offsetWidth,area=full*d.offsetHeight,w=Math.max(56,Math.min(full,Math.sqrt(area*0.85)));
-      if(w<full){d.style.width=w+'px';d.style[side==='L'?'left':'right']='auto';
-        for(let k=0;k<4&&d.offsetWidth<d.offsetHeight*0.7&&d.offsetWidth<full;k++)d.style.width=Math.min(full,d.offsetWidth*1.12)+'px'}}
-    // crowded margin: give the notes the margin's full width (shorter boxes), then a smaller hand if still too tall,
-    // so they stay next to their words instead of piling up at the bottom
-    const tot=()=>list.reduce((a,o)=>a+o.el.offsetHeight+4,0);
-    if(list.length>1&&tot()>ph*0.62){for(const o of list)if(!o.dd){o.el.style.width='';o.el.style.left='';o.el.style.right='';}
-      for(const f of [0.92,0.85,0.78]){if(tot()<=ph*0.9)break;for(const o of list)if(!o.dd)o.el.style.fontSize=`calc(var(--glfs,10px) * ${1.18*f})`}}
-    // stack: aim each box at its word, never overlap, keep inside the spread
-    let y=oy;const gap=4;for(const o of list){const h=o.el.offsetHeight;const want=o.ay!=null?o.ay-12:y;o.y=Math.max(want,y);y=o.y+h+gap}
-    let bottom=oy+ph;for(let k=list.length-1;k>=0;k--){const o=list[k],h=o.el.offsetHeight;if(o.y+h>bottom){o.y=Math.max(oy,bottom-h)}bottom=o.y-gap}
-    // a second downward pass in case pushing up made boxes collide at the top
-    y=0;for(const o of list){o.y=Math.max(o.y,y);o.el.style.top=o.y+'px';y=o.y+o.el.offsetHeight+gap}
-    col.style.minHeight=y+'px';
-  }
-  sp.style.minHeight=Math.max(...[mL,mR].map(c=>c.scrollHeight),oy+ph)+'px';
-  // leader lines + word underlines
-  svgEl.setAttribute('width',S.width);svgEl.setAttribute('height',sp.offsetHeight);
-  let g='';for(const o of items){if(o.dd||!o.b||!o.el)continue;
-    const [x0,y0,x1,y1]=o.b;const wx0=ox+x0*pw,wx1=ox+x1*pw,wy=oy+y1*ph+1;
-    const er=o.el.getBoundingClientRect();const bx=o.side==='L'?er.right-S.left:er.left-S.left,by=er.top-S.top+9;
-    const sx=o.side==='L'?wx0:wx1,sy=oy+(y0+y1)/2*ph;const mx=(sx+bx)/2;
-    g+=`<path class="u" d="M${wx0} ${wy}H${wx1}"/><path class="l" d="M${sx} ${sy}C${mx} ${sy},${mx} ${by},${bx} ${by}"/>`}
-  svgEl.innerHTML=g}
+const exHTML=e=>`<div class="exn ${e.cls}" data-k="${e.k}"><b>${esc(e.h)}</b>${String(e.t).split('\n').filter(x=>x.trim()).map(x=>`<span>${esc(x.trim())}</span>`).join('')}${e.x?`<i>${esc(e.x)}</i>`:''}</div>`;
+const exSheet=(m,p)=>{const T=TBK(),k=T.pages[p].marks.indexOf(m),e=((T.expl||{})[p]||[])[k];return e?`<div class="exl" style="margin:8px 0 12px">${exHTML({k,h:e[0],t:e[1],x:e[2],cls:'b'})}</div>`:''};
+const fnHTML=(GL,c='')=>GL.length?`<div class="fn ${c}">${GL.map(([t,x],i)=>`<div><sup>${i+1}</sup><b>${esc(t)}</b> ${esc(x)}</div>`).join('')}</div>`:'';
+// side columns: each easy explanation stands beside its passage, in letters as large as the column allows
+function glsLayout(GL,GP,DD=[],EX=[]){
+  const sp=$('#tbs');if(!sp)return;const pageEl=sp.querySelector('.tbpage'),cols={L:sp.querySelector('.glm.L'),R:sp.querySelector('.glm.R')};
+  for(const s of ['L','R']){cols[s].innerHTML='';cols[s].style.minHeight=''}
+  const pw=pageEl.clientWidth,ph=pageEl.clientHeight,gap=7;
+  sp.style.setProperty('--glfs',Math.max(7.5,pw/58*0.95).toFixed(2)+'px');
+  const top=6,end=Math.max(ph,sp.clientHeight)-6;
+  const add=(side,html)=>{cols[side].insertAdjacentHTML('beforeend',html);return cols[side].lastElementChild};
+  const H=o=>o.el.offsetHeight,sum=l=>l.reduce((a,o)=>a+H(o)+gap,0);
+  const stack=l=>{let y=top;for(const o of l){o.y=Math.max(o.ay,y);y=o.y+H(o)+gap}let b=end;for(let i=l.length-1;i>=0;i--){const o=l[i];if(o.y+H(o)>b)o.y=b-H(o);b=o.y-gap}y=top;for(const o of l){o.y=Math.max(o.y,y);y=o.y+H(o)+gap}};
+  const N={L:[],R:[]};for(const e of EX)N[e.side].push({...e,home:e.side,ay:e.y*ph-4,el:add(e.side,exHTML(e))});
+  const F=[1.34,1.24,1.14,1.06,.98,.9,.83],base=Math.max(8,pw/58);let fi=0;const setF=()=>sp.style.setProperty('--exfs',(base*F[fi]).toFixed(2)+'px');setF();
+  const over=s=>sum(N[s])>(end-top)*(fi<2?.6:1);
+  while((over('L')||over('R'))&&fi<F.length-1){if(fi>=4){const s=over('L')?'L':'R',q=s==='L'?'R':'L';const o=N[s].length>1&&[...N[s]].sort((a,b)=>H(a)-H(b)).find(o=>sum(N[q])+H(o)+gap<=end-top);
+      if(o){N[s].splice(N[s].indexOf(o),1);N[q].push(o);o.side=q;cols[q].appendChild(o.el);continue}}fi++;setF()}
+  let low=end;for(const s of ['L','R']){N[s].sort((a,b)=>a.ay-b.ay);stack(N[s]);for(const o of N[s]){o.el.style.top=o.y+'px';low=Math.max(low,o.y+H(o))}}
+  DD.forEach((d,k)=>{const el=add(d.side,`<div class="gld${k%2?' r':''}">${d.svg}</div>`),h=el.offsetHeight+8,ay=d.y*ph;let best=null,y=top;
+    for(const o of [...N[d.side],{y:end+gap,el:{offsetHeight:0}}]){const hi=o.y-gap-h;if(hi>=y){const v=Math.min(hi,Math.max(y,ay));if(best===null||Math.abs(v-ay)<Math.abs(best-ay))best=v}y=o.y+H(o)+gap}
+    if(best===null){el.remove();return}el.style.top=best+4+'px';N[d.side].push({y:best,el});N[d.side].sort((a,b)=>a.y-b.y)});
+  if(low>end)for(const s of ['L','R'])cols[s].style.minHeight=low+8+'px';
+  sp.querySelectorAll('.exn').forEach(b=>b.onclick=()=>{const p=+location.hash.split('/')[1];tbSheet(TBK().pages[p].marks[+b.dataset.k],p)});
+  window.__lay={f:F[fi],over:Math.round(low-end),moved:[...N.L,...N.R].filter(o=>o.home&&o.home!==o.side).length}}
 function tbStep(d){const m=location.hash.match(/^#tb\/(\d+)/);if(!m)return;const n=+m[1]+d;if(TBK().pages[n])history.replaceState(null,'','#tb/'+n),route()}
 function tbSheet(m,p){$('#sheet')?.remove();const s=document.createElement('div');s.id='sheet';
-  s.innerHTML=`<div class="sh"><div class="row" style="justify-content:space-between"><b>p.${p} · 이 부분에서 나온 문항</b><button class="btn" id="shx">닫기</button></div>${tbGroups(m.g)}</div>`;
+  s.innerHTML=`<div class="sh"><div class="row" style="justify-content:space-between"><b>p.${p} · 이 부분에서 나온 문항</b><button class="btn" id="shx">닫기</button></div>${exSheet(m,p)}${tbGroups(m.g)}</div>`;
   s.onclick=e=>{if(e.target===s)s.remove()};document.body.appendChild(s);shx.onclick=()=>s.remove();wireRefs(s);
   s.querySelectorAll('[data-ref],[data-refs]').forEach(b=>b.addEventListener('click',()=>s.remove()))}
 
