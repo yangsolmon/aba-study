@@ -212,11 +212,11 @@ a.tbl{color:var(--acc);font-weight:700;text-decoration:none;border-bottom:1px do
 .tbm.pin{width:24px;height:24px;border-radius:50%;border:2px solid #fff;transform:translate(-35%,-35%);color:#fff;font:700 12px/20px system-ui;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .tbm.pin.b{background:#e0a800}.tbm.pin.m{background:#2f86d6}.tbm.pin.bm{background:#d9363e}
 .tbleg{font-size:12px;margin:6px 2px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tbleg i{display:inline-block;width:18px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
-.tbspread{--w:min(calc(100vw - 48px),1160px);position:relative;display:grid;grid-template-columns:minmax(0,1fr) calc(var(--pw)*var(--vis)) minmax(0,1fr);--pw:calc(var(--w)*.6);grid-template-rows:auto 1fr;width:var(--w);margin-left:calc((100% - var(--w))/2);background:#fbfaf6;border-radius:10px;border:1px solid var(--line);overflow:hidden}
+.tbspread{--w:min(calc(100vw - 48px),1080px);position:relative;display:grid;grid-template-columns:minmax(0,1fr) calc(var(--pw)*var(--vis)) minmax(0,1fr);--pw:calc(var(--w)*.71);grid-template-rows:auto 1fr;width:var(--w);margin-left:calc((100% - var(--w))/2);background:#fbfaf6;border-radius:10px;border:1px solid var(--line);overflow:hidden}
 .tbspread .tbwrap{border:0;border-radius:0;overflow:visible;grid-column:2;grid-row:1}.tbspread .fn{grid-column:2;grid-row:2;margin:0;padding:8px 12px 14px;border-top:1px solid #ddd8c8}
 .glm{position:relative;grid-row:1/3;background:#fbfaf6}.glm.L{grid-column:1;border-right:1px solid #ddd8c8}.glm.R{grid-column:3;border-left:1px solid #ddd8c8}
 .glm>*{position:absolute;box-sizing:border-box}.glm.L>*{left:7px;right:3px}.glm.R>*{left:3px;right:7px}
-.tbspread .tbpage{width:var(--pw)!important;margin-left:calc(var(--pw)*var(--cl)*-1)}.tbspread .tbpage img{clip-path:inset(0 calc(var(--cr)*100%) 0 calc(var(--cl)*100%))}
+.tbspread .tbpage{width:var(--pw)!important;margin:0 0 calc(var(--pw)*var(--ar)*var(--cb)*-1) calc(var(--pw)*var(--cl)*-1)}.tbspread .tbpage img{clip-path:inset(0 calc(var(--cr)*100%) calc(var(--cb)*100%) calc(var(--cl)*100%))}
 .tbspread .tbstar{font-size:max(4.5px,.45vw);transform:translate(calc(-100% - 1px),-20%)}.tbspread .tbstar.R{transform:translate(1px,-20%)}
 .fn{border-top:1px solid #777;padding-top:6px;columns:2;column-gap:18px;color:#444;font-size:var(--glfs,8px);line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;background:none}
 .fn div{break-inside:avoid;padding-left:1.7em;text-indent:-1.7em;margin-bottom:.15em}.fn sup{display:inline-block;width:1.7em;text-indent:0;color:#0f766e;font-weight:700;font-size:1em;vertical-align:baseline}.fn b{color:#222}
@@ -757,11 +757,13 @@ VIEWS.tb=p=>{p=+p;const T=TBK();const pg=T&&T.pages[p];if(!pg)return goto('textb
   const wide=innerWidth>=700,glsOn=REC.glsOff!==1;const glsSide=(GL.length||DD.length||EX.length)&&glsOn&&TBZ===1&&wide;
   // side blank kept beside the text: a third of the former distance between text and explanation box
   const CR=(pg.tx?[pg.tx[0],1-pg.tx[1]]:[.02,.02]).map(b=>Math.max(0,b-Math.min(.022,Math.max(.008,(b+.013)/3-.006))).toFixed(4));
+  // and the same blank under the last line of the page
+  const CB=pg.ty&&f.w?Math.max(0,1-pg.ty-((pg.tx?pg.tx[0]-CR[0]+1-pg.tx[1]-CR[1]:.03)/2+.005)*f.w/f.h).toFixed(4):0;
   main.innerHTML=`<div class="tbbar"><button class="btn" id="pp" ${T.pages[p-1]?'':'disabled'}>‹</button>
     <span class="small"><b>p.${p}</b> <span class="muted">/ 771</span></span>
     <button class="btn" id="zm">${TBZ>1?'축소':'확대'}</button><button class="btn" id="hi">${show?'표시 끄기':'표시 켜기'}</button>${GL.length||DD.length||EX.length?`<button class="btn" id="gl">${REC.glsOff===1?'풀이 켜기':'풀이 끄기'}</button>`:''}
     <button class="btn" id="np" ${T.pages[p+1]?'':'disabled'}>›</button></div>
-   ${glsSide?`<div class="tbspread" id="tbs" style="--cl:${CR[0]};--cr:${CR[1]};--vis:${(1-CR[0]-CR[1]).toFixed(4)}"><div class="glm L"></div>`:''}<div class="tbwrap" id="tbw"><div class="tbpage" style="width:${TBZ*100}%;${f.w?`aspect-ratio:${f.w}/${f.h}`:''}"><img data-fig="${pg.img}" alt="교과서 ${p}쪽">${boxes}${glsOn?GP.map((b,i)=>b?`<span class="fnu" style="left:${b[0]*100}%;top:${b[1]*100}%;width:${(b[2]-b[0])*100}%;height:${(b[3]-b[1])*100}%"><i>${i+1}</i></span>`:'').join(''):''}</div></div>${glsSide?`<div class="glm R"></div>${fnHTML(GL)}</div>`:''}
+   ${glsSide?`<div class="tbspread" id="tbs" style="--cl:${CR[0]};--cr:${CR[1]};--vis:${(1-CR[0]-CR[1]).toFixed(4)};--cb:${CB};--ar:${f.w?(f.h/f.w).toFixed(4):1.4}"><div class="glm L"></div>`:''}<div class="tbwrap" id="tbw"><div class="tbpage" style="width:${TBZ*100}%;${f.w?`aspect-ratio:${f.w}/${f.h}`:''}"><img data-fig="${pg.img}" alt="교과서 ${p}쪽">${boxes}${glsOn?GP.map((b,i)=>b?`<span class="fnu" style="left:${b[0]*100}%;top:${b[1]*100}%;width:${(b[2]-b[0])*100}%;height:${(b[3]-b[1])*100}%"><i>${i+1}</i></span>`:'').join(''):''}</div></div>${glsSide?`<div class="glm R"></div>${fnHTML(GL)}</div>`:''}
    ${show&&pg.marks.length?`<div class="tbleg muted"><span><i style="background:rgba(255,221,0,.6)"></i>원저 문항</span><span><i style="background:rgba(120,195,255,.6)"></i>응용모의 문항</span><span><i style="background:rgba(255,95,95,.6)"></i><b>둘 다 (더 중요)</b></span><span>● 그림·표 속 문항</span><span style="color:#d1203d">별 1개 1~2문항 · 2개 3~5문항 · 3개 6문항 이상</span><span>칠한 곳을 누르면 문항이 보여요</span></div>`:''}
    ${EX.length&&!glsSide&&glsOn?`<div class="exl">${EX.map(exHTML).join('')}</div>`:''}
    ${!glsSide&&glsOn?fnHTML(GL,'ph'):''}
@@ -833,22 +835,24 @@ function glsLayout(GL,GP,DD=[],EX=[]){
   for(const s of ['L','R']){cols[s].innerHTML='';cols[s].style.minHeight=''}
   const pw=pageEl.clientWidth,ph=pageEl.clientHeight,gap=7;
   sp.style.setProperty('--glfs',Math.max(7.5,pw/58*0.95).toFixed(2)+'px');
-  const top=6,end=Math.max(ph,sp.clientHeight)-6;
+  const top=6,vis=sp.clientHeight-6;let end=vis;
   const add=(side,html)=>{cols[side].insertAdjacentHTML('beforeend',html);return cols[side].lastElementChild};
   const H=o=>o.el.offsetHeight,sum=l=>l.reduce((a,o)=>a+H(o)+gap,0);
   const stack=l=>{let y=top;for(const o of l){o.y=Math.max(o.ay,y);y=o.y+H(o)+gap}let b=end;for(let i=l.length-1;i>=0;i--){const o=l[i];if(o.y+H(o)>b)o.y=b-H(o);b=o.y-gap}y=top;for(const o of l){o.y=Math.max(o.y,y);y=o.y+H(o)+gap}};
   const N={L:[],R:[]};for(const e of EX)N[e.side].push({...e,home:e.side,ay:e.y*ph-4,el:add(e.side,exHTML(e))});
-  const F=[1.34,1.24,1.14,1.06,.98,.9,.83],base=Math.max(8,pw/58);let fi=0;const setF=()=>sp.style.setProperty('--exfs',(base*F[fi]).toFixed(2)+'px');setF();
-  const over=s=>sum(N[s])>(end-top)*(fi<2?.6:1);
-  while((over('L')||over('R'))&&fi<F.length-1){if(fi>=4){const s=over('L')?'L':'R',q=s==='L'?'R':'L';const o=N[s].length>1&&[...N[s]].sort((a,b)=>H(a)-H(b)).find(o=>sum(N[q])+H(o)+gap<=end-top);
+  const F=[1,.95,.9,.85],base=Math.max(7.5,pw/60);let fi=0;const setF=()=>sp.style.setProperty('--exfs',(base*F[fi]).toFixed(2)+'px');setF();
+  const over=s=>sum(N[s])>end-top;
+  // a page that ends early: let the columns run on below it rather than shrink the letters
+  if(over('L')||over('R'))end=Math.max(vis,ph-6);
+  while((over('L')||over('R'))&&fi<F.length-1){if(fi>=1){const s=over('L')?'L':'R',q=s==='L'?'R':'L';const o=N[s].length>1&&[...N[s]].sort((a,b)=>H(a)-H(b)).find(o=>sum(N[q])+H(o)+gap<=end-top);
       if(o){N[s].splice(N[s].indexOf(o),1);N[q].push(o);o.side=q;cols[q].appendChild(o.el);continue}}fi++;setF()}
-  let low=end;for(const s of ['L','R']){N[s].sort((a,b)=>a.ay-b.ay);stack(N[s]);for(const o of N[s]){o.el.style.top=o.y+'px';low=Math.max(low,o.y+H(o))}}
+  let low=vis;for(const s of ['L','R']){N[s].sort((a,b)=>a.ay-b.ay);stack(N[s]);for(const o of N[s]){o.el.style.top=o.y+'px';low=Math.max(low,o.y+H(o))}}
   DD.forEach((d,k)=>{const el=add(d.side,`<div class="gld${k%2?' r':''}">${d.svg}</div>`),h=el.offsetHeight+8,ay=d.y*ph;let best=null,y=top;
     for(const o of [...N[d.side],{y:end+gap,el:{offsetHeight:0}}]){const hi=o.y-gap-h;if(hi>=y){const v=Math.min(hi,Math.max(y,ay));if(best===null||Math.abs(v-ay)<Math.abs(best-ay))best=v}y=o.y+H(o)+gap}
     if(best===null){el.remove();return}el.style.top=best+4+'px';N[d.side].push({y:best,el});N[d.side].sort((a,b)=>a.y-b.y)});
-  if(low>end)for(const s of ['L','R'])cols[s].style.minHeight=low+8+'px';
+  if(low>vis)for(const s of ['L','R'])cols[s].style.minHeight=low+8+'px';
   sp.querySelectorAll('.exn').forEach(b=>b.onclick=()=>{const p=+location.hash.split('/')[1];tbSheet(TBK().pages[p].marks[+b.dataset.k],p)});
-  window.__lay={f:F[fi],over:Math.round(low-end),moved:[...N.L,...N.R].filter(o=>o.home&&o.home!==o.side).length}}
+  window.__lay={f:F[fi],over:Math.round(low-end),grow:Math.round(low-vis),moved:[...N.L,...N.R].filter(o=>o.home&&o.home!==o.side).length}}
 function tbStep(d){const m=location.hash.match(/^#tb\/(\d+)/);if(!m)return;const n=+m[1]+d;if(TBK().pages[n])history.replaceState(null,'','#tb/'+n),route()}
 function tbSheet(m,p){$('#sheet')?.remove();const s=document.createElement('div');s.id='sheet';
   s.innerHTML=`<div class="sh"><div class="row" style="justify-content:space-between"><b>p.${p} · 이 부분에서 나온 문항</b><button class="btn" id="shx">닫기</button></div>${exSheet(m,p)}${tbGroups(m.g)}</div>`;
