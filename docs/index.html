@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ABA 학습">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -215,9 +216,10 @@ a.tbl{color:var(--acc);font-weight:700;text-decoration:none;border-bottom:1px do
 .tbspread .tbwrap{border:0;border-radius:0}
 .tbspread.narrow{grid-template-columns:0 70% 30%}.tbspread.narrow .glm.L{visibility:hidden;overflow:hidden}
 .glm{position:relative;z-index:2}.glm.L .glc{right:calc(4px - var(--glin,0px))}.glm.R .glc{left:calc(4px - var(--glin,0px))}
-.glc{position:absolute;left:4px;right:4px;font-size:var(--glfs,10px);line-height:1.35;color:#3b3b3b;background:#fffaf0;border:1px solid #f0d9a8;border-radius:7px;padding:4px 6px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
-.glm.L .glc{border-right:3px solid #e8a33d}.glm.R .glc{border-left:3px solid #e8a33d}
-.glc b{color:#b4580e;font-weight:700}.glc .gn{display:inline-block;min-width:1.35em;height:1.35em;line-height:1.35em;border-radius:.7em;background:#e8a33d;color:#fff;font-size:.85em;text-align:center;margin-right:3px;vertical-align:1px}
+.glc{position:absolute;left:4px;right:4px;font-family:'Gaegu','Nanum Pen Script','Comic Sans MS',cursive,sans-serif;font-size:calc(var(--glfs,10px) * 1.18);line-height:1.12;color:#2b2b2b;background:#fffdf5;border:1.6px solid #3a3a3a;border-radius:16px 6px 14px 5px/6px 14px 5px 16px;padding:4px 6px 5px;box-shadow:2px 2px 0 rgba(232,163,61,.55);transform:rotate(var(--rot,0deg))}
+.glc:nth-child(3n+1){--rot:-1.4deg;background:#fffbe6}.glc:nth-child(3n+2){--rot:1.1deg;background:#f2f9ff}.glc:nth-child(3n){--rot:-.6deg;background:#f6fff0}
+
+.glc b{color:#c2410c;font-weight:700;background:linear-gradient(transparent 58%,rgba(255,214,90,.7) 58%);padding:0 1px}.glc .gn{display:inline-block;min-width:1.35em;height:1.35em;line-height:1.35em;border-radius:.7em;background:#e8a33d;color:#fff;font-size:.85em;text-align:center;margin-right:3px;vertical-align:1px}
 .tbspread.narrow .glc{padding:3px 5px}
 .gll{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
 .gll .l{fill:none;stroke:#e8a33d;stroke-width:.5;opacity:.85}.gll .u{stroke:#e8a33d;stroke-width:.8;opacity:.85}
@@ -754,7 +756,7 @@ VIEWS.tb=p=>{p=+p;const T=TBK();const pg=T&&T.pages[p];if(!pg)return goto('textb
   $('#gl')?.addEventListener('click',()=>{REC.glsOff=REC.glsOff===1?0:1;saveRec();route()});
   if(glsSide){const im=main.querySelector('.tbpage img');const go=()=>glsLayout(GL,GP);
     if(im.complete&&im.naturalWidth)requestAnimationFrame(go);else im.addEventListener('load',go,{once:true});
-    clearTimeout(window.__glsT);window.__glsT=setTimeout(go,600);
+    clearTimeout(window.__glsT);window.__glsT=setTimeout(go,600);document.fonts&&document.fonts.ready.then(()=>$('#tbs')&&go());
     window.onresize=()=>{clearTimeout(window.__glsR);window.__glsR=setTimeout(()=>$('#tbs')&&glsLayout(GL,GP),150)}}
   main.querySelectorAll('.tbm').forEach(b=>b.onclick=e=>{e.stopPropagation();tbSheet(pg.marks[+b.dataset.k],p)});
   main.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>goto('tbch/'+b.dataset.ch));
