@@ -1,7 +1,7 @@
 // Offline support. Only ciphertext is ever cached; decrypted content lives in memory only.
 // Figures are requested as fig/<id>.bin?v=<salt tag>, so a new password (new salt) means new URLs:
 // they can be served cache-first. Everything else is network-first with the cache as fallback.
-const CACHE = 'aba-study-v66';
+const CACHE = 'aba-study-v67';
 // recordings: kept across app versions, newest 120 parts only (about 60 MB)
 const AUDIO = 'aba-audio-1';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'core.json'];
@@ -37,4 +37,8 @@ self.addEventListener('fetch', e => {
       return r;
     }).catch(() => caches.match(e.request, { ignoreSearch: true }))
   );
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(l => l[0] ? l[0].focus() : self.clients.openWindow('./')));
 });
