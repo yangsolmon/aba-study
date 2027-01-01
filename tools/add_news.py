@@ -15,6 +15,7 @@ for x in new:
     if not re.match(r'\d{4}-\d\d-\d\d$', x.get('pd', '')) or x['pd'] > dt.date.today().isoformat(): e.append('pd')
     if not x.get('src') or any(not (isinstance(c, int) and 1 <= c <= 31) for c in x.get('ch', [])): e.append('src/ch')
     if re.search(r'(습니다|해요|에요|예요|세요)[.!?]?(\s|$)', x.get('s', '') + ' ' + x.get('w', '')): e.append('style: ~다 or noun endings only')
+    if re.search('BACB|BCBA|BCaBA|bacb', json.dumps(x, ensure_ascii=False)) and x.get('k') == 'exam': e.append('BACB news is not wanted')
     if re.search('흰' + '둥이', json.dumps(x, ensure_ascii=False)): e.append('nickname')
     if e: bad.append((x.get('t'), e)); continue
     if x['u'] in have: print('already there:', x['t']); continue
