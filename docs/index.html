@@ -723,6 +723,7 @@ VIEWS.practice=()=>{setTitle('문제 풀기','practice');
   const part=(lab,refs,go)=>{const a=acc(refs);return `<button class="tile" data-go="${go}"><div class="t">${lab}</div><div class="s">${a.done}/${a.n}${a.done?' · '+a.pct+'%':''}</div>${bar(a.done,a.n)}</button>`};
   main.innerHTML=`
   <div class="grid two">${tile('target','var(--c-prac)','맞춤 퀴즈','출처·주제·범위를 골라서','data-go="custom"')}${tile('flag','var(--c-strat)','실전 모의고사','KBA 형식 80문항 · 120분','data-go="exam"')}</div>
+  ${(TBK()||{}).pdf?'<button class="btn" style="width:100%;margin-top:10px" data-go="pdf">📄 문제집 PDF 받기</button>':''}
   <div class="sec-t">원저 『ABA 모듈 테스트』</div>
   <div class="grid">${Array.from({length:10},(_,i)=>part('Part '+(i+1),partRefs(i+1),'list/B/'+(i+1))).join('')}</div>
   <div class="sec-t">응용모의고사</div>
@@ -3019,7 +3020,7 @@ VIEWS.tbveasy=(n,p)=>ezView(n,'veasy',p);
 VIEWS.tbman=n=>{const T=TBK();if(+n)return ezView(n,'man');if(!T.man)return goto('textbook');setTitle('실천 매뉴얼','textbook');
   const row=(c)=>`<button class="mnr" data-go="tbman/${c.n}"><b>${c.n}장 ${esc(c.title)}</b><small>${[...T.man[c.n].matchAll(/data-ezj="[^"]+">(.*?)<\/a>/g)].map(m=>m[1].replace(/<[^>]+>/g,'')).filter(x=>x!=='한 장 점검표').join(' · ')}</small></button>`;
   let pt='';main.innerHTML=`<p class="intro">교과서에서 직접 해 봐야 하는 일만 골라, 언제 쓰고 어떤 순서로 하는지 적은 매뉴얼이다. 장마다 끝에 한 장 점검표가 있다.</p>
-   <button class="btn pri" style="width:100%" data-go="pdf">📄 매뉴얼·해설·기록지 PDF 받기</button>
+   <button class="btn pri" style="width:100%" data-go="pdf">📄 PDF 받기 (교과서·해설·매뉴얼·문제집)</button>
    ${T.manIdx?`<div class="sec-t">이럴 때는 여기부터</div><div class="card hm mnx">${T.manIdx.map(([q,l])=>`<div class="mnq"><span>${esc(q)}</span><span>${l.map(n=>`<button class="btn" data-go="tbman/${n}">${n}장</button>`).join('')}</span></div>`).join('')}</div>`:''}
    ${T.chapters.filter(c=>T.man[c.n]).map(c=>{const h=c.part_title!==pt?`<div class="sec-t">${c.part}부 · ${esc(c.part_title)}</div>`:'';pt=c.part_title;return h+row(c)}).join('')}`;
   main.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goto(b.dataset.go))};
@@ -3033,8 +3034,8 @@ async function pdfGet(x,onp){if(PDFU[x.id])return PDFU[x.id];let b;
 const pdfSave=o=>{const a=document.createElement('a');a.href=o.u;a.download=o.f.name;document.body.append(a);a.click();a.remove()};
 VIEWS.pdf=()=>{const L=TBK().pdf;if(!L)return goto('textbook');setTitle('PDF 받기','textbook');
   const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  main.innerHTML=`<p class="intro">A4 크기 PDF다. 받아 두면 인터넷 없이 보고, 쪽을 골라 인쇄할 수 있다.</p>${L.map((x,i)=>`<div class="card pdfc" style="border-left:6px solid ${x.c}"><h3>${esc(x.t)}</h3><p class="small muted" style="margin:4px 0 10px">${esc(x.s)}<br>${x.p}쪽 · ${(x.b/1048576).toFixed(1)}MB</p><div class="btns" data-i="${i}"><button class="btn pri pg">받기</button></div></div>`).join('')}
-   <p class="small muted">받은 PDF에는 비밀번호가 없다. 교과서를 바탕으로 만든 개인 공부 자료이니 다른 사람에게 보내거나 인터넷에 올리지 않는다.</p>`;
+  main.innerHTML=`<p class="intro">A4 크기 PDF다. 받아 두면 인터넷 없이 보고, 쪽을 골라 인쇄할 수 있다.</p>${L.map((x,i)=>`${x.g&&x.g!==(L[i-1]||{}).g?`<div class="sec-t">${esc(x.g)}</div>`:''}<div class="card pdfc" style="border-left:6px solid ${x.c}"><h3>${esc(x.t)}</h3><p class="small muted" style="margin:4px 0 10px">${esc(x.s)}<br>${x.p}쪽 · ${(x.b/1048576).toFixed(1)}MB</p><div class="btns" data-i="${i}"><button class="btn pri pg">받기</button></div></div>`).join('')}
+   <p class="small muted">받은 PDF에는 비밀번호가 없다. 교과서와 문제집을 담은 개인 공부 자료이니 다른 사람에게 보내거나 인터넷에 올리지 않는다.</p>`;
   main.querySelectorAll('.pg').forEach(b=>b.onclick=async()=>{const w=b.parentElement,x=L[w.dataset.i];b.disabled=true;
     try{const o=await pdfGet(x,p=>{b.textContent=`받는 중 ${Math.round(p*100)}%`});if(!w.isConnected)return;
       const sh=navigator.canShare&&navigator.canShare({files:[o.f]});
