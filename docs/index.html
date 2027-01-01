@@ -259,7 +259,7 @@ body.inquiz main{padding-bottom:calc(env(safe-area-inset-bottom) + 150px)}
 #zoom{position:fixed;inset:0;z-index:20;background:rgba(8,12,18,.9);overflow:auto;-webkit-overflow-scrolling:touch}
 #zoom img{display:block;background:#fff;max-width:none;margin:calc(env(safe-area-inset-top) + 56px) auto 24px;border-radius:6px}
 #zoom button{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:12px;border:0;border-radius:20px;background:#fff;color:#222;padding:8px 16px;font-weight:700}
-.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 130px);transform:translateX(-50%);background:#1f2a37;color:#fff;border-radius:12px;padding:9px 16px;font-size:.86rem;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 130px);transform:translateX(-50%);background:#1f2a37;color:#fff;border-radius:12px;padding:9px 16px;font-size:.86rem;z-index:68;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 mark{background:#ffe58a;color:inherit;border-radius:3px;padding:0 1px}
 .tbbar{position:sticky;top:calc(env(safe-area-inset-top) + 57px);z-index:3;display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:var(--bg);padding:6px 0 8px}
@@ -363,7 +363,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .pod{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end;text-align:center}.pod>div{min-width:0}.pod>div>span{display:block;font-size:4rem;line-height:1}.pod .pd1>span{font-size:5.4rem}.pod b,.pod small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pod em{display:block;font-style:normal;font-size:1.5rem;border-radius:16px 16px 0 0;background:var(--soft);padding-top:6px;min-height:46px;margin-top:6px}.pod .pd1 em{min-height:78px;background:#ffe08a}.pod .pd2 em{min-height:60px}.pod .pme b{color:var(--brand)}
 .rkt{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}.rkt .btn{padding:8px 2px;font-size:.8rem;white-space:nowrap}.rkr{display:flex;align-items:center;gap:12px;padding:7px 8px;border-radius:16px}.rkr>b{width:24px;text-align:center}.rkr>span{font-size:2.4rem;line-height:1}.rkr>div{flex:1}.rkr.me{background:var(--soft);font-weight:700}
 @media (prefers-reduced-motion:reduce){nav.tabs button.on svg,.tile:hover .ic,#yay{animation:none}}
-.pnm{flex-basis:100%;display:block;font-size:.86rem}.pnm>span{display:flex;align-items:center;gap:6px;margin-bottom:4px}.pnm input{flex:1;min-width:0;font:inherit;font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit}.pnm i{font-style:normal;opacity:.7}</style>
+.pnm{flex-basis:100%;display:block;font-size:.86rem}.pnm>span{display:flex;align-items:center;gap:6px;margin-bottom:4px}.pnm input{flex:1;min-width:0;font:inherit;font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit}.pnm i{font-style:normal;opacity:.7}.pv{position:fixed;inset:0;z-index:65;display:flex;flex-direction:column;background:#4b5563;color:var(--ink,inherit)}.pvt,.pvf{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--line)}.pvt{padding-top:calc(8px + env(safe-area-inset-top))}.pvf{justify-content:center;border:0;border-top:1px solid var(--line);padding-bottom:calc(8px + env(safe-area-inset-bottom))}.pvt b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pvt .bk{width:40px;height:40px;border:0;background:none;color:inherit;transform:rotate(180deg);display:grid;place-items:center}.pvt .bk svg{width:22px;height:22px}.pv .btn{min-height:40px;padding:6px 12px;margin:0}.pvf label{display:flex;align-items:center;gap:5px;font-size:.9rem;white-space:nowrap}.pvf input{width:52px;font:inherit;font-size:16px;text-align:center;padding:6px 2px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit}.pvb{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;outline:0;position:relative}.pvi{position:relative;margin:0 auto}.pp{position:absolute;left:0;background:#fff;box-shadow:0 1px 4px #0006}.pp canvas{width:100%;height:100%;display:block}.pp a{position:absolute}.pvm{color:#fff;text-align:center;padding:30vh 20px 0;margin:0;line-height:1.7}.pvs{position:absolute;left:0;right:0;bottom:0;max-height:75%;overflow:auto;background:var(--panel);border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #0006;z-index:1}.pvs[hidden]{display:none}.pvs h3{margin:0 0 10px}.pvs .cl{width:100%;margin-top:12px}.pvo button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;font-size:.92rem;padding:10px 4px}.pvo .d0{font-weight:700}.pvo .d1{padding-left:18px}.pvo .d2{padding-left:34px;font-size:.86rem}</style>
 </head>
 <body>
 <div id="lock">
@@ -3033,16 +3033,13 @@ async function pdfGet(x,onp){if(PDFU[x.id])return PDFU[x.id];const out=[];let n=
   const f=new File(out,x.f,{type:'application/pdf'});if(f.size!==x.b||await f.slice(0,5).text()!=='%PDF-')throw new Error('broken');return PDFU[x.id]={f,u:URL.createObjectURL(f)}}
 const pdfSave=f=>{const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)};
 const pdfName=(v,d)=>{v=v.replace(/[\\/:*?"<>|\x00-\x1f]/g,' ').replace(/\s+/g,' ').trim().replace(/(\.pdf)+$/i,'').replace(/^[. ]+|[. ]+$/g,'').slice(0,80);return (v||d.replace(/\.pdf$/i,''))+'.pdf'};
-VIEWS.pdf=()=>{const L=TBK().pdf;if(!L)return goto('textbook');setTitle('PDF 받기','textbook');
+/* name, folder and save buttons: on the card and inside the viewer */
+function pdfPanel(w,x,o){
   const andr=/Android/.test(navigator.userAgent),ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  main.innerHTML=`<p class="intro">A4 크기 PDF다. 받아 두면 인터넷 없이 보고, 쪽을 골라 인쇄할 수 있다.</p>${/KAKAOTALK|NAVER\(|FBAN|FBAV|Instagram|; wv\)/i.test(navigator.userAgent)?'<p class="card small">지금은 다른 앱 안의 브라우저라 PDF가 제대로 저장되지 않을 수 있다. 크롬이나 사파리에서 이 주소를 열고 받는다.</p>':''}${L.map((x,i)=>`${x.g&&x.g!==(L[i-1]||{}).g?`<div class="sec-t">${esc(x.g)}</div>`:''}<div class="card pdfc" style="border-left:6px solid ${x.c}"><h3>${esc(x.t)}</h3><p class="small muted" style="margin:4px 0 10px">${esc(x.s)}<br>${x.p}쪽 · ${(x.b/1048576).toFixed(1)}MB</p><div class="btns" data-i="${i}"><button class="btn pri pg">받기</button></div></div>`).join('')}
-   <p class="small muted">받은 PDF에는 비밀번호가 없다. 교과서와 문제집을 담은 개인 공부 자료이니 다른 사람에게 보내거나 인터넷에 올리지 않는다.</p>`;
-  main.querySelectorAll('.pg').forEach(b=>b.onclick=async()=>{const w=b.parentElement,x=L[w.dataset.i];b.disabled=true;
-    try{const o=await pdfGet(x,p=>{b.textContent=`받는 중 ${Math.round(p*100)}%`});if(!w.isConnected)return;
       const sh=navigator.canShare&&navigator.canShare({files:[o.f]}),pick=!!window.showSaveFilePicker;
       w.innerHTML=`<label class="pnm"><span>파일 이름</span><span><input type="text" maxlength="80" autocomplete="off" spellcheck="false"><i>.pdf</i></span></label>
        ${ios&&sh?'<button class="btn pri shr">저장 위치 고르기</button>':pick?'<button class="btn pri loc">저장 위치 고르기</button><button class="btn sv">내려받기 폴더에 저장</button>':'<button class="btn pri sv">이 이름으로 저장</button>'}
-       ${andr?(sh&&o.f.size<5e7?'<button class="btn shr">PDF 앱으로 보내기</button>':''):`<a class="btn" href="${o.u}" target="_blank" rel="noopener">열어 보기</a>`}
+       ${andr?(sh&&o.f.size<5e7?'<button class="btn shr">PDF 앱으로 보내기</button>':''):''}
        <p class="small muted" style="flex-basis:100%;margin:4px 0 0">${ios&&sh?'누른 뒤 파일에 저장을 고르면 폴더를 정할 수 있다.':pick?'누르면 저장 창이 열린다. 폴더를 고르고 이름도 다시 고칠 수 있다.':'이 브라우저는 저장 위치를 고르는 창을 지원하지 않아 정해진 내려받기 폴더에 저장된다. 크롬 최신판에서는 고를 수 있다.'}</p>`;
       const q=c=>w.querySelector(c),inp=q('input');inp.value=x.f.replace(/\.pdf$/i,'');
       const named=()=>{const n=pdfName(inp.value,x.f);inp.value=n.slice(0,-4);return new File([o.f],n,{type:'application/pdf'})};
@@ -3067,8 +3064,83 @@ VIEWS.pdf=()=>{const L=TBK().pdf;if(!L)return goto('textbook');setTitle('PDF 받
         try{const s=await h.createWritable();await s.write(f);await s.close();
           const n=(await h.getFile()).size;if(n!==f.size)throw new DOMException('','Size'+n);say(`저장했다: ${h.name}`);back()}
         catch(e){inst('write '+e.name)}};
-      toast('받았다. 이름을 확인하고 저장하면 된다')
-    }catch(e){b.disabled=false;b.textContent='다시 받기';toast('받지 못했다. 인터넷 연결을 확인한 뒤 다시 누르면 된다')}})};
+}
+/* the book opens here, inside the app: phones often have no program tied to PDF files. pdf.js (Mozilla, Apache 2.0) is served from our own folder */
+let PJS=null,PVB=0;   // PVB: opened from the list, so closing is one step back
+const pdfLib=()=>PJS||(PJS=import('./pdfjs/pdf.min.js').then(m=>{m.GlobalWorkerOptions.workerSrc=new URL('pdfjs/pdf.worker.min.js',document.baseURI).href;return m}).catch(e=>{PJS=null;throw e}));
+const pdfPos=(k,v)=>{let m={};try{m=JSON.parse(localStorage.getItem('abaPdfPos'))||{}}catch(e){}if(v===undefined)return m[k]||1;m[k]=v;try{localStorage.setItem('abaPdfPos',JSON.stringify(m))}catch(e){}};
+VIEWS.pdfv=async i=>{const L=TBK().pdf,x=L&&L[+i];if(!x)return goto('pdf');setTitle(x.t,'textbook');
+  main.innerHTML=`<div class="pv" role="dialog" aria-label="${esc(x.t)}"><div class="pvt"><button class="bk" aria-label="닫기">${svg('chev')}</button><b>${esc(x.t)}</b><button class="btn toc" hidden>차례</button><button class="btn pri sav" hidden>저장</button></div>
+   <div class="pvb" tabindex="0"><div class="pvi"></div><p class="pvm" role="status">여는 중</p></div>
+   <div class="pvf"><button class="btn pr" aria-label="이전 쪽">◀</button><label><span class="pl"></span><input inputmode="numeric" aria-label="쪽 번호"><span class="tt"></span></label><button class="btn nx" aria-label="다음 쪽">▶</button><button class="btn zo" aria-label="작게">−</button><button class="btn zi" aria-label="크게">＋</button></div>
+   <div class="pvs" hidden></div></div>`;
+  const v=main.querySelector('.pv'),q=c=>v.querySelector(c),box=q('.pvb'),inn=q('.pvi'),msg=q('.pvm'),sheet=q('.pvs');let doc=null,task=null,dead=false;const live=()=>!dead&&v.isConnected;
+  const end=()=>{dead=true;removeEventListener('hashchange',end);removeEventListener('resize',onrs);removeEventListener('keydown',key);if(task)task.destroy().catch(()=>{})};
+  const close=()=>{if(!sheet.hidden){sheet.hidden=true;return}if(PVB){PVB=0;history.back()}else goto('pdf')};q('.bk').onclick=close;
+  let N=0,cur=1,zoom=1,rs=[],labels=null,lt=0;const P=[];
+  const onrs=()=>{clearTimeout(lt);lt=setTimeout(()=>{if(live()&&N)lay()},150)};
+  const key=e=>{if(e.target.tagName==='INPUT')return;if(e.key==='Escape')close();else if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();to(cur+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();to(cur-1)}};
+  addEventListener('hashchange',end);addEventListener('resize',onrs);addEventListener('keydown',key);
+  let o;try{o=await pdfGet(x,p=>{if(live())msg.textContent=`받는 중 ${Math.round(p*100)}%`})}
+  catch(e){if(live())msg.innerHTML='받지 못했다. 인터넷 연결을 확인한 뒤 <button class="btn">다시 받기</button>',msg.querySelector('button').onclick=()=>{end();VIEWS.pdfv(i)};return}
+  if(!live())return;
+  q('.sav').hidden=false;q('.sav').onclick=()=>{if(!sheet.hidden&&sheet.dataset.k==='s'){sheet.hidden=true;return}sheet.dataset.k='s';sheet.innerHTML=`<h3>파일로 저장</h3><div class="btns"></div><button class="btn cl">닫기</button>`;pdfPanel(sheet.querySelector('.btns'),x,o);sheet.querySelector('.cl').onclick=()=>{sheet.hidden=true};sheet.hidden=false};
+  msg.textContent='여는 중';
+  try{const J=await pdfLib();if(!live())return;
+    class Src extends J.PDFDataRangeTransport{constructor(){super(o.f.size,null)}requestDataRange(a,b){o.f.slice(a,b).arrayBuffer().then(d=>this.onDataRange(a,new Uint8Array(d)))}}   // read from the file piece by piece: a 120 MB book never sits in memory whole
+    const at=d=>new URL('pdfjs/'+d+'/',document.baseURI).href;
+    task=J.getDocument({range:new Src(),disableAutoFetch:true,disableStream:true,rangeChunkSize:262144,wasmUrl:at('wasm'),iccUrl:at('iccs'),standardFontDataUrl:at('standard_fonts'),isEvalSupported:false});
+    doc=await task.promise;if(!live())return;
+    N=doc.numPages;const vp=(await doc.getPage(1)).getViewport({scale:1});labels=await doc.getPageLabels().catch(()=>null);if(labels&&labels.every((l,k)=>l===String(k+1)))labels=null;if(!live())return;
+    for(let n=0;n<N;n++)rs.push([vp.width,vp.height]);
+  }catch(e){if(live())msg.textContent=`이 기기에서는 앱 안에서 열지 못했다. 위의 저장을 눌러 파일로 저장한 뒤 PDF 앱에서 연다. (${e.name})`;return}
+  msg.hidden=true;
+  const fit=()=>Math.min(box.clientWidth-12,980),W=()=>Math.round(fit()*zoom),H=n=>Math.round(W()*rs[n-1][1]/rs[n-1][0]),GAP=8;let tops=[];
+  const frag=document.createDocumentFragment();for(let n=1;n<=N;n++){const d=document.createElement('div');d.className='pp';P[n]={d,w:0,t:null};frag.append(d)}inn.append(frag);
+  const lay=()=>{const keep=tops.length?(box.scrollTop-tops[cur])/(P[cur].h||1):0;let y=GAP;const w=W();for(let n=1;n<=N;n++){tops[n]=y;const h=H(n);P[n].h=h;P[n].d.style.cssText=`top:${y}px;width:${w}px;height:${h}px`;y+=h+GAP}
+    inn.style.width=w+'px';inn.style.height=y+'px';box.scrollTop=tops[cur]+keep*P[cur].h;draw()};
+  const near=()=>{let a=1,b=N;const y=box.scrollTop+box.clientHeight*.4;while(a<b){const m=(a+b+1)>>1;if(tops[m]<=y)a=m;else b=m-1}return a};
+  const drop=p=>{if(p.t){p.t.cancel();p.t=null}p.d.replaceChildren();p.w=0};
+  const paint=async n=>{const p=P[n],w=W();if(p.w===w)return;p.w=w;if(p.t){p.t.cancel();p.t=null}
+    try{const pg=await doc.getPage(n);if(!live()||p.w!==w)return;const b=pg.getViewport({scale:1});
+      if(Math.abs(b.width/b.height-rs[n-1][0]/rs[n-1][1])>.01){rs[n-1]=[b.width,b.height];p.w=0;lay();return}
+      const css=w/b.width,dpr=Math.min(devicePixelRatio||1,Math.sqrt(8e6/(b.width*b.height*css*css))),vp=pg.getViewport({scale:css*dpr}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
+      const t=p.t=pg.render({canvas:c,viewport:vp});await t.promise;if(p.t===t)p.t=null;if(!live()||p.w!==w)return;
+      p.d.replaceChildren(c);
+      for(const a of await pg.getAnnotations()){if(a.subtype!=='Link'||!(a.dest||a.url))continue;const [vx,,,vy]=pg.view,r=[a.rect[0]-vx,vy-a.rect[1],a.rect[2]-vx,vy-a.rect[3]],l=document.createElement('a');
+        l.style.cssText=`left:${Math.min(r[0],r[2])/b.width*100}%;top:${Math.min(r[1],r[3])/b.height*100}%;width:${Math.abs(r[2]-r[0])/b.width*100}%;height:${Math.abs(r[3]-r[1])/b.height*100}%`;
+        if(a.dest){l.href='#';l.onclick=e=>{e.preventDefault();e.stopPropagation();dest(a.dest)}}else{l.href=a.url;l.target='_blank';l.rel='noopener noreferrer'}
+        if(p.w===w)p.d.append(l)}
+      pg.cleanup()
+    }catch(e){if(e.name!=='RenderingCancelledException'&&p.w===w)p.w=0}};
+  const show=()=>{const inp=q('.pvf input');q('.pl').textContent=labels?'교과서':'';if(document.activeElement!==inp)inp.value=labels?labels[cur-1]:cur;q('.tt').textContent=labels?'쪽':'/ '+N;q('.pr').disabled=cur<=1;q('.nx').disabled=cur>=N};
+  let st=0;const draw=()=>{const n=near();if(n!==cur){cur=n;clearTimeout(st);st=setTimeout(()=>pdfPos(x.f,cur),400)}show();
+    for(let k=1;k<=N;k++)if(Math.abs(k-n)>3&&P[k].w)drop(P[k]);paint(n).then(()=>{if(live()&&cur===n)for(const k of [n+1,n-1,n+2])if(k>=1&&k<=N)paint(k)})};
+  const to=(n,f)=>{n=Math.max(1,Math.min(N,n));box.scrollTop=tops[n]-GAP/2+(f||0)*P[n].h;draw()};
+  const dest=async d=>{try{if(typeof d==='string')d=await doc.getDestination(d);if(!d)return;const n=(typeof d[0]==='object'?await doc.getPageIndex(d[0]):d[0])+1,y=d[1]&&d[1].name==='XYZ'&&typeof d[3]==='number'?Math.max(0,1-d[3]/rs[n-1][1]-.015):0;if(live())to(n,y)}catch(e){}};
+  let raf=0;box.onscroll=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(live())draw()})};
+  const setZ=(z,cx,cy)=>{z=Math.max(.5,Math.min(4,z));if(Math.abs(z-zoom)<.01)return;const k=z/zoom;cx=cx??box.clientWidth/2;cy=cy??box.clientHeight/3;const l=box.scrollLeft,f=(box.scrollTop+cy-tops[cur])/P[cur].h,c=cur;zoom=z;lay();box.scrollLeft=(l+cx)*k-cx;box.scrollTop=tops[c]+f*P[c].h-cy;draw()};
+  q('.pr').onclick=()=>to(cur-1);q('.nx').onclick=()=>to(cur+1);q('.zi').onclick=()=>setZ(zoom*1.25);q('.zo').onclick=()=>setZ(zoom/1.25);
+  const inp=q('.pvf input');inp.onfocus=()=>inp.select();inp.onchange=()=>{const t=inp.value.trim(),n=labels?labels.indexOf(t)+1:parseInt(t,10);inp.blur();if(n>=1&&n<=N)to(n);else{toast(labels?'이 책에 없는 쪽이다':`1부터 ${N}까지 쓸 수 있다`);show()}};inp.onkeydown=e=>{if(e.key==='Enter')inp.blur()};
+  /* two fingers: stretch the page on screen, redraw sharply when they lift */
+  let g=null;const ds=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+  box.addEventListener('touchstart',e=>{if(e.touches.length===2){const r=box.getBoundingClientRect();g={d:ds(e.touches),k:1,x:(e.touches[0].clientX+e.touches[1].clientX)/2-r.left,y:(e.touches[0].clientY+e.touches[1].clientY)/2-r.top};inn.style.transformOrigin=`${box.scrollLeft+g.x-inn.offsetLeft}px ${box.scrollTop+g.y}px`}},{passive:true});
+  box.addEventListener('touchmove',e=>{if(g&&e.touches.length===2){e.preventDefault();g.k=Math.max(.5/zoom,Math.min(4/zoom,ds(e.touches)/g.d));inn.style.transform=`scale(${g.k})`}},{passive:false});
+  const up=e=>{if(g&&e.touches.length<2){const a=g;g=null;inn.style.transform='';setZ(zoom*a.k,a.x,a.y)}};box.addEventListener('touchend',up);box.addEventListener('touchcancel',up);
+  box.ondblclick=e=>{const r=box.getBoundingClientRect();setZ(zoom>1.3?1:2,e.clientX-r.left,e.clientY-r.top)};
+  cur=Math.min(N,pdfPos(x.f));tops=[];lay();box.scrollTop=tops[cur]-GAP/2;draw();box.focus({preventScroll:true});
+  const ol=await doc.getOutline().catch(()=>null);if(!live()||!ol||!ol.length)return;
+  q('.toc').hidden=false;q('.toc').onclick=()=>{if(!sheet.hidden&&sheet.dataset.k==='t'){sheet.hidden=true;return}sheet.dataset.k='t';sheet.innerHTML='<h3>차례</h3><div class="pvo"></div><button class="btn cl">닫기</button>';
+    const w=sheet.querySelector('.pvo'),add=(l,dp)=>{for(const t of l){const b=document.createElement('button');b.textContent=t.title;b.className='d'+dp;b.onclick=()=>{sheet.hidden=true;dest(t.dest)};w.append(b);if(dp<2&&t.items)add(t.items,dp+1)}};add(ol,0);
+    sheet.querySelector('.cl').onclick=()=>{sheet.hidden=true};sheet.hidden=false}};
+VIEWS.pdf=()=>{const L=TBK().pdf;if(!L)return goto('textbook');setTitle('PDF 받기','textbook');
+  main.innerHTML=`<p class="intro">A4 크기 PDF다. 받기를 누르면 내려받은 뒤 바로 열린다. 파일로 저장하면 인터넷 없이 보고 인쇄할 수 있다.</p>${/KAKAOTALK|NAVER\(|FBAN|FBAV|Instagram|; wv\)/i.test(navigator.userAgent)?'<p class="card small">지금은 다른 앱 안의 브라우저라 PDF가 제대로 저장되지 않을 수 있다. 크롬이나 사파리에서 이 주소를 열고 받는다.</p>':''}${L.map((x,i)=>`${x.g&&x.g!==(L[i-1]||{}).g?`<div class="sec-t">${esc(x.g)}</div>`:''}<div class="card pdfc" style="border-left:6px solid ${x.c}"><h3>${esc(x.t)}</h3><p class="small muted" style="margin:4px 0 10px">${esc(x.s)}<br>${x.p}쪽 · ${(x.b/1048576).toFixed(1)}MB</p><div class="btns" data-i="${i}"><button class="btn pri pg">받기</button></div></div>`).join('')}
+   <p class="small muted">받은 PDF에는 비밀번호가 없다. 교과서와 문제집을 담은 개인 공부 자료이니 다른 사람에게 보내거나 인터넷에 올리지 않는다.</p>`;
+  const have=(w,x)=>{w.innerHTML='<button class="btn pri op">열기</button><button class="btn sv0">파일로 저장</button>';w.querySelector('.op').onclick=()=>(PVB=1,goto('pdfv/'+w.dataset.i));w.querySelector('.sv0').onclick=()=>pdfPanel(w,x,PDFU[x.id])};
+  main.querySelectorAll('.pdfc .btns').forEach(w=>{const x=L[w.dataset.i];if(PDFU[x.id])have(w,x)});
+  main.querySelectorAll('.pg').forEach(b=>b.onclick=async()=>{const w=b.parentElement,x=L[w.dataset.i];b.disabled=true;
+    try{await pdfGet(x,p=>{b.textContent=`받는 중 ${Math.round(p*100)}%`});if(w.isConnected)(PVB=1,goto('pdfv/'+w.dataset.i))}
+    catch(e){b.disabled=false;b.textContent='다시 받기';toast('받지 못했다. 인터넷 연결을 확인한 뒤 다시 누르면 된다')}})};
 VIEWS.tbnotes=id=>{const n=TBK().notes.find(x=>x.id===id);if(!n)return goto('textbook');
   setTitle(`요약 노트 · ${n.chapters.map(c=>c+'장').join('·')}`,'textbook');
   main.innerHTML=`<p class="intro">교과서를 내용과 대조하면서 쓴 요약입니다. 쪽 번호를 누르면 그 쪽으로 갑니다.</p><div class="card prose">${mdLite(n.md)}</div>`};
