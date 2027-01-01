@@ -317,6 +317,11 @@ main>.ttsbar{position:static}.ttson main>.ttsbar{position:sticky;flex-wrap:nowra
 .ez.vz{font-size:1.02rem;line-height:1.85}
 .gls{margin:12px 0 0}.gls summary{cursor:pointer;font-weight:700}.gls dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.9rem}.gls dt{font-weight:700;color:var(--acc);white-space:nowrap}.gls dd{margin:0;color:var(--sub)}@media (max-width:520px){.gls dl{grid-template-columns:1fr}.gls dd{margin:0 0 6px}}
 .ez ul,.ez ol{margin:6px 0;padding-left:1.3em}.ez li{margin:3px 0}.ez .ez-toc a{text-decoration:none;cursor:pointer}
+.ez .mn-step{counter-reset:s;list-style:none;padding:0;margin:10px 0}.ez .mn-step>li{counter-increment:s;position:relative;padding:0 0 10px 38px;margin:0}.ez .mn-step>li::before{content:counter(s);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--amber);color:#fff;font-weight:800;font-size:14px;line-height:26px;text-align:center}
+.ez .mn-chk{list-style:none;padding:0}.ez .mn-chk li{position:relative;padding-left:28px;margin:7px 0}.ez .mn-chk li::before{content:"";position:absolute;left:3px;top:.38em;width:14px;height:14px;border:2px solid var(--muted);border-radius:4px}
+.ez .mn-stop{background:var(--redbg,rgba(210,50,50,.1));border-left:5px solid var(--red);border-radius:8px;padding:10px 12px;margin:10px 0}.ez .mn-form{display:inline-block;border:1px solid var(--amber);color:var(--amber);border-radius:999px;padding:0 9px;font-size:.78rem;font-weight:700;white-space:nowrap;cursor:pointer}.ez .mn-own{color:var(--muted);font-size:.84em}
+.mnr{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin:0 0 8px;cursor:pointer}.mnr small{display:block;color:var(--muted);line-height:1.5;margin-top:3px;word-break:keep-all}
+.mnq{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);word-break:keep-all}.mnq:last-child{border:0}.mnq>span:last-child{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;flex:none;max-width:45%}.mnq .btn{min-height:36px;padding:4px 10px}.pdfc a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .tbm.hl{border:0;border-radius:2px;mix-blend-mode:multiply}
 .tbm.hl.dup{background:transparent}.tbm.hl.b{background:rgba(255,221,0,.33)}.tbm.hl.m{background:rgba(120,195,255,.33)}.tbm.hl.bm{background:rgba(255,95,95,.3)}
 .tbm.pin{width:24px;height:24px;border-radius:50%;border:2px solid #fff;transform:translate(-35%,-35%);color:#fff;font:700 12px/20px system-ui;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.35)}
@@ -596,7 +601,7 @@ function homeCh(){const T=TBK(),h=REC.hc,n=h&&h.at===(REC.tbLast||0)?h.n:REC.tbL
   const b=(ic,t,at)=>`<button class="hb" ${at}><span>${ic}</span>${t}</button>`;
   return `<div class="card hm" id="hch"><div class="row"><button class="btn" data-hc="${n-1}" ${n>1?'':'disabled'} aria-label="앞 장">‹</button><div style="flex:1;text-align:center;min-width:0"><b>${n}장 ${esc(c.title)}</b><div class="small muted">p.${c.start}–${c.end}</div></div><button class="btn" data-hc="${n+1}" ${n<T.chapters.length?'':'disabled'} aria-label="다음 장">›</button></div>
    <div class="hpr"><div><span>읽은 쪽 <b>${rd}</b>/${tot}</span>${bar(rd,tot,'var(--acc)')}</div><div><span>푼 문항 <b>${a.done}</b>/${a.n}${a.done?` · 정답률 ${a.pct}%`:''}</span>${bar(a.done,a.n)}</div></div>
-   <div class="hbs">${b('📖','교과서',`data-go="tb/${in_?REC.tbLast:c.start}"`)}${(T.easy||{})[n]?b('📗','쉬운 해설',`data-go="tbeasy/${n}"`):''}${(T.veasy||{})[n]?b('🌱','아주 쉬운 해설',`data-go="tbveasy/${n}"`):''}${nt.length?b('📝','요약 노트',`data-go="tbnotes/${nt[0].id}"`):''}
+   <div class="hbs">${b('📖','교과서',`data-go="tb/${in_?REC.tbLast:c.start}"`)}${(T.easy||{})[n]?b('📗','쉬운 해설',`data-go="tbeasy/${n}"`):''}${(T.veasy||{})[n]?b('🌱','아주 쉬운 해설',`data-go="tbveasy/${n}"`):''}${(T.man||{})[n]?b('🛠️','실천 매뉴얼',`data-go="tbman/${n}"`):''}${nt.length?b('📝','요약 노트',`data-go="tbnotes/${nt[0].id}"`):''}${T.pdf?b('📄','PDF 받기','data-go="pdf"'):''}
    ${YTV[n]?b('▶️','영상 강의',`data-yt="${n}"`):''}${PODV[n]?b('🎧','팟캐스트',`data-pod="${n}"`):''}${DRDV[n]?b('🎓','Dr. D 리뷰',`data-drd="${n}"`):''}${rs.length?b('✏️',`출제 문항 ${rs.length}`,'data-hq="1"'):''}</div></div>`}
 function homeAsk(){const X=TBK().expl||{},L=[];for(const p of Object.keys(X))(X[p]||[]).forEach(e=>{if(e&&e[3])L.push([+p,e])});if(!L.length)return '';
   const [p,e]=L[(daySeed()+HQ*7919)%L.length],c=tbChapter(p);
@@ -2530,26 +2535,27 @@ VIEWS.textbook=()=>{setTitle('교과서','textbook');const T=TBK();
   main.innerHTML=`<p class="intro">${esc(T.title)} · 시험에 나온 부분이 <b style="color:var(--red)">빨강(원저)</b>·<b style="color:var(--acc)">파랑(응용모의)</b>으로 표시되어 있습니다.</p>
   <div class="grid two">${last?tile('book','var(--c-topic)','이어 읽기',`p.${last} · ${esc(tbChapter(last).n+'장 '+tbChapter(last).title)}`,`data-tb="${last}"`):tile('book','var(--c-topic)','처음부터 읽기','1장 응용행동분석의 정의와 특성',`data-tb="22"`)}
    <label class="tile" style="cursor:text"><div class="ic" style="background:var(--c-rec)">${svg('search')}</div><div class="t">쪽 이동</div><input id="tbgo" inputmode="numeric" placeholder="예: 414" style="width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:4px 8px;margin-top:4px;background:var(--panel2);color:var(--ink)"></label></div>
+  ${T.man?`<div class="btns" style="margin-top:10px"><button class="btn" data-go="tbman" style="flex:1">🛠️ 실천 매뉴얼</button><button class="btn" data-go="pdf" style="flex:1">📄 PDF 받기</button></div>`:''}
   <div class="small muted" style="margin:10px 4px 0">읽은 쪽 ${read} / 750 ${bar(read,750,'var(--acc)')}</div>
   ${T.chapters.map(c=>{const refs=tbChRefs(c);const b=refs.filter(r=>r[0]==='B').length,m=refs.length-b;let rd=0;for(let p=c.start;p<=c.end;p++)if(REC.pr[p])rd++;
     const head=c.part!==part?`<div class="sec-t">${c.part}부 · ${esc(c.part_title)}</div>`:'';part=c.part;
     return head+`<div class="list">${row(c.n,esc(c.title),`${(T.easy||{})[c.n]?'<span class="pill" style="background:var(--greenbg);color:var(--green)">쉬운 해설</span>':''}${(T.veasy||{})[c.n]?'<span class="pill" style="background:var(--accbg);color:var(--acc)">아주 쉬운 해설</span>':''}p.${c.start}–${c.end} · 출제 <b style="color:var(--red)">${b}</b>·<b style="color:var(--acc)">${m}</b>${rd?` · 읽음 ${rd}/${c.end-c.start+1}`:''}`,`data-ch="${c.n}"`,bar(rd,c.end-c.start+1,'var(--acc)'))}</div>`}).join('')}`;
   main.querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>goto('tb/'+b.dataset.tb));
   main.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>goto('tbch/'+b.dataset.ch));
-  tbgo.onclick=e=>e.stopPropagation();
+  main.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goto(b.dataset.go));tbgo.onclick=e=>e.stopPropagation();
   tbgo.onkeydown=e=>{if(e.key==='Enter'){const n=+tbgo.value;if(TBK().pages[n])goto('tb/'+n);else toast('22–771쪽 사이로 입력하세요')}}};
 
 VIEWS.tbch=n=>{const c=TBK().chapters.find(x=>x.n===+n);if(!c)return goto('textbook');setTitle(`${c.n}장 ${c.title}`,'textbook');
   const refs=tbChRefs(c);const notes=TBK().notes.filter(x=>x.chapters.includes(c.n));
   const pages=[];for(let p=c.start;p<=c.end;p++){const pg=TBK().pages[p];if(!pg)continue;const rs=tbPageRefs(p);pages.push([p,rs.length,pg.marks.length])}
   main.innerHTML=`<div class="card"><h3>${c.n}장 ${esc(c.title)}</h3><div class="small muted">${c.part}부 ${esc(c.part_title)} · p.${c.start}–${c.end} · 출제 문항 ${refs.length}</div>
-   <div class="btns" style="margin-top:12px"><button class="btn pri" data-tb="${c.start}">교과서 본문</button>${(TBK().easy||{})[c.n]?`<button class="btn pri" data-ez="${c.n}" style="background:var(--green);border-color:var(--green)">쉬운 해설</button>`:''}${(TBK().veasy||{})[c.n]?`<button class="btn pri" data-vz="${c.n}">아주 쉬운 해설</button>`:''}${notes.map(x=>`<button class="btn" data-nt="${x.id}">요약 노트${notes.length>1?' '+x.id.slice(-1).replace(/\d/,''):''}</button>`).join('')}${refs.length?`<button class="btn" id="chq">이 장 문제 ${refs.length} 풀기</button>`:''}${ytBtn(c.n)}</div></div>
+   <div class="btns" style="margin-top:12px"><button class="btn pri" data-tb="${c.start}">교과서 본문</button>${(TBK().easy||{})[c.n]?`<button class="btn pri" data-ez="${c.n}" style="background:var(--green);border-color:var(--green)">쉬운 해설</button>`:''}${(TBK().veasy||{})[c.n]?`<button class="btn pri" data-vz="${c.n}">아주 쉬운 해설</button>`:''}${(TBK().man||{})[c.n]?`<button class="btn pri" data-go="tbman/${c.n}" style="background:var(--amber);border-color:var(--amber)">실천 매뉴얼</button>`:''}${notes.map(x=>`<button class="btn" data-nt="${x.id}">요약 노트${notes.length>1?' '+x.id.slice(-1).replace(/\d/,''):''}</button>`).join('')}${refs.length?`<button class="btn" id="chq">이 장 문제 ${refs.length} 풀기</button>`:''}${ytBtn(c.n)}</div></div>
    <details class="card" id="relp" hidden><summary style="cursor:pointer;font-weight:700">내용별로 모아 보기 <span class="small muted">교과서·해설·영상·팟캐스트·Dr. D</span></summary><div class="relin" style="margin-top:8px"></div></details>
    <div class="sec-t">쪽 고르기 · 숫자는 그 쪽에서 나온 문항 수</div>
    <div class="dots" style="grid-template-columns:repeat(auto-fill,minmax(58px,1fr))">${pages.map(([p,k])=>`<button data-tb="${p}" class="${REC.pr[p]?'a':''}" style="height:44px;${k?'border-color:var(--red)':''}">${p}${k?`<br><small style="color:var(--red)">●${k}</small>`:''}</button>`).join('')}</div>`;
   main.querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>goto('tb/'+b.dataset.tb));
   main.querySelectorAll('[data-nt]').forEach(b=>b.onclick=()=>goto('tbnotes/'+b.dataset.nt));
-  main.querySelectorAll('[data-ez]').forEach(b=>b.onclick=()=>goto('tbeasy/'+b.dataset.ez));
+  main.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goto(b.dataset.go));main.querySelectorAll('[data-ez]').forEach(b=>b.onclick=()=>goto('tbeasy/'+b.dataset.ez));
   main.querySelectorAll('[data-vz]').forEach(b=>b.onclick=()=>goto('tbveasy/'+b.dataset.vz));
   relFill('relp',relTopics(c.n),[]);
   $('#chq')?.addEventListener('click',()=>startQuiz(`${c.n}장 ${c.title} · 출제 문항`,refs))};
@@ -2623,7 +2629,7 @@ VIEWS.tb=p=>{p=+p;const T=TBK();const pg=T&&T.pages[p];if(!pg)return goto('textb
   main.querySelectorAll('.tbm').forEach(b=>b.onclick=e=>{e.stopPropagation();tbSheet(pg.marks[+b.dataset.k],p)});
   main.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>goto('tbch/'+b.dataset.ch));
   main.querySelectorAll('[data-nt]').forEach(b=>b.onclick=()=>goto('tbnotes/'+b.dataset.nt));
-  main.querySelectorAll('[data-ez]').forEach(b=>b.onclick=()=>goto('tbeasy/'+b.dataset.ez));
+  main.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goto(b.dataset.go));main.querySelectorAll('[data-ez]').forEach(b=>b.onclick=()=>goto('tbeasy/'+b.dataset.ez));
   main.querySelectorAll('[data-vz]').forEach(b=>b.onclick=()=>goto('tbveasy/'+b.dataset.vz));
   wireRefs(main);
   // preload neighbours
@@ -2862,7 +2868,7 @@ const AUD={a:null,part:-1,url:new Map(),run:0,on:false};
 const h53=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
   a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return ((2097151&b)*4294967296+(a>>>0)).toString(16)};
 // same paragraph units and keys as blocks() in the recorder
-const BLK='h1,h2,h3,h4,p,li,tr,summary,div.ez-key,div.ez-tip,div.ez-box,div.ez-formula,div.ez-card';
+const BLK='h1,h2,h3,h4,p,li,tr,summary,div.ez-key,div.ez-tip,div.ez-box,div.ez-formula,div.ez-card,div.mn-stop';
 function ttsBlocks(root){const out=[],raw=n=>n.nodeType===3?n.data:n.nodeType!==1||n.matches('.ez-pg,.ez-no')?'':[...n.childNodes].map(raw).join('');
   const go=n=>{if(n.matches('.ez-toc,.ez-sub,.rel'))return;if(!n.matches(BLK)){[...n.children].forEach(go);return}
     let own='';const inner=[];for(const x of n.childNodes){if(x.nodeType===1&&(x.matches(BLK)||x.querySelector(BLK)))inner.push(x);else own+=raw(x)}
@@ -2995,20 +3001,47 @@ const ezStep=(kind,p,d)=>{for(let q=p+d;q>=22&&q<=771;q+=d)if(TBK().pages[q]&&ez
 function ezOnly(root,M,p){const K=[...root.children];if(!M||K.length!==M.length)return false;let h=null;
   K.forEach((e,i)=>{if(M[i]===-1){h=e;e.hidden=true}else{const on=Array.isArray(M[i])&&M[i].includes(p);e.hidden=!on;if(M[i]===0)h=null;if(on&&h)h.hidden=false}});return true}
 function ezView(n,kind,page){const T=TBK();page=+page||0;const h=T&&(T[kind]||{})[+n];const c=T&&T.chapters.find(x=>x.n===+n);if(!h||!c)return goto('textbook');
-  const very=kind==='veasy',other=very?'easy':'veasy';
-  const pv=page&&ezHas(kind,page)&&tbChapter(page).n===c.n?page:0,GO=very?'tbveasy/':'tbeasy/',nmz=very?'아주 쉬운 해설':'쉬운 해설';
+  const very=kind==='veasy',man=kind==='man',other=very?'easy':'veasy';
+  const pv=page&&ezHas(kind,page)&&tbChapter(page).n===c.n?page:0,GO=very?'tbveasy/':'tbeasy/',nmz=man?'실천 매뉴얼':very?'아주 쉬운 해설':'쉬운 해설';
   setTitle(pv?`p.${pv} ${nmz}`:`${c.n}장 ${nmz}`,pv?'tb/'+pv:'textbook');
-  main.innerHTML=`${pv?`<div class="tbbar"><button class="btn" id="ezp" ${ezStep(kind,pv,-1)?'':'disabled'} aria-label="앞 쪽">‹</button><span class="small"><b>p.${pv}</b> <span class="muted">내용만 보기</span></span><button class="btn" data-tb="${pv}">교과서 p.${pv}</button><button class="btn" id="eza">${c.n}장 전체</button><button class="btn" id="ezn" ${ezStep(kind,pv,1)?'':'disabled'} aria-label="다음 쪽">›</button></div>`:''}<p class="intro" ${pv?'hidden':''}>${very?`${c.n}장 ${esc(c.title)}을 중학생도 읽을 수 있게 아주 쉬운 말로 풀었습니다. 어려운 말 옆의 작은 글씨가 그 말의 뜻입니다.`:`${c.n}장 ${esc(c.title)}을 쉬운 말로 풀어 쓴 해설입니다. 시험 용어는 교과서 번역어 그대로입니다.`} 쪽 번호를 누르면 교과서 그 쪽으로 갑니다.</p>
+  main.innerHTML=`${pv?`<div class="tbbar"><button class="btn" id="ezp" ${ezStep(kind,pv,-1)?'':'disabled'} aria-label="앞 쪽">‹</button><span class="small"><b>p.${pv}</b> <span class="muted">내용만 보기</span></span><button class="btn" data-tb="${pv}">교과서 p.${pv}</button><button class="btn" id="eza">${c.n}장 전체</button><button class="btn" id="ezn" ${ezStep(kind,pv,1)?'':'disabled'} aria-label="다음 쪽">›</button></div>`:''}<p class="intro" ${pv?'hidden':''}>${man?`${c.n}장 ${esc(c.title)}에서 현장에서 해 볼 일만 순서대로 모았다. 서식 번호를 누르면 빈 기록지를 내려받는 화면으로 간다.`:very?`${c.n}장 ${esc(c.title)}을 중학생도 읽을 수 있게 아주 쉬운 말로 풀었습니다. 어려운 말 옆의 작은 글씨가 그 말의 뜻입니다.`:`${c.n}장 ${esc(c.title)}을 쉬운 말로 풀어 쓴 해설입니다. 시험 용어는 교과서 번역어 그대로입니다.`} 쪽 번호를 누르면 교과서 그 쪽으로 갑니다.</p>
    ${ttsBar(recOf(kind,c.n))}<div class="ez${very?' vz':''}" id="ezroot">${h}</div>
-   <div class="btns" style="margin-top:16px"><button class="btn pri" data-tb="${pv||c.start}">${pv?'교과서 p.'+pv:`교과서 ${c.n}장 읽기`}</button>${(T[other]||{})[c.n]?`<button class="btn" id="oth">${very?'쉬운 해설':'아주 쉬운 해설'}</button>`:''}<button class="btn" data-ch="${c.n}">${c.n}장 목차</button>${ytBtn(c.n)}</div>`;
+   <div class="btns" style="margin-top:16px"><button class="btn pri" data-tb="${pv||c.start}">${pv?'교과서 p.'+pv:`교과서 ${c.n}장 읽기`}</button>${(T[other]||{})[c.n]?`<button class="btn" id="oth">${very?'쉬운 해설':'아주 쉬운 해설'}</button>`:''}${man?(c.n<31?`<button class="btn" data-go="tbman/${c.n+1}">다음 ${c.n+1}장 매뉴얼</button>`:''):(T.man||{})[c.n]?`<button class="btn" data-go="tbman/${c.n}">🛠️ 실천 매뉴얼</button>`:''}${T.pdf?'<button class="btn" data-go="pdf">📄 PDF 받기</button>':''}<button class="btn" data-ch="${c.n}">${c.n}장 목차</button>${ytBtn(c.n)}</div>`;
+  main.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goto(b.dataset.go));if(man)main.querySelectorAll('.mn-form').forEach(b=>{b.setAttribute('role','button');b.onclick=()=>goto('pdf')});
   if(pv){ezOnly($('#ezroot'),T.pgmap[kind][c.n],pv);ezp.onclick=()=>{const q=ezStep(kind,pv,-1);goto(GO+tbChapter(q).n+'/'+q)};ezn.onclick=()=>{const q=ezStep(kind,pv,1);goto(GO+tbChapter(q).n+'/'+q)};eza.onclick=()=>goto(GO+c.n)}
   main.querySelectorAll('[data-ezj]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.ezj)?.scrollIntoView({behavior:'smooth',block:'start'})});
   main.querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>goto('tb/'+b.dataset.tb));
   $('#oth')?.addEventListener('click',()=>goto((very?'tbeasy/':'tbveasy/')+c.n+(pv&&ezHas(other,pv)?'/'+pv:'')));
-  ttsWire($('#ezroot'),recOf(kind,c.n),`${c.n}장 ${nmz}${pv?' · p.'+pv:''}`);relEz($('#ezroot'),c.n,kind,pv);fitWire($('#ezroot'));if(!pv)planGuide(c.n);
+  ttsWire($('#ezroot'),recOf(kind,c.n),`${c.n}장 ${nmz}${pv?' · p.'+pv:''}`);if(!man)relEz($('#ezroot'),c.n,kind,pv);fitWire($('#ezroot'));if(!pv&&!man)planGuide(c.n);
   main.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>goto('tbch/'+b.dataset.ch))}
 VIEWS.tbeasy=(n,p)=>ezView(n,'easy',p);
 VIEWS.tbveasy=(n,p)=>ezView(n,'veasy',p);
+VIEWS.tbman=n=>{const T=TBK();if(+n)return ezView(n,'man');if(!T.man)return goto('textbook');setTitle('실천 매뉴얼','textbook');
+  const row=(c)=>`<button class="mnr" data-go="tbman/${c.n}"><b>${c.n}장 ${esc(c.title)}</b><small>${[...T.man[c.n].matchAll(/data-ezj="[^"]+">(.*?)<\/a>/g)].map(m=>m[1].replace(/<[^>]+>/g,'')).filter(x=>x!=='한 장 점검표').join(' · ')}</small></button>`;
+  let pt='';main.innerHTML=`<p class="intro">교과서에서 직접 해 봐야 하는 일만 골라, 언제 쓰고 어떤 순서로 하는지 적은 매뉴얼이다. 장마다 끝에 한 장 점검표가 있다.</p>
+   <button class="btn pri" style="width:100%" data-go="pdf">📄 매뉴얼·해설·기록지 PDF 받기</button>
+   ${T.manIdx?`<div class="sec-t">이럴 때는 여기부터</div><div class="card hm mnx">${T.manIdx.map(([q,l])=>`<div class="mnq"><span>${esc(q)}</span><span>${l.map(n=>`<button class="btn" data-go="tbman/${n}">${n}장</button>`).join('')}</span></div>`).join('')}</div>`:''}
+   ${T.chapters.filter(c=>T.man[c.n]).map(c=>{const h=c.part_title!==pt?`<div class="sec-t">${c.part}부 · ${esc(c.part_title)}</div>`:'';pt=c.part_title;return h+row(c)}).join('')}`;
+  main.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goto(b.dataset.go))};
+/* PDF books: encrypted files, opened here and handed to the browser as a download */
+const PDFU={};
+async function pdfGet(x,onp){if(PDFU[x.id])return PDFU[x.id];let b;
+  const r=await fetch(PLAIN?'/plain/fig/'+x.id:'fig/'+x.id+'.bin?pdf='+VTAG);if(!r.ok)throw new Error(r.status);
+  const tot=+r.headers.get('Content-Length')||x.b,rd=r.body.getReader(),ps=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;ps.push(value);n+=value.length;onp(Math.min(1,n/tot))}
+  const e=new Uint8Array(await new Blob(ps).arrayBuffer());b=PLAIN?e:await crypto.subtle.decrypt({name:'AES-GCM',iv:e.subarray(0,12)},KEY,e.subarray(12));
+  const f=new File([b],x.f,{type:'application/pdf'});return PDFU[x.id]={f,u:URL.createObjectURL(f)}}
+const pdfSave=o=>{const a=document.createElement('a');a.href=o.u;a.download=o.f.name;document.body.append(a);a.click();a.remove()};
+VIEWS.pdf=()=>{const L=TBK().pdf;if(!L)return goto('textbook');setTitle('PDF 받기','textbook');
+  const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  main.innerHTML=`<p class="intro">A4 크기 PDF다. 받아 두면 인터넷 없이 보고, 쪽을 골라 인쇄할 수 있다.</p>${L.map((x,i)=>`<div class="card pdfc" style="border-left:6px solid ${x.c}"><h3>${esc(x.t)}</h3><p class="small muted" style="margin:4px 0 10px">${esc(x.s)}<br>${x.p}쪽 · ${(x.b/1048576).toFixed(1)}MB</p><div class="btns" data-i="${i}"><button class="btn pri pg">받기</button></div></div>`).join('')}
+   <p class="small muted">받은 PDF에는 비밀번호가 없다. 교과서를 바탕으로 만든 개인 공부 자료이니 다른 사람에게 보내거나 인터넷에 올리지 않는다.</p>`;
+  main.querySelectorAll('.pg').forEach(b=>b.onclick=async()=>{const w=b.parentElement,x=L[w.dataset.i];b.disabled=true;
+    try{const o=await pdfGet(x,p=>{b.textContent=`받는 중 ${Math.round(p*100)}%`});if(!w.isConnected)return;
+      const sh=navigator.canShare&&navigator.canShare({files:[o.f]});
+      w.innerHTML=`<button class="btn pri sv">${ios&&sh?'파일에 저장·보내기':'다시 저장'}</button><a class="btn" href="${o.u}" target="_blank" rel="noopener">열어 보기</a>`;
+      w.querySelector('.sv').onclick=()=>ios&&sh?navigator.share({files:[o.f]}).catch(()=>{}):pdfSave(o);
+      if(ios&&sh)toast('준비됐다. 파일에 저장을 누르면 된다');else{pdfSave(o);toast('저장했다. 내려받기 폴더에서 열면 된다')}
+    }catch(e){b.disabled=false;b.textContent='다시 받기';toast('받지 못했다. 인터넷 연결을 확인한 뒤 다시 누르면 된다')}})};
 VIEWS.tbnotes=id=>{const n=TBK().notes.find(x=>x.id===id);if(!n)return goto('textbook');
   setTitle(`요약 노트 · ${n.chapters.map(c=>c+'장').join('·')}`,'textbook');
   main.innerHTML=`<p class="intro">교과서를 내용과 대조하면서 쓴 요약입니다. 쪽 번호를 누르면 그 쪽으로 갑니다.</p><div class="card prose">${mdLite(n.md)}</div>`};
