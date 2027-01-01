@@ -457,7 +457,7 @@ const row=(n,t,s,attr,extra='')=>`<button class="it" ${attr}><span class="n">${n
 // ---- home: blocks beyond the quick starts ----
 let HQ=0;                                             // "another question" presses since the app was opened
 const daySeed=()=>[...today()].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
-function homeCh(){const T=TBK(),h=REC.hc,n=h&&h.at===(REC.tbLast||0)?h.n:REC.tbLast?tbChapter(REC.tbLast).n:1,c=T.chapters.find(x=>x.n===n);let rd=0,tot=0;for(let p=c.start;p<=c.end;p++)if(T.pages[p]){tot++;if(REC.tbr[p])rd++}
+function homeCh(){const T=TBK(),h=REC.hc,n=h&&h.at===(REC.tbLast||0)?h.n:REC.tbLast?tbChapter(REC.tbLast).n:1,c=T.chapters.find(x=>x.n===n);let rd=0,tot=0;for(let p=c.start;p<=c.end;p++)if(T.pages[p]){tot++;if(REC.pr[p])rd++}
   const rs=tbChRefs(c),a=acc(rs),nt=T.notes.filter(x=>x.chapters.includes(n)),in_=REC.tbLast>=c.start&&REC.tbLast<=c.end;
   const b=(ic,t,at)=>`<button class="hb" ${at}><span>${ic}</span>${t}</button>`;
   return `<div class="card hm" id="hch"><div class="row"><button class="btn" data-hc="${n-1}" ${n>1?'':'disabled'} aria-label="앞 장">‹</button><div style="flex:1;text-align:center;min-width:0"><b>${n}장 ${esc(c.title)}</b><div class="small muted">p.${c.start}–${c.end}</div></div><button class="btn" data-hc="${n+1}" ${n<T.chapters.length?'':'disabled'} aria-label="다음 장">›</button></div>
@@ -475,7 +475,7 @@ function homeWords(){const T=TBK(),L=[];for(const p of Object.keys(T.glossCore||
 function homeWeak(){const A=D.topics.map(t=>({t,a:acc([...topicRefs(t.id,'B'),...topicRefs(t.id,'M')])})),w=A.filter(x=>x.a.done>=5&&x.a.pct<80).sort((x,y)=>x.a.pct-y.a.pct).slice(0,3);
   const L=w.length?w:A.sort((x,y)=>y.a.n-x.a.n).slice(0,3);
   return `<div class="sec-t">${w.length?'보완할 주제 · 정답률이 낮은 순':'문제가 많이 나온 주제'}</div><div class="list">${L.map(({t,a})=>row(w.length?a.pct+'%':'★',esc(t.name),`문항 ${a.n} · 푼 것 ${a.done}`,`data-go="topic/${t.id}/sum"`,bar(a.done?a.pct:0,100,a.done&&a.pct<60?'var(--red)':'var(--green)'))).join('')}</div>`}
-function homeGrid(){const T=TBK();return `<div class="sec-t">장 바로가기 · 채워진 만큼 읽은 장</div><div class="hgr">${T.chapters.map(c=>{let r=0,n=0;for(let p=c.start;p<=c.end;p++)if(T.pages[p]){n++;if(REC.tbr[p])r++}const q=Math.round(100*r/n);
+function homeGrid(){const T=TBK();return `<div class="sec-t">장 바로가기 · 채워진 만큼 읽은 장</div><div class="hgr">${T.chapters.map(c=>{let r=0,n=0;for(let p=c.start;p<=c.end;p++)if(T.pages[p]){n++;if(REC.pr[p])r++}const q=Math.round(100*r/n);
     return `<button data-go="tbch/${c.n}" title="${esc(c.title)}" style="background:linear-gradient(to top,var(--accbg) ${q}%,var(--panel) ${q}%)"><b>${c.n}</b><span>${esc(c.title)}</span></button>`}).join('')}</div>`}
 VIEWS.home=()=>{setTitle(D.textbook&&D.textbook.who?`🐾 ${WHO()}의 ABA 학습`:'ABA 학습','home');
   const all=[...bankRefs(),...mockRefs()];const a=acc(all);const wrong=Object.keys(REC.r).filter(r=>REC.r[r].l===0&&item(r));
@@ -941,7 +941,7 @@ function gameMark(ref,ok,was){if(!gameOn())return;const g=G(),d=g.d,again=d.seen
 function gameOX(ok,quiet){if(!gameOn())return;const g=G();g.d.ox++;const b=combo(ok);if(!quiet)earn(ok?3+b:1,COMBO>=3?COMBO+'연속':'')}
 // a page counts once it has stayed open for a while
 let pageT=0;function gamePage(p){clearTimeout(pageT);if(!gameOn())return;pageT=setTimeout(()=>{if(location.hash!=='#tb/'+p||document.hidden)return;const g=G();if(g.d.seen['p'+p])return;g.d.seen['p'+p]=1;g.d.page++;const n=g.pg[p]?1:4;g.pg[p]=1;earn(n,'읽음')},15000)}
-function chStar(c){const g=G();let r=0,n=0;for(let p=c.start;p<=c.end;p++)if(TBK().pages[p]){n++;if(REC.tbr[p])r++}const a=acc(tbChRefs(c));
+function chStar(c){const g=G();let r=0,n=0;for(let p=c.start;p<=c.end;p++)if(TBK().pages[p]){n++;if(REC.pr[p])r++}const a=acc(tbChRefs(c));
   return [r>=n*.8,a.n>0&&a.done>=Math.min(a.n,20)&&a.pct>=70,!!g.boss[c.n]]}
 const stars=s=>`<span class="gst">${s.map(x=>`<i class="${x?'on':''}">★</i>`).join('')}</span>`;
 const lvBar=()=>{const g=G(),l=lvOf(g.x),a=lvNeed(l),b=lvNeed(l+1),r=rankOf(l);return `<div class="glv"><span class="gpu">${pup(g.d.tok?'joy':'hi')}<i>${r[2]}</i></span><div style="flex:1;min-width:0"><div class="row" style="justify-content:space-between"><b>Lv.${l} ${r[1]}</b><span class="small muted">🦴 ${g.x}</span></div>${bar(g.x-a,b-a,'#e0a92e')}<div class="small muted" style="margin-top:4px">다음 레벨까지 ${b-g.x}개 · 오늘 ${g.d.tok}개 모음</div></div></div>`};
@@ -1098,12 +1098,12 @@ const tbGroups=gs=>gs.map(g=>{const rs=g.refs.filter(item);if(!rs.length)return 
 
 VIEWS.textbook=()=>{setTitle('교과서','textbook');const T=TBK();
   if(!T){main.innerHTML='<div class="card muted">교과서 데이터가 없습니다.</div>';return}
-  const last=REC.tbLast;const read=Object.keys(REC.tbr).length;let part=0;
+  const last=REC.tbLast;const read=Object.keys(REC.pr).length;let part=0;
   main.innerHTML=`<p class="intro">${esc(T.title)} · 시험에 나온 부분이 <b style="color:var(--red)">빨강(원저)</b>·<b style="color:var(--acc)">파랑(응용모의)</b>으로 표시되어 있습니다.</p>
   <div class="grid two">${last?tile('book','var(--c-topic)','이어 읽기',`p.${last} · ${esc(tbChapter(last).n+'장 '+tbChapter(last).title)}`,`data-tb="${last}"`):tile('book','var(--c-topic)','처음부터 읽기','1장 응용행동분석의 정의와 특성',`data-tb="22"`)}
    <label class="tile" style="cursor:text"><div class="ic" style="background:var(--c-rec)">${svg('search')}</div><div class="t">쪽 이동</div><input id="tbgo" inputmode="numeric" placeholder="예: 414" style="width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:4px 8px;margin-top:4px;background:var(--panel2);color:var(--ink)"></label></div>
   <div class="small muted" style="margin:10px 4px 0">읽은 쪽 ${read} / 750 ${bar(read,750,'var(--acc)')}</div>
-  ${T.chapters.map(c=>{const refs=tbChRefs(c);const b=refs.filter(r=>r[0]==='B').length,m=refs.length-b;let rd=0;for(let p=c.start;p<=c.end;p++)if(REC.tbr[p])rd++;
+  ${T.chapters.map(c=>{const refs=tbChRefs(c);const b=refs.filter(r=>r[0]==='B').length,m=refs.length-b;let rd=0;for(let p=c.start;p<=c.end;p++)if(REC.pr[p])rd++;
     const head=c.part!==part?`<div class="sec-t">${c.part}부 · ${esc(c.part_title)}</div>`:'';part=c.part;
     return head+`<div class="list">${row(c.n,esc(c.title),`${(T.easy||{})[c.n]?'<span class="pill" style="background:var(--greenbg);color:var(--green)">쉬운 해설</span>':''}${(T.veasy||{})[c.n]?'<span class="pill" style="background:var(--accbg);color:var(--acc)">아주 쉬운 해설</span>':''}p.${c.start}–${c.end} · 출제 <b style="color:var(--red)">${b}</b>·<b style="color:var(--acc)">${m}</b>${rd?` · 읽음 ${rd}/${c.end-c.start+1}`:''}`,`data-ch="${c.n}"`,bar(rd,c.end-c.start+1,'var(--acc)'))}</div>`}).join('')}`;
   main.querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>goto('tb/'+b.dataset.tb));
@@ -1118,7 +1118,7 @@ VIEWS.tbch=n=>{const c=TBK().chapters.find(x=>x.n===+n);if(!c)return goto('textb
    <div class="btns" style="margin-top:12px"><button class="btn pri" data-tb="${c.start}">교과서 본문</button>${(TBK().easy||{})[c.n]?`<button class="btn pri" data-ez="${c.n}" style="background:var(--green);border-color:var(--green)">쉬운 해설</button>`:''}${(TBK().veasy||{})[c.n]?`<button class="btn pri" data-vz="${c.n}">아주 쉬운 해설</button>`:''}${notes.map(x=>`<button class="btn" data-nt="${x.id}">요약 노트${notes.length>1?' '+x.id.slice(-1).replace(/\d/,''):''}</button>`).join('')}${refs.length?`<button class="btn" id="chq">이 장 문제 ${refs.length} 풀기</button>`:''}${ytBtn(c.n)}</div></div>
    <details class="card" id="relp" hidden><summary style="cursor:pointer;font-weight:700">내용별로 모아 보기 <span class="small muted">교과서·해설·영상·팟캐스트·Dr. D</span></summary><div class="relin" style="margin-top:8px"></div></details>
    <div class="sec-t">쪽 고르기 · 숫자는 그 쪽에서 나온 문항 수</div>
-   <div class="dots" style="grid-template-columns:repeat(auto-fill,minmax(58px,1fr))">${pages.map(([p,k])=>`<button data-tb="${p}" class="${REC.tbr[p]?'a':''}" style="height:44px;${k?'border-color:var(--red)':''}">${p}${k?`<br><small style="color:var(--red)">●${k}</small>`:''}</button>`).join('')}</div>`;
+   <div class="dots" style="grid-template-columns:repeat(auto-fill,minmax(58px,1fr))">${pages.map(([p,k])=>`<button data-tb="${p}" class="${REC.pr[p]?'a':''}" style="height:44px;${k?'border-color:var(--red)':''}">${p}${k?`<br><small style="color:var(--red)">●${k}</small>`:''}</button>`).join('')}</div>`;
   main.querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>goto('tb/'+b.dataset.tb));
   main.querySelectorAll('[data-nt]').forEach(b=>b.onclick=()=>goto('tbnotes/'+b.dataset.nt));
   main.querySelectorAll('[data-ez]').forEach(b=>b.onclick=()=>goto('tbeasy/'+b.dataset.ez));
