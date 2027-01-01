@@ -184,6 +184,7 @@ a.tbl{color:var(--acc);font-weight:700;text-decoration:none;border-bottom:1px do
 .relc.tb{color:var(--rc1)}.relc.ez{color:var(--rc2)}.relc.vz{color:var(--rc3)}.relc.lec{color:var(--rc4)}.relc.pod{color:var(--rc5)}.relc.drd{color:var(--rc6)}
 :root{--rc1:#2563eb;--rc2:#15803d;--rc3:#0f766e;--rc4:#c81e1e;--rc5:#7c3aed;--rc6:#a15c00}
 @media(prefers-color-scheme:dark){:root{--rc1:#8ab4ff;--rc2:#7ddc9a;--rc3:#6fd8cc;--rc4:#ff9a9a;--rc5:#c9a7ff;--rc6:#f2b866}}
+.reltop{--rc1:#1f5fa8;--rc2:#1f7a45;--rc3:#0f766e;--rc4:#b3372f;--rc5:#6b3fb5;--rc6:#8a5a00;color:#333;background:#fbfaf6;border:1px solid var(--line);border-radius:8px;padding:5px 10px;margin:0 auto 6px}.tbspread>.reltop{grid-column:2;grid-row:1;border:0;border-bottom:1px solid #ddd8c8;border-radius:0;margin:0;min-width:0}.reltop .relin{display:flex;flex-wrap:wrap;gap:3px 22px;min-width:0}.reltop .relt{display:flex;align-items:center;gap:7px;padding:2px 0;border:0;min-width:0;max-width:100%}.reltop .relt>b{flex:0 1 auto;min-width:72px;margin:0;font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.reltop .relr{flex:0 1 auto;min-width:0;flex-wrap:nowrap;gap:4px;overflow-x:auto;scrollbar-width:none}.reltop .relr::-webkit-scrollbar{display:none}.reltop .relc{flex:none;font-size:11px;padding:4px 8px;min-height:24px}
 .ez .relbox{margin:4px 0 14px;font-size:13px}.ez .relbox:empty{display:none}
 #ytsum li{margin-bottom:10px}#ytsum .tmb{font:700 12px/1 inherit;font-family:inherit;color:#fff;background:#2563eb;border:0;border-radius:6px;padding:5px 7px;margin-right:5px;cursor:pointer}
 #ytsum li.now{outline:2px solid #2563eb;outline-offset:4px;border-radius:6px}#ytsum .relr{margin-top:6px}#ytsum .relr>small{flex-basis:100%;opacity:.75}
@@ -221,9 +222,9 @@ a.tbl{color:var(--acc);font-weight:700;text-decoration:none;border-bottom:1px do
 .tbm.pin{width:24px;height:24px;border-radius:50%;border:2px solid #fff;transform:translate(-35%,-35%);color:#fff;font:700 12px/20px system-ui;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .tbm.pin.b{background:#e0a800}.tbm.pin.m{background:#2f86d6}.tbm.pin.bm{background:#d9363e}
 .tbleg{font-size:12px;margin:6px 2px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tbleg i{display:inline-block;width:18px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
-.tbspread{--w:min(calc(100vw - 48px),1080px);position:relative;display:grid;grid-template-columns:minmax(0,1fr) calc(var(--pw)*var(--vis)) minmax(0,1fr);--pw:calc(var(--w)*.71);grid-template-rows:auto 1fr;width:var(--w);margin-left:calc((100% - var(--w))/2);background:#fbfaf6;border-radius:10px;border:1px solid var(--line);overflow:hidden}
-.tbspread .tbwrap{border:0;border-radius:0;overflow:visible;grid-column:2;grid-row:1}.tbspread .fn{grid-column:2;grid-row:2;margin:0;padding:8px 12px 14px;border-top:1px solid #ddd8c8}
-.glm{position:relative;grid-row:1/3;background:#fbfaf6}.glm.L{grid-column:1;border-right:1px solid #ddd8c8}.glm.R{grid-column:3;border-left:1px solid #ddd8c8}
+.tbspread{--w:min(calc(100vw - 48px),1080px);position:relative;display:grid;grid-template-columns:minmax(0,1fr) calc(var(--pw)*var(--vis)) minmax(0,1fr);--pw:calc(var(--w)*.71);grid-template-rows:auto auto 1fr;width:var(--w);margin-left:calc((100% - var(--w))/2);background:#fbfaf6;border-radius:10px;border:1px solid var(--line);overflow:hidden}
+.tbspread .tbwrap{border:0;border-radius:0;overflow:visible;grid-column:2;grid-row:2}.tbspread .fn{grid-column:2;grid-row:3;margin:0;padding:8px 12px 14px;border-top:1px solid #ddd8c8}
+.glm{position:relative;grid-row:1/4;background:#fbfaf6}.glm.L{grid-column:1;border-right:1px solid #ddd8c8}.glm.R{grid-column:3;border-left:1px solid #ddd8c8}
 .glm>*{position:absolute;box-sizing:border-box}.glm.L>*{left:7px;right:3px}.glm.R>*{left:3px;right:7px}
 .tbspread .tbpage{width:var(--pw)!important;margin:0 0 calc(var(--pw)*var(--ar)*var(--cb)*-1) calc(var(--pw)*var(--cl)*-1)}.tbspread .tbpage img{clip-path:inset(0 calc(var(--cr)*100%) calc(var(--cb)*100%) calc(var(--cl)*100%))}
 .tbspread .tbstar{font-size:max(4.5px,.45vw);transform:translate(calc(-100% - 1px),-20%)}.tbspread .tbstar.R{transform:translate(1px,-20%)}
@@ -771,15 +772,15 @@ VIEWS.tb=p=>{p=+p;const T=TBK();const pg=T&&T.pages[p];if(!pg)return goto('textb
   const CR=(pg.tx?[pg.tx[0],1-pg.tx[1]]:[.02,.02]).map(b=>Math.max(0,b-Math.min(.022,Math.max(.008,(b+.013)/3-.006))).toFixed(4));
   // and the same blank under the last line of the page
   const CB=pg.ty&&f.w?Math.max(0,1-pg.ty-((pg.tx?pg.tx[0]-CR[0]+1-pg.tx[1]-CR[1]:.03)/2+.005)*f.w/f.h).toFixed(4):0;
+  const RT='<div id="relp" class="reltop" hidden aria-label="같은 내용, 다른 자료로 보기"><div class="relin"></div></div>';   // in the blank above the page text
   main.innerHTML=`<div class="tbbar"><button class="btn" id="pp" ${T.pages[p-1]?'':'disabled'}>‹</button>
     <span class="small"><b>p.${p}</b> <span class="muted">/ 771</span></span>
     <button class="btn" id="zm">${TBZ>1?'축소':'확대'}</button><button class="btn" id="hi">${show?'표시 끄기':'표시 켜기'}</button>${GL.length||DD.length||EX.length?`<button class="btn" id="gl">${REC.glsOff===1?'풀이 켜기':'풀이 끄기'}</button>`:''}
     <button class="btn" id="np" ${T.pages[p+1]?'':'disabled'}>›</button></div>
-   ${glsSide?`<div class="tbspread" id="tbs" style="--cl:${CR[0]};--cr:${CR[1]};--vis:${(1-CR[0]-CR[1]).toFixed(4)};--cb:${CB};--ar:${f.w?(f.h/f.w).toFixed(4):1.4}"><div class="glm L"></div>`:''}<div class="tbwrap" id="tbw"><div class="tbpage" style="width:${TBZ*100}%;${f.w?`aspect-ratio:${f.w}/${f.h}`:''}"><img data-fig="${pg.img}" alt="교과서 ${p}쪽">${boxes}${glsOn?GP.map((b,i)=>b?`<span class="fnu" style="left:${b[0]*100}%;top:${b[1]*100}%;width:${(b[2]-b[0])*100}%;height:${(b[3]-b[1])*100}%"><i>${i+1}</i></span>`:'').join(''):''}</div></div>${glsSide?`<div class="glm R"></div>${fnHTML(GL)}</div>`:''}
+   ${glsSide?'':RT}${glsSide?`<div class="tbspread" id="tbs" style="--cl:${CR[0]};--cr:${CR[1]};--vis:${(1-CR[0]-CR[1]).toFixed(4)};--cb:${CB};--ar:${f.w?(f.h/f.w).toFixed(4):1.4}">${RT}<div class="glm L"></div>`:''}<div class="tbwrap" id="tbw"><div class="tbpage" style="width:${TBZ*100}%;${f.w?`aspect-ratio:${f.w}/${f.h}`:''}"><img data-fig="${pg.img}" alt="교과서 ${p}쪽">${boxes}${glsOn?GP.map((b,i)=>b?`<span class="fnu" style="left:${b[0]*100}%;top:${b[1]*100}%;width:${(b[2]-b[0])*100}%;height:${(b[3]-b[1])*100}%"><i>${i+1}</i></span>`:'').join(''):''}</div></div>${glsSide?`<div class="glm R"></div>${fnHTML(GL)}</div>`:''}
    ${show&&pg.marks.length?`<div class="tbleg muted"><span><i style="background:rgba(255,221,0,.6)"></i>원저 문항</span><span><i style="background:rgba(120,195,255,.6)"></i>응용모의 문항</span><span><i style="background:rgba(255,95,95,.6)"></i><b>둘 다 (더 중요)</b></span><span>● 그림·표 속 문항</span><span style="color:#d1203d">별 1개 1~2문항 · 2개 3~5문항 · 3개 6문항 이상</span><span>칠한 곳을 누르면 문항이 보여요</span></div>`:''}
    ${EX.length&&!glsSide&&glsOn?`<div class="exl">${EX.map(exHTML).join('')}</div>`:''}
    ${!glsSide&&glsOn?fnHTML(GL,'ph'):''}
-   <div class="card" id="relp" hidden style="margin-top:12px"><h3>같은 내용, 다른 자료로 보기</h3><p class="small muted" style="margin:0 0 4px">이 쪽 내용을 설명하는 해설·영상·팟캐스트·Dr. D 리뷰의 바로 그 부분으로 갑니다.</p><div class="relin"></div></div>
    ${pg.marks.length?`<div class="card" style="margin-top:12px"><h3>이 쪽에서 출제된 내용 <span class="muted small">${allRefs.length}문항</span></h3>
      <p class="small muted" style="margin:0 0 6px">표시를 누르면 그 부분의 문항만 보입니다. 번호를 누르면 바로 풀 수 있어요.</p>
      ${pg.marks.map(m=>tbGroups(m.g)).join('<hr class="tbhr">')}
@@ -792,7 +793,7 @@ VIEWS.tb=p=>{p=+p;const T=TBK();const pg=T&&T.pages[p];if(!pg)return goto('textb
   zm.onclick=()=>{TBZ=TBZ>1?1:2;route()};
   hi.onclick=()=>{REC.tbHi=show?0:1;saveRec();route()};
   $('#gl')?.addEventListener('click',()=>{REC.glsOff=REC.glsOff===1?0:1;saveRec();route()});
-  if(glsSide){const im=main.querySelector('.tbpage img');const go=()=>glsLayout(GL,GP,DD,EX);
+  if(glsSide){const im=main.querySelector('.tbpage img');const go=()=>glsLayout(GL,GP,DD,EX);window.__reLay=()=>im.isConnected&&go();
     if(im.complete&&im.naturalWidth)requestAnimationFrame(go);else im.addEventListener('load',go,{once:true});
     clearTimeout(window.__glsT);window.__glsT=setTimeout(go,600);document.fonts&&document.fonts.ready.then(()=>$('#tbs')&&go());
     }
@@ -849,19 +850,19 @@ function glsLayout(GL,GP,DD=[],EX=[]){
   for(const s of ['L','R']){cols[s].innerHTML='';cols[s].style.minHeight=''}
   const pw=pageEl.clientWidth,ph=pageEl.clientHeight,gap=7;
   sp.style.setProperty('--glfs',Math.max(6.8,pw/77).toFixed(2)+'px');
-  const top=6,vis=sp.clientHeight-6;let end=vis;
+  const off=sp.querySelector('.tbwrap').offsetTop,top=6,vis=sp.clientHeight-6;let end=vis;
   const add=(side,html)=>{cols[side].insertAdjacentHTML('beforeend',html);return cols[side].lastElementChild};
   const H=o=>o.el.offsetHeight,sum=l=>l.reduce((a,o)=>a+H(o)+gap,0);
   const stack=l=>{let y=top;for(const o of l){o.y=Math.max(o.ay,y);y=o.y+H(o)+gap}let b=end;for(let i=l.length-1;i>=0;i--){const o=l[i];if(o.y+H(o)>b)o.y=b-H(o);b=o.y-gap}y=top;for(const o of l){o.y=Math.max(o.y,y);y=o.y+H(o)+gap}};
-  const N={L:[],R:[]};for(const e of EX)N[e.side].push({...e,home:e.side,ay:e.y*ph-4,el:add(e.side,exHTML(e))});
+  const N={L:[],R:[]};for(const e of EX)N[e.side].push({...e,home:e.side,ay:e.y*ph-4+off,el:add(e.side,exHTML(e))});
   const F=[1,.95,.9,.85],base=Math.max(7.5,pw/69);let fi=0;const setF=()=>sp.style.setProperty('--exfs',(base*F[fi]).toFixed(2)+'px');setF();
   const over=s=>sum(N[s])>end-top;
   // a page that ends early: let the columns run on below it rather than shrink the letters
-  if(over('L')||over('R'))end=Math.max(vis,ph-6);
+  if(over('L')||over('R'))end=Math.max(vis,ph+off-6);
   while((over('L')||over('R'))&&fi<F.length-1){if(fi>=1){const s=over('L')?'L':'R',q=s==='L'?'R':'L';const o=N[s].length>1&&[...N[s]].sort((a,b)=>H(a)-H(b)).find(o=>sum(N[q])+H(o)+gap<=end-top);
       if(o){N[s].splice(N[s].indexOf(o),1);N[q].push(o);o.side=q;cols[q].appendChild(o.el);continue}}fi++;setF()}
   let low=vis;for(const s of ['L','R']){N[s].sort((a,b)=>a.ay-b.ay);stack(N[s]);for(const o of N[s]){o.el.style.top=o.y+'px';low=Math.max(low,o.y+H(o))}}
-  DD.forEach((d,k)=>{const el=add(d.side,`<div class="gld${k%2?' r':''}">${d.svg}</div>`),h=el.offsetHeight+8,ay=d.y*ph;let best=null,y=top;
+  DD.forEach((d,k)=>{const el=add(d.side,`<div class="gld${k%2?' r':''}">${d.svg}</div>`),h=el.offsetHeight+8,ay=d.y*ph+off;let best=null,y=top;
     for(const o of [...N[d.side],{y:end+gap,el:{offsetHeight:0}}]){const hi=o.y-gap-h;if(hi>=y){const v=Math.min(hi,Math.max(y,ay));if(best===null||Math.abs(v-ay)<Math.abs(best-ay))best=v}y=o.y+H(o)+gap}
     if(best===null){el.remove();return}el.style.top=best+4+'px';N[d.side].push({y:best,el});N[d.side].sort((a,b)=>a.y-b.y)});
   if(low>vis)for(const s of ['L','R'])cols[s].style.minHeight=low+8+'px';
@@ -911,7 +912,7 @@ function relChips(n,i,skip=[]){const T=relTopics(n).find(x=>x.i===+i);if(!T||!RE
   for(const k of ['lec','pod','drd'])if(!skip.includes(k))[...(R[k]||[])].sort((a,b)=>(a.n!==+n)-(b.n!==+n)||a.n-b.n||a.j-b.j).slice(0,3).forEach(x=>c(k,`${k}:${x.n}:${relSec(x.t)}:${x.j}`,`${MK[k][0]} ${x.n!==+n?x.n+'장 ':''}${MK[k][1]} ${x.t}`));
   return o.join('')}
 const relRow=(T,skip)=>`<div class="relt"><b>${esc(T.t.replace(/&gt;/g,'>').replace(/&lt;/g,'<').replace(/&amp;/g,'&'))}</b><div class="relr">${relChips(T.n,T.i,skip)}</div></div>`;
-function relFill(id,list,skip){relLoad().then(()=>{const e=document.getElementById(id);if(!e||!RELI||!list.length)return;e.hidden=false;e.querySelector('.relin').innerHTML=list.map(T=>relRow(T,skip)).join('')})}
+function relFill(id,list,skip){relLoad().then(()=>{const e=document.getElementById(id);if(!e||!RELI||!list.length)return;e.hidden=false;e.querySelector('.relin').innerHTML=list.map(T=>relRow(T,skip)).join('');if(e.closest('#tbs'))window.__reLay?.()})}
 function relEz(root,n,kind){relLoad().then(()=>{if(!RELI||!root.isConnected)return;root.querySelectorAll('h2[id^="ez-s"]').forEach(h=>{const v=+h.id.slice(4),i=kind==='veasy'?(RELI.vr[n]||{})[v]:v;const x=i&&relChips(n,i,[kind]);if(!x)return;
   const d=document.createElement('div');d.className='relbox relr';d.innerHTML=x;h.after(d)});relJump()})}
 function relJump(){const j=window.__relJ;if(!j)return;const e=document.getElementById(j);if(!e)return;window.__relJ=null;requestAnimationFrame(()=>scrollTo(0,e.getBoundingClientRect().top+scrollY-(document.querySelector(".ttsbar")?.offsetHeight||0)-72))}
@@ -938,25 +939,53 @@ function ytKo(p,st){try{
     else p.setOption('captions','track',{languageCode:'en',kind:'asr',translationLanguage:ko2})}
   p.setOption('captions','fontSize',1);
   }catch(e){}return false}
+// Korean narration beside the English video: our own timed summary items (media.json), recorded when there is a recording, else the device voice
+function narItems(x,kind,n){const P=recOf(kind,n),S=P?P.flatMap((q,j)=>q.s.map((y,m)=>({k:y[0],p:j,id:q.id,t0:y[1],t1:(q.s[m+1]||[0,q.d])[1]}))):[];
+  return [...x.split('교과서와 연결')[0].matchAll(/<li>\s*<small>(.*?)<\/small>([\s\S]*?)<\/li>/g)].map((m,i)=>{const tx=m[2].replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&[lg]t;/g,' ').trim(),r=S.find(y=>y.k===i+'@'+m[1]);
+    return {t:relSec(m[1]),tx,r,d:r?r.t1-r.t0-.3:tx.length/5.5}})}
+function narWire(N,player,sheet){const box=sheet.querySelector('#ytnar'),b=sheet.querySelector('#ynb'),md=sheet.querySelector('#ynm');if(!box||!(N[0].r||'speechSynthesis' in window))return;box.hidden=false;
+  md.value=localStorage.narMode||'low';let on=false,cur=-1,tm=0,run=0,src='',vol=null;const a=new Audio();a.preload='auto';const sp=window.speechSynthesis;
+  const duck=y=>{const p=player();if(!p)return;try{const m=md.value;if(y){if(vol===null)vol=p.isMuted()?-1:p.getVolume();if(vol<0)return;if(m==='off')p.mute();else{p.unMute();p.setVolume(m==='low'?Math.min(vol,15):vol)}}
+    else if(vol!==null){if(vol>=0){p.unMute();p.setVolume(vol)}vol=null}}catch(e){}};
+  const hush=()=>{run++;cur=-1;a.pause();if(sp&&!N[0].r)sp.cancel();mark(-1)};
+  const mark=i=>sheet.querySelectorAll('#ytsum ul')[0]?.querySelectorAll('li').forEach((li,j)=>li.classList.toggle('now',j===i));
+  const say=async(i,off,rate)=>{const it=N[i],my=++run;cur=i;mark(i);duck(true);
+    if(it.r){try{const u=await audURL(it.r.id);if(my!==run||!on)return;if(src!==it.r.id){a.src=u;src=it.r.id;await new Promise((ok,no)=>{a.onloadedmetadata=ok;a.onerror=no;a.load()});if(my!==run||!on)return}
+        a.currentTime=it.r.t0+off;a.playbackRate=rate;await a.play()}catch(e){if(my===run&&e.name!=='AbortError'){console.warn('narration',e);src=''}}}
+    else if(off<2){sp.cancel();const u=new SpeechSynthesisUtterance(it.tx);u.lang='ko-KR';const v=ttsVoice();if(v)u.voice=v;u.rate=Math.min(1.6,1.05*rate);u.onend=()=>{if(my===run){cur=-1;mark(-1);duck(false)}};sp.speak(u)}};
+  const tick=()=>{if(!sheet.isConnected){on=false;clearInterval(tm);run++;a.pause();a.removeAttribute('src');if(sp)sp.cancel();return}
+    const p=player();if(!on||!p||!p.getPlayerState)return;const st=p.getPlayerState(),t=p.getCurrentTime(),rate=p.getPlaybackRate()||1;
+    if(st!==1){if(st===2||st===0){if(cur>=0){hush();duck(false)}}return}
+    let i=-1;for(let j=0;j<N.length;j++)if(N[j].t<=t+.1)i=j;
+    if(i>=0&&t<N[i].t+N[i].d-(cur===i?0:1)){const o=Math.max(0,t-N[i].t);if(cur!==i)say(i,o,rate);else if(N[i].r&&!a.paused&&!a.seeking){if(a.playbackRate!==rate)a.playbackRate=rate;if(Math.abs(a.currentTime-N[i].r.t0-o)>1.5)a.currentTime=N[i].r.t0+o}}
+    else if(cur>=0&&(N[cur].r||i!==cur)){hush();duck(false)}};
+  b.onclick=()=>{on=!on;b.textContent=on?'🔇 한국어 해설 끄기':'🔊 한국어 해설 동시 듣기';clearInterval(tm);if(on){if(N[0].r&&!src){a.src=HUSH;a.play().catch(()=>{})}const p=player();try{p&&p.getPlayerState()!==1&&p.playVideo()}catch(e){}tm=setInterval(tick,250)}else{hush();duck(false)}};
+  md.onchange=()=>{localStorage.narMode=md.value;if(cur>=0)duck(true)};
+  sheet.__nar=()=>({on,cur,t:a.currentTime,paused:a.paused,vol})}
 function ytPlay(n,kind,at,hit){kind=kind||'lec';at=at||0;const VID={pod:PODV,drd:DRDV}[kind]||YTV,LIST={pod:POD_LIST,drd:''}[kind]??YT_LIST,LBL={pod:'팟캐스트',drd:'Dr. D 리뷰'}[kind]||'영상 강의';$('#sheet')?.remove();ttsStop?.();const s=document.createElement('div');s.id='sheet';
   const q=`cc_load_policy=1&cc_lang_pref=ko&hl=ko&rel=0&playsinline=1${LIST?'&list='+LIST:''}`;
   s.innerHTML=`<div class="sh"><div class="row" style="justify-content:space-between"><b>${n}장 ${LBL}</b><button class="btn" id="shx">닫기</button></div>
    <div style="position:relative;aspect-ratio:16/9;margin-top:10px;background:#000;border-radius:10px;overflow:hidden"><div id="ytp" style="position:absolute;inset:0;width:100%;height:100%"></div></div>
    <p class="small" id="ytst" style="margin:8px 2px 0;color:#2563eb">재생하면 자막을 한국어로 바꿉니다…</p>
    <p class="small muted" style="margin:4px 2px 0">한국어 자막은 YouTube 자동 번역입니다. 화면 속 영어 글자는 영상에 그려져 있어 바꿀 수 없습니다. 음성은 원래 영어입니다. YouTube가 한국어 음성(자동 더빙)을 제공하는 영상이면 ⚙ → 오디오 트랙 → 한국어로 바꿀 수 있습니다.</p>
+   <div id="ytnar" hidden class="row" style="gap:6px;flex-wrap:wrap;margin-top:10px"><button class="btn pri" id="ynb">🔊 한국어 해설 동시 듣기</button>
+    <select id="ynm" class="btn" aria-label="영어 소리"><option value="low">영어 작게</option><option value="off">영어 끄기</option><option value="full">영어 그대로</option></select>
+    <span class="small muted" style="flex-basis:100%">영상이 그 내용에 이르면 우리말 해설을 들려줍니다. 말을 그대로 옮긴 통역이 아니라 핵심 정리입니다. 휴대폰에서 영어가 작아지지 않으면 '영어 끄기'를 고릅니다.</span></div>
    <div id="ytsum" class="small" style="margin-top:10px"></div><a class="btn" style="width:100%;margin-top:8px" href="https://www.youtube.com/watch?v=${VID[n]}${LIST?'&list='+LIST:''}" target="_blank" rel="noopener">YouTube 앱에서 열기</a></div>`;
-  s.onclick=e=>{if(e.target===s)s.remove()};document.body.appendChild(s);shx.onclick=()=>s.remove();
-  mediaSum().then(m=>{const x=(m[kind]||{})[n],el=document.getElementById('ytsum');if(!el||!x)return;el.innerHTML=`<details open style="border:1px solid var(--line,#334);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;font-weight:600">📝 한국어 내용 정리</summary><p class="muted" style="margin:6px 0">파란 시각을 누르면 그 부분부터 재생하고, 아래 단추는 같은 내용을 다룬 다른 자료로 갑니다.</p>${x}</details>`;
+  s.onclick=e=>{if(e.target===s)s.remove()};document.body.appendChild(s);shx.onclick=()=>s.remove();let NR=null;
+  mediaSum().then(m=>{const x=(m[kind]||{})[n],el=document.getElementById('ytsum');if(!el||!x)return;NR=narItems(x,kind,n);el.innerHTML=`<details open style="border:1px solid var(--line,#334);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;font-weight:600">📝 한국어 내용 정리</summary><p class="muted" style="margin:6px 0">파란 시각을 누르면 그 부분부터 재생하고, 아래 단추는 같은 내용을 다룬 다른 자료로 갑니다.</p>${x}</details>`;
+    if(NR.length)narWire(NR,()=>PK.p,s);
     relLoad().then(()=>{const M=((m.map||{})[kind]||{})[n]||[];(el.querySelector('ul')||el).querySelectorAll('li').forEach((li,j)=>{const t=li.querySelector('small');if(!t)return;if(j===hit)li.classList.add('now');
       const b=document.createElement('button');b.className='tmb';b.dataset.rel='seek:'+relSec(t.textContent);b.textContent='▶ '+t.textContent;t.replaceWith(b);
       (RELI?M[j]||[]:[]).forEach(k=>{const [cn,ci]=String(k).includes(':')?k.split(':'):[n,k];const T=relTopics(cn).find(z=>z.i===+ci);if(!T)return;const d=document.createElement('div');d.className='relr';d.innerHTML=`<small>${+cn!==n?cn+'장 ':''}${T.t}</small>`+relChips(cn,ci,[kind]);li.append(d)})})})});
+  const PK={p:null};
   const st=t=>{const e=document.getElementById('ytst');if(e)e.textContent=t};
   const plain=()=>{window.__ytSeek=t=>{at=t;plain()};const box=document.getElementById('ytp');if(box&&box.tagName==='IFRAME')return void(box.src=`https://www.youtube.com/embed/${VID[n]}?${q}&start=${at}&autoplay=1`);if(box)box.innerHTML=`<iframe src="https://www.youtube.com/embed/${VID[n]}?${q}${at?`&start=${at}&autoplay=1`:''}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;st('자막이 한국어가 아니면 ⚙ → 자막 → 자동 번역 → 한국어를 고르세요.')};
   ytLoadApi().then(()=>{if(!document.getElementById('ytp'))return;let tries=0,done=false;
     const p=new YT.Player('ytp',{width:'100%',height:'100%',videoId:VID[n],
       host:'https://www.youtube.com',
       playerVars:{cc_load_policy:1,cc_lang_pref:'ko',hl:'ko',rel:0,playsinline:1,...(at?{start:at,autoplay:1}:{}),...(LIST?{list:LIST,listType:'playlist'}:{}),origin:location.origin},
-      events:{onReady:()=>{try{p.loadModule('captions')}catch(e){}window.__ytSeek=t=>{p.seekTo(t,true);p.playVideo();s.querySelector('.sh').scrollTo({top:0,behavior:'smooth'})};if(at){p.seekTo(at,true);p.playVideo()}},
+      events:{onReady:()=>{PK.p=p;try{p.loadModule('captions')}catch(e){}window.__ytSeek=t=>{p.seekTo(t,true);p.playVideo();s.querySelector('.sh').scrollTo({top:0,behavior:'smooth'})};if(at){p.seekTo(at,true);p.playVideo()}},
         onApiChange:()=>{if(!done)done=ytKo(p,st)},
         onStateChange:ev=>{if(ev.data===1&&!done){const t=setInterval(()=>{if(!document.getElementById('ytp')||done||++tries>12){clearInterval(t);if(!done&&tries>12)st('자막이 한국어가 아니면 ⚙ → 자막 → 자동 번역 → 한국어를 고르세요.');return}
           try{p.loadModule('captions')}catch(e){}done=ytKo(p,st)},800)}}}});
@@ -984,6 +1013,7 @@ function ttsQueue(root){const out=[];
     if(buf.trim())out.push({el,t:buf})});
   return out}
 // ---- recorded voice (made on the PC, encrypted like the figures): chapter parts with a start time for every paragraph ----
+const AUDAT={q:'../aba-audio-1/',w:'../aba-audio-1/',b:'../aba-audio-2/'};   // recordings sit in sites of their own (same address, same lock)
 const AUD={a:null,part:-1,url:new Map(),run:0,on:false};
 const h53=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
   a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return ((2097151&b)*4294967296+(a>>>0)).toString(16)};
@@ -999,7 +1029,7 @@ function recQueue(root,rec){if(!rec)return null;const B=ttsBlocks(root),S=rec.fl
   return q.length&&q.length>=B.length*.97?q:null}
 async function audURL(id){if(AUD.url.has(id))return AUD.url.get(id);
   const job=(async()=>{let b;if(PLAIN)b=await (await fetch('/plain/fig/'+id)).arrayBuffer();
-    else{const r=await fetch('fig/'+id+'.bin?aud='+VTAG);if(!r.ok)throw new Error(r.status);const e=new Uint8Array(await r.arrayBuffer());b=await crypto.subtle.decrypt({name:'AES-GCM',iv:e.subarray(0,12)},KEY,e.subarray(12))}
+    else{const r=await fetch((AUDAT[id[0]]||'fig/')+id+'.bin?aud='+VTAG);if(!r.ok)throw new Error(r.status);const e=new Uint8Array(await r.arrayBuffer());b=await crypto.subtle.decrypt({name:'AES-GCM',iv:e.subarray(0,12)},KEY,e.subarray(12))}
     return URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}))})();
   AUD.url.set(id,job);job.catch(()=>AUD.url.delete(id));
   if(AUD.url.size>4){const [k,v]=AUD.url.entries().next().value;AUD.url.delete(k);v.then(u=>URL.revokeObjectURL(u)).catch(()=>{})}

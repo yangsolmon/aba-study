@@ -29,6 +29,15 @@ PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8803
 # optional test mode: encrypted output goes to (and is served from) another folder, app files still come from docs/
 OUTDIR = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else DOCS
 FIG = OUTDIR / "fig"
+# recordings are too big for one GitHub Pages site (1 GB), so they live in repositories of their own, next to this one
+AUDIO = {"q": ROOT.parent / "aba-audio-1", "w": ROOT.parent / "aba-audio-1", "b": ROOT.parent / "aba-audio-2"}
+
+
+def bin_path(i):
+    """where the encrypted file of a figure or recording goes"""
+    return (AUDIO[i[0]] if i[0] in AUDIO and OUTDIR == DOCS else FIG) / (i + ".bin")
+
+
 ID_RE = re.compile(r"^[a-z][0-9a-f]{14}$")
 
 
@@ -85,7 +94,7 @@ class H(BaseHTTPRequestHandler):
         if p == "/plain/version":                   # auto mode polls this: rebuild when src != built
             return self._send(200, json.dumps({"src": src_version(), "built": BUILD["built_src"]}), "application/json")
         if p == "/plain/figmissing":                # auto mode: only figures without an encrypted file yet
-            return self._send(200, json.dumps([i for i in fig_ids() if not (FIG / (i + ".bin")).is_file()]), "application/json")
+            return self._send(200, json.dumps([i for i in fig_ids() if not bin_path(i).is_file()]), "application/json")
         if p == "/plain/figlist":
             return self._send(200, json.dumps(fig_ids()), "application/json")
         m = re.fullmatch(r"/plain/fig/([a-z0-9]+)", p)
@@ -158,8 +167,9 @@ class H(BaseHTTPRequestHandler):
         if m and ID_RE.match(m.group(1)):
             if len(body) < 12 + 16:                  # iv + GCM tag at least
                 return self._send(400, "too short", "text/plain")
-            FIG.mkdir(parents=True, exist_ok=True)
-            atomic_write(FIG / (m.group(1) + ".bin"), body)
+            out = bin_path(m.group(1))
+            out.parent.mkdir(parents=True, exist_ok=True)
+            atomic_write(out, body)
             return self._send(200, "ok", "text/plain")
         if self.path == "/save/prune":              # remove figures no longer in the content
             keep = set(fig_ids())
