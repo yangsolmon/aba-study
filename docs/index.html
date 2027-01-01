@@ -56,6 +56,13 @@ nav.tabs button.on svg{stroke-width:2.2}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px;box-shadow:var(--shadow)}
 .card h3{margin:0 0 6px;font-size:1.04rem;line-height:1.45}
 .lead{font-size:1.02rem;color:var(--sub)}
+.hmt{display:flex;gap:16px;align-items:center}.hmt>div{flex:1;min-width:0}.hm h3 .chip{margin:0 0 0 6px;min-height:28px;padding:2px 10px}
+.hdd{position:relative;flex:none;min-width:96px;text-align:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer;background:var(--panel2)}.hdd b{display:block;font-size:1.15rem;color:var(--brand)}.hdd span{font-size:.74rem;color:var(--muted)}.hdd input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.hwk{display:flex;gap:6px;align-items:flex-end;margin-top:14px}.hwk>div{flex:1;text-align:center;font-size:.72rem;color:var(--muted);line-height:1.4}.hwk i{display:block;background:var(--acc);border-radius:4px 4px 0 0;margin:2px auto 4px;max-width:34px}.hwk .on{color:var(--ink);font-weight:700}
+.hpr{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0;font-size:.8rem;color:var(--muted)}.hpr b{color:var(--ink)}
+.hbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.hb{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:12px;padding:10px 4px;font:inherit;font-size:.78rem;font-weight:600;line-height:1.35;text-align:center;cursor:pointer;word-break:keep-all}.hb span{display:block;font-size:1.25rem;margin-bottom:3px}
+#hask ul{margin:6px 0 8px;padding-left:20px}
+.hgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.hgr button{border:1px solid var(--line);border-radius:12px;padding:8px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;min-height:66px}.hgr b{display:block;color:var(--brand)}.hgr span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.74rem;line-height:1.35;color:var(--sub);word-break:keep-all}
 .sec-t{display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:800;color:var(--muted);margin:24px 4px 10px;letter-spacing:.04em}
 .row{display:flex;gap:10px;align-items:center}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
@@ -346,7 +353,8 @@ const RK='aba-study.rec.v1';
 let REC=(()=>{try{return JSON.parse(localStorage.getItem(RK))||{}}catch(e){return {}}})();
 REC.r=REC.r||{};REC.bm=REC.bm||{};REC.ox=REC.ox||{};REC.day=REC.day||{};
 function saveRec(){try{localStorage.setItem(RK,JSON.stringify(REC))}catch(e){}}
-const today=()=>new Date().toISOString().slice(0,10);
+const dayOf=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const today=()=>dayOf(Date.now());
 function mark(ref,ok){const r=REC.r[ref]||{a:0,c:0};r.a++;if(ok)r.c++;r.l=ok?1:0;r.t=Date.now();REC.r[ref]=r;REC.day[today()]=(REC.day[today()]||0)+1;saveRec()}
 const toggleBM=ref=>{if(REC.bm[ref])delete REC.bm[ref];else REC.bm[ref]=Date.now();saveRec();toast(REC.bm[ref]?'북마크에 추가했습니다':'북마크에서 뺐습니다')};
 /* text size: 3 steps, kept on this device */
@@ -414,6 +422,36 @@ const tile=(ic,col,t,s,attr)=>`<button class="tile" ${attr}><div class="ic" styl
 const row=(n,t,s,attr,extra='')=>`<button class="it" ${attr}><span class="n">${n}</span><span class="x"><b>${t}</b>${s?`<div class="s">${s}</div>`:''}${extra}</span><span class="go">${svg('chev')}</span></button>`;
 
 /* ================= views ================= */
+// ---- home: blocks beyond the quick starts ----
+let HQ=0;                                             // "another question" presses since the app was opened
+const daySeed=()=>[...today()].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
+function homeToday(td){const goal=REC.goal||20,W='일월화수목금토';let st=0;for(let k=REC.day[today()]?0:1;REC.day[dayOf(Date.now()-k*864e5)];k++)st++;
+  const ds=Array.from({length:7},(_,k)=>{const t=Date.now()-(6-k)*864e5;return [W[new Date(t).getDay()],REC.day[dayOf(t)]||0]}),mx=Math.max(goal,...ds.map(x=>x[1]));
+  const dd=REC.exd?Math.round((new Date(REC.exd+'T00:00')-new Date(today()+'T00:00'))/864e5):null;
+  return `<div class="card hm"><div class="hmt"><div><h3>오늘 목표 <button class="chip" id="hgoal" aria-label="하루 목표 바꾸기">${goal}문항</button></h3>
+    <div class="small muted">${td>=goal?'오늘 목표를 채웠음':`${goal-td}문항 남음`}${st>1?` · ${st}일 연속 학습`:''}</div>${bar(Math.min(td,goal),goal,td>=goal?'var(--green)':'var(--acc)')}</div>
+   <label class="hdd"><b>${dd===null?'D-day':dd>0?'D-'+dd:dd?'시험 끝':'오늘 시험'}</b><span>${REC.exd?REC.exd.slice(5).replace('-','월 ')+'일':'시험일 정하기'}</span><input type="date" id="hexd" value="${REC.exd||''}" aria-label="시험일"></label></div>
+   <div class="hwk">${ds.map(([w,n],k)=>`<div class="${k===6?'on':''}"><small>${n||''}</small><i style="height:${n?Math.max(4,Math.round(34*n/mx)):3}px;${n?'':'background:var(--soft)'}"></i><span>${w}</span></div>`).join('')}</div></div>`}
+function homeCh(){const T=TBK(),h=REC.hc,n=h&&h.at===(REC.tbLast||0)?h.n:REC.tbLast?tbChapter(REC.tbLast).n:1,c=T.chapters.find(x=>x.n===n);let rd=0,tot=0;for(let p=c.start;p<=c.end;p++)if(T.pages[p]){tot++;if(REC.tbr[p])rd++}
+  const rs=tbChRefs(c),a=acc(rs),nt=T.notes.filter(x=>x.chapters.includes(n)),in_=REC.tbLast>=c.start&&REC.tbLast<=c.end;
+  const b=(ic,t,at)=>`<button class="hb" ${at}><span>${ic}</span>${t}</button>`;
+  return `<div class="card hm" id="hch"><div class="row"><button class="btn" data-hc="${n-1}" ${n>1?'':'disabled'} aria-label="앞 장">‹</button><div style="flex:1;text-align:center;min-width:0"><b>${n}장 ${esc(c.title)}</b><div class="small muted">p.${c.start}–${c.end}</div></div><button class="btn" data-hc="${n+1}" ${n<T.chapters.length?'':'disabled'} aria-label="다음 장">›</button></div>
+   <div class="hpr"><div><span>읽은 쪽 <b>${rd}</b>/${tot}</span>${bar(rd,tot,'var(--acc)')}</div><div><span>푼 문항 <b>${a.done}</b>/${a.n}${a.done?` · 정답률 ${a.pct}%`:''}</span>${bar(a.done,a.n)}</div></div>
+   <div class="hbs">${b('📖','교과서',`data-go="tb/${in_?REC.tbLast:c.start}"`)}${(T.easy||{})[n]?b('📗','쉬운 해설',`data-go="tbeasy/${n}"`):''}${(T.veasy||{})[n]?b('🌱','아주 쉬운 해설',`data-go="tbveasy/${n}"`):''}${nt.length?b('📝','요약 노트',`data-go="tbnotes/${nt[0].id}"`):''}
+   ${YTV[n]?b('▶️','영상 강의',`data-yt="${n}"`):''}${PODV[n]?b('🎧','팟캐스트',`data-pod="${n}"`):''}${DRDV[n]?b('🎓','Dr. D 리뷰',`data-drd="${n}"`):''}${rs.length?b('✏️',`출제 문항 ${rs.length}`,'data-hq="1"'):''}</div></div>`}
+function homeAsk(){const X=TBK().expl||{},L=[];for(const p of Object.keys(X))(X[p]||[]).forEach(e=>{if(e&&e[3])L.push([+p,e])});if(!L.length)return '';
+  const [p,e]=L[(daySeed()+HQ*7919)%L.length],c=tbChapter(p);
+  return `<div class="card hm" id="hask"><div class="small muted">${c.n}장 ${esc(c.title)} · p.${p}</div><h3 style="margin:4px 0 10px">${esc(e[3])}</h3>
+   <div id="hans" hidden><b>${esc(e[0])}</b><ul>${String(e[1]).split('\n').filter(x=>x.trim()).map(x=>`<li>${esc(x.trim())}</li>`).join('')}</ul>${e[2]?`<p class="small muted" style="margin:0 0 10px">${/^예/.test(e[2])?'':'예) '}${esc(e[2])}</p>`:''}</div>
+   <div class="btns"><button class="btn pri" id="hshow">답 보기</button><button class="btn" data-go="tb/${p}">교과서 p.${p}</button><button class="btn" id="hnext">다른 질문</button></div></div>`}
+function homeWords(){const T=TBK(),L=[];for(const p of Object.keys(T.glossCore||{}))for(const i of T.glossCore[p]){const g=(T.gloss[p]||[])[i];if(g)L.push([p,g])}if(!L.length)return '';
+  const seen=new Set(),o=[];for(let k=0;o.length<3&&k<40;k++){const x=L[(daySeed()+k*104729)%L.length];if(!seen.has(x[1][0])){seen.add(x[1][0]);o.push(x)}}
+  return `<div class="sec-t">오늘의 용어</div><div class="list">${o.map(([p,g])=>row('Aa',esc(g[0]),esc(g[1])+` · p.${p}`,`data-go="tb/${p}"`)).join('')}</div>`}
+function homeWeak(){const A=D.topics.map(t=>({t,a:acc([...topicRefs(t.id,'B'),...topicRefs(t.id,'M')])})),w=A.filter(x=>x.a.done>=5&&x.a.pct<80).sort((x,y)=>x.a.pct-y.a.pct).slice(0,3);
+  const L=w.length?w:A.sort((x,y)=>y.a.n-x.a.n).slice(0,3);
+  return `<div class="sec-t">${w.length?'보완할 주제 · 정답률이 낮은 순':'문제가 많이 나온 주제'}</div><div class="list">${L.map(({t,a})=>row(w.length?a.pct+'%':'★',esc(t.name),`문항 ${a.n} · 푼 것 ${a.done}`,`data-go="topic/${t.id}/sum"`,bar(a.done?a.pct:0,100,a.done&&a.pct<60?'var(--red)':'var(--green)'))).join('')}</div>`}
+function homeGrid(){const T=TBK();return `<div class="sec-t">장 바로가기 · 채워진 만큼 읽은 장</div><div class="hgr">${T.chapters.map(c=>{let r=0,n=0;for(let p=c.start;p<=c.end;p++)if(T.pages[p]){n++;if(REC.tbr[p])r++}const q=Math.round(100*r/n);
+    return `<button data-go="tbch/${c.n}" title="${esc(c.title)}" style="background:linear-gradient(to top,var(--accbg) ${q}%,var(--panel) ${q}%)"><b>${c.n}</b><span>${esc(c.title)}</span></button>`}).join('')}</div>`}
 VIEWS.home=()=>{setTitle('ABA 학습','home');
   const all=[...bankRefs(),...mockRefs()];const a=acc(all);const wrong=Object.keys(REC.r).filter(r=>REC.r[r].l===0&&item(r));
   const bm=Object.keys(REC.bm).filter(item);const last=REC.last;const td=REC.day[today()]||0;
@@ -421,29 +459,49 @@ VIEWS.home=()=>{setTitle('ABA 학습','home');
   <div class="stats"><div class="stat"><b>${td}</b><span>오늘 푼 문항</span></div>
    <div class="stat"><b>${a.done}</b><span>전체 ${a.n} 중</span></div>
    <div class="stat"><b>${a.done?a.pct+'%':'-'}</b><span>정답률</span></div></div>
+  ${homeToday(td)}
   <label class="search">${svg('search')}<input id="sq" placeholder="문제·해설·요약 검색 (예: 부적강화)" enterkeyhint="search"></label>
   ${REC.hint?'':`<div class="hint" style="margin-top:14px"><button class="x" id="hx">닫기</button><h3>처음이라면 이렇게</h3><ol>
    <li><b>주제</b>에서 핵심 정리를 읽고</li><li>그 주제의 <b>흐름도·대비표</b>로 판별 기준을 세운 뒤</li><li><b>문제</b>를 풀고, 틀린 것은 <b>오답 다시 풀기</b>로 반복하세요.</li></ol></div>`}
   ${(last&&last.refs)||(D.textbook&&REC.tbLast)?`<div class="sec-t">이어서 하기</div><div class="list">
    ${last&&last.refs?row(svg('resume'),'이어서 풀기 · '+esc(last.title),`${last.i+1} / ${last.refs.length}번째 문항부터`,'id="resume"',bar(last.i,last.refs.length,'var(--acc)')):''}
    ${D.textbook&&REC.tbLast?row(svg('book'),'이어서 읽기 · 교과서',`p.${REC.tbLast}부터`,'data-go="tb/'+REC.tbLast+'"'):''}</div>`:''}
+  ${D.textbook?'<div class="sec-t">지금 배우는 장</div>'+homeCh():''}
   <div class="sec-t">바로 시작</div>
   <div class="grid two">
    ${tile('shuffle','var(--c-prac)','랜덤 20문항','원저 + 응용모의 섞어서','data-q="rand20"')}
    ${tile('sparkle','var(--c-topic)','안 푼 문제 20','아직 풀지 않은 것만','data-q="new20"')}
    ${tile('redo','var(--red)','오답 다시 풀기',wrong.length+'문항','data-q="wrong"')}
    ${tile('star','var(--c-rec)','북마크',bm.length+'문항','data-q="bm"')}
+   ${tile('flag','var(--c-strat)','실전 모의고사','100문항 · 끝나고 채점','data-go="exam"')}
+   ${tile('target','var(--c-prac)','맞춤 퀴즈','주제·범위·문항 수 고르기','data-go="custom"')}
+   ${tile('compass','var(--c-topic)','O / X 점검','헷갈리는 개념 20문항','data-q="ox"')}
+   ${tile('chart','var(--red)','약한 주제 20','정답률이 낮은 주제에서','data-q="weak"')}
   </div>
+  ${D.textbook?'<div class="sec-t">오늘의 질문</div>'+homeAsk():''}
+  ${homeWeak()}
+  ${D.textbook?homeWords()+homeGrid():''}
 `;
   sq.onkeydown=e=>{if(e.key==='Enter'&&sq.value.trim())goto('search/'+encodeURIComponent(sq.value.trim()))};
   $('#hx')?.addEventListener('click',()=>{REC.hint=1;saveRec();route()});
   $('#resume')?.addEventListener('click',()=>{SESSION={...last,answers:last.answers||{}};goto('quiz')});
   main.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goto(b.dataset.go));
   main.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const k=b.dataset.q;
+    if(k==='ox'){OXS={items:shuffle(allOX()).slice(0,20),i:0,show:false,c:0};return goto('ox')}
+    if(k==='weak'){const A=D.topics.map(t=>{const R=[...topicRefs(t.id,'B'),...topicRefs(t.id,'M')];return {R,a:acc(R)}}).filter(x=>x.a.done>=5).sort((x,y)=>x.a.pct-y.a.pct).slice(0,3);
+      if(!A.length)return toast('한 주제에서 5문항 이상 풀면 약한 주제를 골라 줍니다');
+      const no=r=>!REC.r[r]||!REC.r[r].l,P=shuffle(A.flatMap(x=>x.R));return startQuiz('약한 주제 20',[...P.filter(no),...P.filter(r=>!no(r))].slice(0,20))}
     if(k==='rand20')startQuiz('랜덤 20문항',shuffle([...bankRefs(),...mockRefs()]).slice(0,20));
     if(k==='new20')startQuiz('안 푼 문제 20',shuffle([...bankRefs(),...mockRefs()].filter(r=>!REC.r[r])).slice(0,20));
     if(k==='wrong')startQuiz('오답 다시 풀기',shuffle(wrong));
     if(k==='bm')startQuiz('북마크',bm)});
+  const stay=()=>{const y=scrollY;route();scrollTo(0,y)};
+  hgoal.onclick=()=>{const G=[10,20,30,50,100];REC.goal=G[(G.indexOf(REC.goal||20)+1)%G.length];saveRec();stay()};
+  hexd.onchange=()=>{REC.exd=hexd.value;saveRec();stay()};hexd.onclick=()=>{try{hexd.showPicker()}catch(e){}};
+  main.querySelectorAll('[data-hc]').forEach(b=>b.onclick=()=>{REC.hc={n:+b.dataset.hc,at:REC.tbLast||0};saveRec();stay()});
+  main.querySelector('[data-hq]')?.addEventListener('click',()=>{const n=+main.querySelector('[data-hc]').dataset.hc+1,c=TBK().chapters.find(x=>x.n===n);startQuiz(`${n}장 ${c.title} · 출제 문항`,tbChRefs(c))});
+  $('#hshow')?.addEventListener('click',()=>{hans.hidden=!hans.hidden;hshow.textContent=hans.hidden?'답 보기':'답 가리기'});
+  $('#hnext')?.addEventListener('click',()=>{HQ++;stay()});
 };
 
 VIEWS.topics=()=>{setTitle('주제별 학습','topics');
@@ -680,7 +738,7 @@ VIEWS.search=qs=>{qs=decodeURIComponent(qs||'');setTitle('검색','home');const 
 VIEWS.stats=()=>{setTitle('학습 기록','stats');
   const B=acc(bankRefs()),M=acc(mockRefs()),X=acc(D.mix.flatMap(s=>setRefs(s.set)));
   const wrong=Object.keys(REC.r).filter(r=>REC.r[r].l===0&&item(r));
-  const days=Array.from({length:14},(_,k)=>{const d=new Date(Date.now()-(13-k)*864e5).toISOString().slice(0,10);return [d,REC.day[d]||0]});const mx=Math.max(1,...days.map(x=>x[1]));
+  const days=Array.from({length:14},(_,k)=>{const d=dayOf(Date.now()-(13-k)*864e5);return [d,REC.day[d]||0]});const mx=Math.max(1,...days.map(x=>x[1]));
   main.innerHTML=`<div class="stats"><div class="stat"><b>${B.done}</b><span>원저 · ${B.done?B.pct+'%':'-'}</span></div><div class="stat"><b>${M.done}</b><span>응용 · ${M.done?M.pct+'%':'-'}</span></div><div class="stat"><b>${X.done}</b><span>랜덤 · ${X.done?X.pct+'%':'-'}</span></div></div>
   <div class="card"><h3>최근 2주 푼 문항</h3><div style="display:flex;align-items:flex-end;gap:4px;height:70px;margin-top:8px">${days.map(([d,n])=>`<div title="${d} ${n}" style="flex:1;background:${n?'var(--acc)':'var(--soft)'};border-radius:4px 4px 0 0;height:${Math.max(4,70*n/mx)}px"></div>`).join('')}</div>
    <div class="small muted row" style="justify-content:space-between;margin-top:4px"><span>2주 전</span><span>오늘 ${REC.day[today()]||0}</span></div></div>
@@ -695,7 +753,7 @@ VIEWS.stats=()=>{setTitle('학습 기록','stats');
   main.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>{REC.fs=+b.dataset.fs;saveRec();applyFs();route()});
   lk.onclick=()=>lockNow(false);fg.onclick=()=>{idbDel();toast('다음부터 비밀번호를 입력합니다')};
   hn.onclick=()=>{delete REC.hint;saveRec();goto('home')};
-  rs.onclick=()=>{if(confirm('풀이 기록·북마크·O/X 기록을 모두 지웁니다. 되돌릴 수 없습니다.')){REC={r:{},bm:{},ox:{},day:{},tbr:{},fs:REC.fs};saveRec();route()}};
+  rs.onclick=()=>{if(confirm('풀이 기록·북마크·O/X 기록을 모두 지웁니다. 되돌릴 수 없습니다.')){REC={r:{},bm:{},ox:{},day:{},tbr:{},fs:REC.fs,exd:REC.exd,goal:REC.goal};saveRec();route()}};
   wireRefs(main)};
 
 /* ================= textbook (교과서) ================= */
