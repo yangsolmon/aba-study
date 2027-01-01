@@ -184,8 +184,8 @@ a.tbl{color:var(--acc);font-weight:700;text-decoration:none;border-bottom:1px do
 .relc.tb{color:var(--rc1)}.relc.ez{color:var(--rc2)}.relc.vz{color:var(--rc3)}.relc.lec{color:var(--rc4)}.relc.pod{color:var(--rc5)}.relc.drd{color:var(--rc6)}
 :root{--rc1:#2563eb;--rc2:#15803d;--rc3:#0f766e;--rc4:#c81e1e;--rc5:#7c3aed;--rc6:#a15c00}
 @media(prefers-color-scheme:dark){:root{--rc1:#8ab4ff;--rc2:#7ddc9a;--rc3:#6fd8cc;--rc4:#ff9a9a;--rc5:#c9a7ff;--rc6:#f2b866}}
-.reltop{--rc1:#1f5fa8;--rc2:#1f7a45;--rc3:#0f766e;--rc4:#b3372f;--rc5:#6b3fb5;--rc6:#8a5a00;color:#333;background:#fbfaf6;border:1px solid var(--line);border-radius:8px;padding:5px 10px;margin:0 auto 6px}.tbspread>.reltop{grid-column:2;grid-row:1;border:0;border-bottom:1px solid #ddd8c8;border-radius:0;margin:0;min-width:0}.reltop .relin{display:flex;flex-wrap:wrap;gap:3px 22px;min-width:0}.reltop .relt{display:flex;align-items:center;gap:7px;padding:2px 0;border:0;min-width:0;max-width:100%}.reltop .relt>b{flex:0 1 auto;min-width:72px;margin:0;font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.reltop .relr{flex:0 1 auto;min-width:0;flex-wrap:nowrap;gap:4px;overflow-x:auto;scrollbar-width:none}.reltop .relr::-webkit-scrollbar{display:none}.reltop .relc{flex:none;font-size:11px;padding:4px 8px;min-height:24px}
-.ez .relbox{margin:4px 0 14px;font-size:13px}.ez .relbox:empty{display:none}
+.reltop{--rc1:#1f5fa8;--rc2:#1f7a45;--rc3:#0f766e;--rc4:#b3372f;--rc5:#6b3fb5;--rc6:#8a5a00;color:#333;background:#fbfaf6;border:1px solid var(--line);border-radius:8px;padding:5px 10px;margin:0 auto 6px}.tbspread>.reltop{grid-column:1/-1;grid-row:1;border:0;border-bottom:1px solid #ddd8c8;border-radius:0;margin:0;min-width:0}.reltop .relin{display:flex;flex-wrap:wrap;gap:3px 22px;min-width:0}.reltop .relt{display:flex;align-items:center;gap:7px;padding:2px 0;border:0;min-width:0;max-width:100%}.reltop .relt>b{flex:0 1 auto;min-width:72px;margin:0;font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.reltop .relr{flex:0 1 auto;min-width:0;flex-wrap:nowrap;gap:4px;overflow-x:auto;scrollbar-width:none}.reltop .relr::-webkit-scrollbar{display:none}.reltop .relc{flex:none;font-size:11px;padding:4px 8px;min-height:24px}
+.ez [hidden]{display:none!important}.ez .relbox{margin:4px 0 14px;font-size:13px}.ez .relbox:empty{display:none}
 #ytsum li{margin-bottom:10px}#ytsum .tmb{font:700 12px/1 inherit;font-family:inherit;color:#fff;background:#2563eb;border:0;border-radius:6px;padding:5px 7px;margin-right:5px;cursor:pointer}
 #ytsum li.now{outline:2px solid #2563eb;outline-offset:4px;border-radius:6px}#ytsum .relr{margin-top:6px}#ytsum .relr>small{flex-basis:100%;opacity:.75}
 #sheet{position:fixed;inset:0;z-index:25;background:rgba(8,12,18,.45);display:flex;align-items:flex-end}
@@ -212,6 +212,7 @@ a.tbl{color:var(--acc);font-weight:700;text-decoration:none;border-bottom:1px do
 .ez .ez-formula{text-align:center;padding:8px;background:var(--panel);border:1px dashed var(--acc);border-radius:10px;margin:10px 0}
 .ez .ez-formula span{display:inline-block;padding:2px 8px;border-radius:6px;margin:2px;background:var(--soft)}
 .ttsbar{position:sticky;top:calc(env(safe-area-inset-top) + 56px);z-index:5;display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;margin:0 0 12px}.ttsbar .btn{min-height:38px;padding:6px 12px}.ttsbar select{font:inherit;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.tbrd{position:absolute;pointer-events:none;margin:0;border-radius:4px;z-index:3}.tbrd i{position:absolute;border-radius:4px}.tbrd.tts-on,.tbrd.tts-on i{background:rgba(255,150,0,.13);box-shadow:0 0 0 2px rgba(235,120,0,.55)}
 .ez .tts-on{background:var(--amberbg);border-radius:6px;box-shadow:0 0 0 4px var(--amberbg)}
 .ez .ez-gl{font-size:.76em;color:var(--muted);font-weight:400;margin:0 1px}
 .ez.vz{font-size:1.02rem;line-height:1.85}
@@ -224,7 +225,7 @@ a.tbl{color:var(--acc);font-weight:700;text-decoration:none;border-bottom:1px do
 .tbleg{font-size:12px;margin:6px 2px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tbleg i{display:inline-block;width:18px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 .tbspread{--w:min(calc(100vw - 48px),1080px);position:relative;display:grid;grid-template-columns:minmax(0,1fr) calc(var(--pw)*var(--vis)) minmax(0,1fr);--pw:calc(var(--w)*.71);grid-template-rows:auto auto 1fr;width:var(--w);margin-left:calc((100% - var(--w))/2);background:#fbfaf6;border-radius:10px;border:1px solid var(--line);overflow:hidden}
 .tbspread .tbwrap{border:0;border-radius:0;overflow:visible;grid-column:2;grid-row:2}.tbspread .fn{grid-column:2;grid-row:3;margin:0;padding:8px 12px 14px;border-top:1px solid #ddd8c8}
-.glm{position:relative;grid-row:1/4;background:#fbfaf6}.glm.L{grid-column:1;border-right:1px solid #ddd8c8}.glm.R{grid-column:3;border-left:1px solid #ddd8c8}
+.glm{position:relative;grid-row:2/4;background:#fbfaf6}.glm.L{grid-column:1;border-right:1px solid #ddd8c8}.glm.R{grid-column:3;border-left:1px solid #ddd8c8}
 .glm>*{position:absolute;box-sizing:border-box}.glm.L>*{left:7px;right:3px}.glm.R>*{left:3px;right:7px}
 .tbspread .tbpage{width:var(--pw)!important;margin:0 0 calc(var(--pw)*var(--ar)*var(--cb)*-1) calc(var(--pw)*var(--cl)*-1)}.tbspread .tbpage img{clip-path:inset(0 calc(var(--cr)*100%) calc(var(--cb)*100%) calc(var(--cl)*100%))}
 .tbspread .tbstar{font-size:max(4.5px,.45vw);transform:translate(calc(-100% - 1px),-20%)}.tbspread .tbstar.R{transform:translate(1px,-20%)}
@@ -772,12 +773,15 @@ VIEWS.tb=p=>{p=+p;const T=TBK();const pg=T&&T.pages[p];if(!pg)return goto('textb
   const CR=(pg.tx?[pg.tx[0],1-pg.tx[1]]:[.02,.02]).map(b=>Math.max(0,b-Math.min(.022,Math.max(.008,(b+.013)/3-.006))).toFixed(4));
   // and the same blank under the last line of the page
   const CB=pg.ty&&f.w?Math.max(0,1-pg.ty-((pg.tx?pg.tx[0]-CR[0]+1-pg.tx[1]-CR[1]:.03)/2+.005)*f.w/f.h).toFixed(4):0;
-  const RT='<div id="relp" class="reltop" hidden aria-label="같은 내용, 다른 자료로 보기"><div class="relin"></div></div>';   // in the blank above the page text
+  if(TTS.on)ttsStop();
+  const PRE=[['easy','ez','📗 쉬운 해설'],['veasy','vz','🌱 아주 쉬운 해설']].filter(x=>ezHas(x[0],p)).map(x=>`<button class="relc ${x[1]}" data-rel="page:${x[0]}:${p}">${x[2]}</button>`).join('');
+  const PR=PRE?`<div class="relt"><b>이 쪽 해설</b><div class="relr">${PRE}</div></div>`:'';
+  const RT=`<div id="relp" class="reltop" ${PR?'':'hidden'} aria-label="같은 내용, 다른 자료로 보기"><div class="relin">${PR}</div></div>`;   // in the blank above the page text
   main.innerHTML=`<div class="tbbar"><button class="btn" id="pp" ${T.pages[p-1]?'':'disabled'}>‹</button>
     <span class="small"><b>p.${p}</b> <span class="muted">/ 771</span></span>
     <button class="btn" id="zm">${TBZ>1?'축소':'확대'}</button><button class="btn" id="hi">${show?'표시 끄기':'표시 켜기'}</button>${GL.length||DD.length||EX.length?`<button class="btn" id="gl">${REC.glsOff===1?'풀이 켜기':'풀이 끄기'}</button>`:''}
     <button class="btn" id="np" ${T.pages[p+1]?'':'disabled'}>›</button></div>
-   ${glsSide?'':RT}${glsSide?`<div class="tbspread" id="tbs" style="--cl:${CR[0]};--cr:${CR[1]};--vis:${(1-CR[0]-CR[1]).toFixed(4)};--cb:${CB};--ar:${f.w?(f.h/f.w).toFixed(4):1.4}">${RT}<div class="glm L"></div>`:''}<div class="tbwrap" id="tbw"><div class="tbpage" style="width:${TBZ*100}%;${f.w?`aspect-ratio:${f.w}/${f.h}`:''}"><img data-fig="${pg.img}" alt="교과서 ${p}쪽">${boxes}${glsOn?GP.map((b,i)=>b?`<span class="fnu" style="left:${b[0]*100}%;top:${b[1]*100}%;width:${(b[2]-b[0])*100}%;height:${(b[3]-b[1])*100}%"><i>${i+1}</i></span>`:'').join(''):''}</div></div>${glsSide?`<div class="glm R"></div>${fnHTML(GL)}</div>`:''}
+   <div id="tbrb"></div>${glsSide?'':RT}${glsSide?`<div class="tbspread" id="tbs" style="--cl:${CR[0]};--cr:${CR[1]};--vis:${(1-CR[0]-CR[1]).toFixed(4)};--cb:${CB};--ar:${f.w?(f.h/f.w).toFixed(4):1.4}">${RT}<div class="glm L"></div>`:''}<div class="tbwrap" id="tbw"><div class="tbpage" style="width:${TBZ*100}%;${f.w?`aspect-ratio:${f.w}/${f.h}`:''}"><img data-fig="${pg.img}" alt="교과서 ${p}쪽">${boxes}${glsOn?GP.map((b,i)=>b?`<span class="fnu" style="left:${b[0]*100}%;top:${b[1]*100}%;width:${(b[2]-b[0])*100}%;height:${(b[3]-b[1])*100}%"><i>${i+1}</i></span>`:'').join(''):''}</div></div>${glsSide?`<div class="glm R"></div>${fnHTML(GL)}</div>`:''}
    ${show&&pg.marks.length?`<div class="tbleg muted"><span><i style="background:rgba(255,221,0,.6)"></i>원저 문항</span><span><i style="background:rgba(120,195,255,.6)"></i>응용모의 문항</span><span><i style="background:rgba(255,95,95,.6)"></i><b>둘 다 (더 중요)</b></span><span>● 그림·표 속 문항</span><span style="color:#d1203d">별 1개 1~2문항 · 2개 3~5문항 · 3개 6문항 이상</span><span>칠한 곳을 누르면 문항이 보여요</span></div>`:''}
    ${EX.length&&!glsSide&&glsOn?`<div class="exl">${EX.map(exHTML).join('')}</div>`:''}
    ${!glsSide&&glsOn?fnHTML(GL,'ph'):''}
@@ -787,7 +791,7 @@ VIEWS.tb=p=>{p=+p;const T=TBK();const pg=T&&T.pages[p];if(!pg)return goto('textb
      ${allRefs.length>1?`<button class="btn pri" style="width:100%;margin-top:10px" data-refs="${allRefs.join(',')}" data-nm="교과서 p.${p} 문항">이 쪽 문항 모두 풀기 (${allRefs.length})</button>`:''}</div>`
    :`<div class="small muted" style="margin:12px 4px">이 쪽에서는 출제된 문항이 없습니다.</div>`}
    <div class="btns" style="margin-top:4px"><button class="btn" data-ch="${c.n}">${c.n}장 목차</button>${(T.veasy||{})[c.n]?`<button class="btn" data-vz="${c.n}">${c.n}장 아주 쉬운 해설</button>`:''}${(T.easy||{})[c.n]?`<button class="btn" data-ez="${c.n}">${c.n}장 쉬운 해설</button>`:''}${notes.map(x=>`<button class="btn" data-nt="${x.id}">요약 노트</button>`).join('')}${ytBtn(c.n)}</div>`;
-  relFill('relp',relTopics(c.n).filter(x=>x.ps.has(p)),['tb']);
+  relFill('relp',relTopics(c.n).filter(x=>x.ps.has(p)),PR?['tb','easy','veasy']:['tb'],PR);bodyWire(p,c);
   pp.onclick=()=>tbStep(-1);np.onclick=()=>tbStep(1);
 
   zm.onclick=()=>{TBZ=TBZ>1?1:2;route()};
@@ -850,7 +854,7 @@ function glsLayout(GL,GP,DD=[],EX=[]){
   for(const s of ['L','R']){cols[s].innerHTML='';cols[s].style.minHeight=''}
   const pw=pageEl.clientWidth,ph=pageEl.clientHeight,gap=7;
   sp.style.setProperty('--glfs',Math.max(6.8,pw/77).toFixed(2)+'px');
-  const off=sp.querySelector('.tbwrap').offsetTop,top=6,vis=sp.clientHeight-6;let end=vis;
+  const off=0,top=6,vis=sp.clientHeight-sp.querySelector('.tbwrap').offsetTop-6;let end=vis;
   const add=(side,html)=>{cols[side].insertAdjacentHTML('beforeend',html);return cols[side].lastElementChild};
   const H=o=>o.el.offsetHeight,sum=l=>l.reduce((a,o)=>a+H(o)+gap,0);
   const stack=l=>{let y=top;for(const o of l){o.y=Math.max(o.ay,y);y=o.y+H(o)+gap}let b=end;for(let i=l.length-1;i>=0;i--){const o=l[i];if(o.y+H(o)>b)o.y=b-H(o);b=o.y-gap}y=top;for(const o of l){o.y=Math.max(o.y,y);y=o.y+H(o)+gap}};
@@ -868,7 +872,7 @@ function glsLayout(GL,GP,DD=[],EX=[]){
   if(low>vis)for(const s of ['L','R'])cols[s].style.minHeight=low+8+'px';
   sp.querySelectorAll('.exn').forEach(b=>b.onclick=()=>{const p=+location.hash.split('/')[1];tbSheet(TBK().pages[p].marks[+b.dataset.k],p)});
   window.__lay={f:F[fi],over:Math.round(low-end),grow:Math.round(low-vis),moved:[...N.L,...N.R].filter(o=>o.home&&o.home!==o.side).length}}
-function tbStep(d){const m=location.hash.match(/^#tb\/(\d+)/);if(!m)return;const n=+m[1]+d;if(TBK().pages[n])history.replaceState(null,'','#tb/'+n),route()}
+function tbStep(d,reading){const m=location.hash.match(/^#tb\/(\d+)/);if(!m)return;const n=+m[1]+d;if(!reading)ttsStop();if(TBK().pages[n])history.replaceState(null,'','#tb/'+n),route()}
 function tbSheet(m,p){$('#sheet')?.remove();const s=document.createElement('div');s.id='sheet';
   s.innerHTML=`<div class="sh"><div class="row" style="justify-content:space-between"><b>p.${p} · 이 부분에서 나온 문항</b><button class="btn" id="shx">닫기</button></div>${exSheet(m,p)}${tbGroups(m.g)}</div>`;
   s.onclick=e=>{if(e.target===s)s.remove()};document.body.appendChild(s);shx.onclick=()=>s.remove();wireRefs(s);
@@ -912,13 +916,14 @@ function relChips(n,i,skip=[]){const T=relTopics(n).find(x=>x.i===+i);if(!T||!RE
   for(const k of ['lec','pod','drd'])if(!skip.includes(k))[...(R[k]||[])].sort((a,b)=>(a.n!==+n)-(b.n!==+n)||a.n-b.n||a.j-b.j).slice(0,3).forEach(x=>c(k,`${k}:${x.n}:${relSec(x.t)}:${x.j}`,`${MK[k][0]} ${x.n!==+n?x.n+'장 ':''}${MK[k][1]} ${x.t}`));
   return o.join('')}
 const relRow=(T,skip)=>`<div class="relt"><b>${esc(T.t.replace(/&gt;/g,'>').replace(/&lt;/g,'<').replace(/&amp;/g,'&'))}</b><div class="relr">${relChips(T.n,T.i,skip)}</div></div>`;
-function relFill(id,list,skip){relLoad().then(()=>{const e=document.getElementById(id);if(!e||!RELI||!list.length)return;e.hidden=false;e.querySelector('.relin').innerHTML=list.map(T=>relRow(T,skip)).join('');if(e.closest('#tbs'))window.__reLay?.()})}
-function relEz(root,n,kind){relLoad().then(()=>{if(!RELI||!root.isConnected)return;root.querySelectorAll('h2[id^="ez-s"]').forEach(h=>{const v=+h.id.slice(4),i=kind==='veasy'?(RELI.vr[n]||{})[v]:v;const x=i&&relChips(n,i,[kind]);if(!x)return;
-  const d=document.createElement('div');d.className='relbox relr';d.innerHTML=x;h.after(d)});relJump()})}
+function relFill(id,list,skip,pre=''){relLoad().then(()=>{const e=document.getElementById(id);if(!e||!RELI||!list.length)return;if(pre)list=list.filter(T=>relChips(T.n,T.i,skip));e.hidden=false;e.querySelector('.relin').innerHTML=pre+list.map(T=>relRow(T,skip)).join('');if(e.closest('#tbs'))window.__reLay?.()})}
+function relEz(root,n,kind,pv){relLoad().then(()=>{if(!RELI||!root.isConnected)return;root.querySelectorAll('h2[id^="ez-s"]').forEach(h=>{const v=+h.id.slice(4),i=kind==='veasy'?(RELI.vr[n]||{})[v]:v;const x=i&&relChips(n,i,pv?['tb','easy','veasy']:[kind]);if(!x)return;
+  const d=document.createElement('div');d.className='relbox relr';d.hidden=h.hidden;d.innerHTML=x;h.after(d)});relJump()})}
 function relJump(){const j=window.__relJ;if(!j)return;const e=document.getElementById(j);if(!e)return;window.__relJ=null;requestAnimationFrame(()=>scrollTo(0,e.getBoundingClientRect().top+scrollY-(document.querySelector(".ttsbar")?.offsetHeight||0)-72))}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rel]');if(!b)return;e.preventDefault();e.stopPropagation();const [k,n,x,j]=b.dataset.rel.split(':');
   if(k==='seek')return window.__ytSeek&&window.__ytSeek(+n);
   if(MK[k])return ytPlay(+n,k,+x,+j);
+  if(k==='page'){ttsStop();return goto((n==='easy'?'tbeasy/':'tbveasy/')+tbChapter(+x).n+'/'+x)}
   $('#sheet')?.remove();ttsStop?.();if(k==='tb')return goto('tb/'+n);
   window.__relJ='ez-s'+x;const h=(k==='easy'?'tbeasy/':'tbveasy/')+n;if(location.hash==='#'+h)relJump();else goto(h)});
 // play inside the app: captions on, Korean preferred (YouTube falls back to the original language if it has no Korean track)
@@ -1001,8 +1006,9 @@ function ttsVoice(){const v=ttsVoices();return v.find(x=>x.voiceURI===localStora
 function ttsFill(){const s=$('#ttsv');if(!s)return;const sp='speechSynthesis' in window,v=sp?ttsVoices():[],c=sp?ttsVoice():null,r=!!TTS.rec,on=recOn();s.hidden=v.length+(r?1:0)<2;
   s.innerHTML=(r?`<option value="rec" ${on?'selected':''}>녹음 목소리</option>`:'')+v.map((x,i)=>`<option value="${i}" ${!on&&x===c?'selected':''}>${r?'기기: ':''}${esc(x.name.replace(/^Microsoft /,'').replace(/ - Korean.*$/,'').replace(/ Online \(Natural\)/,' (자연스러움)'))}</option>`).join('')}
 function ttsQueue(root){const out=[];
+  if(root.__blocks){for(const b of root.__blocks)for(const t of b.q)out.push({el:b.el,t});return out}
   root.querySelectorAll('h2,h3,h4,p,li,tr,summary,details>p,details>div').forEach(el=>{
-    if(el.closest('.ez-toc'))return;if(el.tagName==='LI'&&el.querySelector('p,li'))return;if(el.tagName==='P'&&el.closest('li'))return;
+    if(el.closest('.ez-toc,[hidden]'))return;if(el.tagName==='LI'&&el.querySelector('p,li'))return;if(el.tagName==='P'&&el.closest('li'))return;
     const c=el.cloneNode(true);c.querySelectorAll('.ez-pg,.ez-no').forEach(x=>x.remove());
     c.querySelectorAll('td,th').forEach(x=>x.append('. '));
     let t=c.textContent.replace(/\s+/g,' ').replace(/S\s?D\b/g,'에스디').replace(/→/g,', ').replace(/[·•]/g,', ').trim();
@@ -1024,9 +1030,9 @@ function ttsBlocks(root){const out=[],raw=n=>n.nodeType===3?n.data:n.nodeType!==
     let own='';const inner=[];for(const x of n.childNodes){if(x.nodeType===1&&(x.matches(BLK)||x.querySelector(BLK)))inner.push(x);else own+=raw(x)}
     own=own.replace(/\s+/g,'');if(own&&n.tagName!=='H1')out.push({el:n,k:h53(own)});inner.forEach(go)};
   [...root.children].forEach(go);return out}
-function recQueue(root,rec){if(!rec)return null;const B=ttsBlocks(root),S=rec.flatMap((p,j)=>p.s.map((x,m)=>({k:x[0],p:j,t0:x[1],t1:(p.s[m+1]||[0,p.d])[1]})));
-  const q=[];let i=0;for(const b of B){let j=i;while(j<S.length&&S[j].k!==b.k)j++;if(j<S.length){q.push({...S[j],el:b.el});i=j+1}}
-  return q.length&&q.length>=B.length*.97?q:null}
+function recQueue(root,rec){if(!rec)return null;const B=root.__blocks||ttsBlocks(root),S=rec.flatMap((p,j)=>p.s.map((x,m)=>({k:x[0],p:j,t0:x[1],t1:(p.s[m+1]||[0,p.d])[1]})));
+  const q=[],shown=q=>q.filter(x=>!x.el.closest('[hidden]'));let i=0;for(const b of B){let j=i;while(j<S.length&&S[j].k!==b.k)j++;if(j<S.length){q.push({...S[j],el:b.el});i=j+1}}
+  return q.length&&q.length>=B.length*.97?shown(q):null}
 async function audURL(id){if(AUD.url.has(id))return AUD.url.get(id);
   const job=(async()=>{let b;if(PLAIN)b=await (await fetch('/plain/fig/'+id)).arrayBuffer();
     else{const r=await fetch((AUDAT[id[0]]||'fig/')+id+'.bin?aud='+VTAG);if(!r.ok)throw new Error(r.status);const e=new Uint8Array(await r.arrayBuffer());b=await crypto.subtle.decrypt({name:'AES-GCM',iv:e.subarray(0,12)},KEY,e.subarray(12))}
@@ -1037,14 +1043,16 @@ async function audURL(id){if(AUD.url.has(id))return AUD.url.get(id);
 const recOn=()=>!!TTS.rec&&localStorage.ttsSrc!=='dev';
 function audEl(){if(AUD.a)return AUD.a;const a=AUD.a=new Audio();a.preload='auto';a.preservesPitch=true;
   a.ontimeupdate=()=>{if(!TTS.on||!AUD.on||a.seeking)return;const q=TTS.q,t=a.currentTime+.06;let k=-1;for(let i=0;i<q.length;i++){if(q[i].p===AUD.part&&q[i].t0<=t)k=i;else if(q[i].p>AUD.part)break}
-    if(k>=0&&k!==TTS.i){TTS.i=k;ttsMark()}};
-  a.onended=()=>{if(!TTS.on||!AUD.on)return;const k=TTS.q.findIndex(x=>x.p>AUD.part);k<0?ttsStop():audGo(k)};
+    if(k<0)return;const it=q[k],nx=q[k+1];   // pieces left out (page view): jump over them
+    if(t>it.t1-.1&&it.t1<a.duration-.4&&!(nx&&nx.p===it.p&&Math.abs(nx.t0-it.t1)<.05))return nx?audGo(k+1):ttsEnd();
+    if(k!==TTS.i){TTS.i=k;ttsMark()}};
+  a.onended=()=>{if(!TTS.on||!AUD.on)return;const k=TTS.q.findIndex(x=>x.p>AUD.part);k<0?ttsEnd():audGo(k)};
   return a}
 async function audGo(i){const run=++AUD.run,a=audEl(),q=TTS.q,it=q[i],P=TTS.rec.parts;TTS.i=i;ttsMark();
   try{if(it.p!==AUD.part||!AUD.on){AUD.on=false;const u=await audURL(P[it.p].id);if(run!==AUD.run||!TTS.on)return;AUD.part=it.p;a.src=u;a.loop=false;
       await new Promise((ok,no)=>{a.onloadedmetadata=ok;a.onerror=()=>no(new Error('audio'));a.load()});if(run!==AUD.run)return}
     AUD.on=true;a.currentTime=it.t0;a.playbackRate=TTS.rate;if(!TTS.paused)await a.play();
-    if(P[it.p+1])audURL(P[it.p+1].id).catch(()=>{})}
+    const nx=P[it.p+1]?P[it.p+1].id:TTS.nextId;if(nx)audURL(nx).catch(()=>{})}
   catch(e){if(run!==AUD.run||e.name==='AbortError')return;console.warn('recording',e);const el=it.el;TTS.rec=null;ttsFill();   // no recording reachable: the device voice goes on from here
     if(!('speechSynthesis' in window)){ttsStop();return}AUD.on=false;TTS.q=ttsQueue(TTS.root);const k=TTS.q.findIndex(x=>x.el===el||el.contains(x.el));TTS.i=Math.max(0,k);ttsNext()}}
 // a sound started inside the tap itself, so phones allow the recording that arrives a moment later
@@ -1053,7 +1061,7 @@ function audWake(){const a=audEl();if(!AUD.on){a.src=HUSH;a.play().catch(()=>{})
 function audMedia(on){const m=navigator.mediaSession;if(!m)return;try{m.metadata=on&&window.MediaMetadata?new MediaMetadata({title:TTS.title||'해설 듣기',artist:'ABA 학습',artwork:[{src:'icon-192.png',sizes:'192x192',type:'image/png'}]}):null;
   for(const [k,b] of [['play','#ttsp'],['pause','#ttsp'],['previoustrack','#ttsb'],['nexttrack','#ttsf']])m.setActionHandler(k,on?()=>$(b)?.click():null)}catch(e){}}
 function ttsMark(){document.querySelectorAll('.tts-on').forEach(x=>x.classList.remove('tts-on'));const it=TTS.q[TTS.i];if(TTS.on&&it){it.el.classList.add('tts-on');const r=it.el.getBoundingClientRect();if(r.top<120||r.bottom>innerHeight-80)it.el.scrollIntoView({block:'center',behavior:'smooth'})}}
-function ttsNext(){clearTimeout(TTS.tm);if(!TTS.on)return;if(TTS.i>=TTS.q.length){ttsStop();return}
+function ttsNext(){clearTimeout(TTS.tm);if(!TTS.on)return;if(TTS.i>=TTS.q.length)return ttsEnd();
   const u=new SpeechSynthesisUtterance(TTS.q[TTS.i].t);u.lang='ko-KR';const v=ttsVoice();if(v)u.voice=v;
   // brighter, livelier delivery: headings and questions a little higher, a short breath between paragraphs
   const it=TTS.q[TTS.i],hd=/^H[2-4]$|^SUMMARY$/.test(it.el.tagName),ask=/\?\s*$/.test(it.t),nat=v&&ttsRank(v)<4;
@@ -1062,19 +1070,21 @@ function ttsNext(){clearTimeout(TTS.tm);if(!TTS.on)return;if(TTS.i>=TTS.q.length
   u.onend=()=>{if(!TTS.on||TTS.paused)return;const g=gap();TTS.i++;clearTimeout(TTS.tm);TTS.tm=setTimeout(()=>{if(TTS.on&&!TTS.paused&&!speechSynthesis.speaking)ttsNext()},g)};u.onerror=e=>{if(e.error==='interrupted'||e.error==='canceled')return;TTS.i++;ttsNext()};
   ttsMark();speechSynthesis.speak(u)}
 function ttsHush(){AUD.run++;AUD.a&&AUD.a.pause();clearTimeout(TTS.tm);if('speechSynthesis' in window)speechSynthesis.cancel()}
-function ttsStop(){ttsHush();TTS.on=false;TTS.paused=false;AUD.on=false;AUD.part=-1;audMedia(false);document.querySelectorAll('.tts-on').forEach(x=>x.classList.remove('tts-on'));const b=$('#ttsp');if(b)b.textContent='▶ 듣기'}
+function ttsEnd(){const f=TTS.onEnd;ttsStop();f&&f()}
+function ttsStop(){ttsHush();window.__bodyAuto=0;TTS.on=false;TTS.paused=false;AUD.on=false;AUD.part=-1;audMedia(false);document.querySelectorAll('.tts-on').forEach(x=>x.classList.remove('tts-on'));const b=$('#ttsp');if(b)b.textContent='▶ 듣기'}
 const recOf=(kind,n)=>((((TBK()||{}).aud||{})[kind]||{})[n]||null);
 function ttsBar(rec){if(!rec&&!('speechSynthesis' in window))return '';
   return `<div class="ttsbar"><button class="btn pri" id="ttsp">▶ 듣기</button><button class="btn" id="ttss">■ 정지</button><button class="btn" id="ttsb" aria-label="앞 문단">⏮</button><button class="btn" id="ttsf" aria-label="다음 문단">⏭</button>
    <select id="ttsr" aria-label="읽기 속도">${[0.8,1,1.2,1.4,1.7].map(r=>`<option value="${r}" ${r==TTS.rate?'selected':''}>${r}배</option>`).join('')}</select>
    <select id="ttsv" aria-label="목소리" hidden></select>
    <span class="small muted">듣는 중에 문단을 누르면 거기서부터 읽음</span></div>`}
-function ttsWire(root,rec,title){const sp='speechSynthesis' in window;TTS.root=root;TTS.title=title;const rq=recQueue(root,rec);TTS.rec=rq?{q:rq,parts:rec}:null;AUD.part=-1;AUD.on=false;
+function ttsWire(root,rec,title){const sp='speechSynthesis' in window;TTS.root=root;TTS.onEnd=null;TTS.nextId=null;TTS.title=title;const rq=recQueue(root,rec);TTS.rec=rq?{q:rq,parts:rec}:null;AUD.part=-1;AUD.on=false;
   if(!$('#ttsp'))return;ttsFill();if(sp)speechSynthesis.onvoiceschanged=ttsFill;
   const lab=()=>$('#ttsp').textContent=TTS.paused?'▶ 이어 듣기':'⏸ 일시정지';
   const queue=()=>recOn()?TTS.rec.q:ttsQueue(root);
   const go=()=>recOn()?audGo(TTS.i):ttsNext();
   const start=i=>{if(!recOn()&&!sp)return;ttsHush();if(recOn())audWake();TTS.q=queue();TTS.i=Math.max(0,Math.min(i,TTS.q.length-1));TTS.on=true;TTS.paused=false;lab();audMedia(recOn());go()};
+  TTS.startAt=start;
   const firstVisible=()=>{const k=queue().findIndex(x=>x.el.getBoundingClientRect().top>110);return k<0?0:k};
   $('#ttsv').onchange=e=>{const el=TTS.on?TTS.q[TTS.i].el:null,was=TTS.on&&!TTS.paused;if(e.target.value==='rec')localStorage.ttsSrc='rec';else{localStorage.ttsSrc='dev';const v=ttsVoices()[+e.target.value];if(v)localStorage.ttsVoice=v.voiceURI}
     if(!TTS.on)return;ttsHush();AUD.on=false;if(!was)return ttsStop();const k=queue().findIndex(x=>x.el===el||x.el.contains(el)||el.contains(x.el));start(k<0?firstVisible():k)};
@@ -1084,20 +1094,43 @@ function ttsWire(root,rec,title){const sp='speechSynthesis' in window;TTS.root=r
   const step=d=>{if(!TTS.on)return;ttsHush();TTS.i=Math.max(0,Math.min(TTS.q.length-1,TTS.i+d));TTS.paused=false;lab();go()};
   $('#ttsb').onclick=()=>step(-1);$('#ttsf').onclick=()=>step(1);
   $('#ttsr').onchange=e=>{TTS.rate=+e.target.value;localStorage.ttsRate=TTS.rate;if(!TTS.on)return;if(recOn()&&AUD.a)AUD.a.playbackRate=TTS.rate;else if(!TTS.paused){speechSynthesis.cancel();ttsNext()}};
+  if(root.__blocks)return root.addEventListener('click',e=>{if(!TTS.on)return;const z=root.getBoundingClientRect(),x=(e.clientX-z.left)/z.width,y=(e.clientY-z.top)/z.height;
+    const b=root.__blocks.find(b=>b.r.some(q=>x>=q[0]&&x<=q[1]&&y>=q[2]&&y<=q[3]));if(!b)return;e.stopPropagation();e.preventDefault();const k=queue().findIndex(o=>o.el===b.el);if(k>=0)start(k)},true);
   root.addEventListener('click',e=>{if(!TTS.on||e.target.closest('a,button,summary'))return;const q=queue();for(let x=e.target;x&&x!==root;x=x.parentElement){const k=q.findIndex(y=>y.el===x);if(k>=0)return start(k)}})}
-function ezView(n,kind){const T=TBK();const h=T&&(T[kind]||{})[+n];const c=T&&T.chapters.find(x=>x.n===+n);if(!h||!c)return goto('textbook');
+// ---- the textbook page itself read aloud: paragraphs with their places on the page, kept per chapter in an encrypted file of its own ----
+const BODY={};
+async function bodyLoad(ch){const id=((TBK()||{}).body||{})[ch];if(!id)return null;if(!BODY[ch]){const job=(async()=>{if(PLAIN)return (await fetch('/plain/fig/'+id)).json();
+    const e=new Uint8Array(await (await fetch('fig/'+id+'.bin?v='+VTAG)).arrayBuffer());return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:e.subarray(0,12)},KEY,e.subarray(12))))})();BODY[ch]=job;job.catch(()=>delete BODY[ch])}
+  return BODY[ch]}
+async function bodyWire(p,c){const auto=window.__bodyAuto===p;window.__bodyAuto=0;const bar=$('#tbrb'),root=main.querySelector('.tbpage');if(!bar||!root)return;let B;try{B=await bodyLoad(c.n)}catch(e){console.warn('body',e)}
+  const L=B&&B[p];if(!root.isConnected)return;const more=()=>{if(!TBK().pages[p+1])return;window.__bodyAuto=p+1;tbStep(1,true)};
+  if(!L||!L.length){if(auto)more();return}                                   // a page with only a figure: read on
+  const pc=v=>(v*100).toFixed(3)+'%';
+  root.__blocks=L.map(([k,h,q,r])=>{const [a,b,y,z]=r[0],el=document.createElement(h?'h3':'div');el.className='tbrd';el.style.cssText=`left:${pc(a)};top:${pc(y)};width:${pc(b-a)};height:${pc(z-y)}`;
+    for(const [e,f,g,i] of r.slice(1)){const d=document.createElement('i');d.style.cssText=`left:${pc((e-a)/(b-a))};top:${pc((g-y)/(z-y))};width:${pc((f-e)/(b-a))};height:${pc((i-g)/(z-y))}`;el.append(d)}
+    root.append(el);return {el,k,q,r}});
+  const rec=recOf('body',p);bar.innerHTML=ttsBar(rec);if(!$('#ttsp'))return;bar.querySelector('.small').textContent='쪽이 끝나면 다음 쪽을 이어 읽음 · 듣는 중에 문단을 누르면 거기서부터 읽음';
+  ttsWire(root,rec,`${c.n}장 ${c.title} · p.${p}`);TTS.onEnd=more;const nx=recOf('body',p+1);TTS.nextId=nx?nx[0].id:null;if(auto)TTS.startAt(0)}
+// pgmap: for every top-level piece of a guide, the textbook pages it explains (made by pagemap.py); -1 = section title, 0 = whole chapter
+const ezHas=(kind,p)=>{const T=TBK(),c=tbChapter(p),M=c&&((T.pgmap||{})[kind]||{})[c.n];return !!M&&M.some(x=>Array.isArray(x)&&x.includes(p))};
+const ezStep=(kind,p,d)=>{for(let q=p+d;q>=22&&q<=771;q+=d)if(TBK().pages[q]&&ezHas(kind,q))return q;return 0};
+function ezOnly(root,M,p){const K=[...root.children];if(!M||K.length!==M.length)return false;let h=null;
+  K.forEach((e,i)=>{if(M[i]===-1){h=e;e.hidden=true}else{const on=Array.isArray(M[i])&&M[i].includes(p);e.hidden=!on;if(M[i]===0)h=null;if(on&&h)h.hidden=false}});return true}
+function ezView(n,kind,page){const T=TBK();page=+page||0;const h=T&&(T[kind]||{})[+n];const c=T&&T.chapters.find(x=>x.n===+n);if(!h||!c)return goto('textbook');
   const very=kind==='veasy',other=very?'easy':'veasy';
-  setTitle(`${c.n}장 ${very?'아주 쉬운':'쉬운'} 해설`,'textbook');
-  main.innerHTML=`<p class="intro">${very?`${c.n}장 ${esc(c.title)}을 중학생도 읽을 수 있게 아주 쉬운 말로 풀었습니다. 어려운 말 옆의 작은 글씨가 그 말의 뜻입니다.`:`${c.n}장 ${esc(c.title)}을 쉬운 말로 풀어 쓴 해설입니다. 시험 용어는 교과서 번역어 그대로입니다.`} 쪽 번호를 누르면 교과서 그 쪽으로 갑니다.</p>
+  const pv=page&&ezHas(kind,page)&&tbChapter(page).n===c.n?page:0,GO=very?'tbveasy/':'tbeasy/',nmz=very?'아주 쉬운 해설':'쉬운 해설';
+  setTitle(pv?`p.${pv} ${nmz}`:`${c.n}장 ${nmz}`,pv?'tb/'+pv:'textbook');
+  main.innerHTML=`${pv?`<div class="tbbar"><button class="btn" id="ezp" ${ezStep(kind,pv,-1)?'':'disabled'} aria-label="앞 쪽">‹</button><span class="small"><b>p.${pv}</b> <span class="muted">내용만 보기</span></span><button class="btn" data-tb="${pv}">교과서 p.${pv}</button><button class="btn" id="eza">${c.n}장 전체</button><button class="btn" id="ezn" ${ezStep(kind,pv,1)?'':'disabled'} aria-label="다음 쪽">›</button></div>`:''}<p class="intro" ${pv?'hidden':''}>${very?`${c.n}장 ${esc(c.title)}을 중학생도 읽을 수 있게 아주 쉬운 말로 풀었습니다. 어려운 말 옆의 작은 글씨가 그 말의 뜻입니다.`:`${c.n}장 ${esc(c.title)}을 쉬운 말로 풀어 쓴 해설입니다. 시험 용어는 교과서 번역어 그대로입니다.`} 쪽 번호를 누르면 교과서 그 쪽으로 갑니다.</p>
    ${ttsBar(recOf(kind,c.n))}<div class="ez${very?' vz':''}" id="ezroot">${h}</div>
-   <div class="btns" style="margin-top:16px"><button class="btn pri" data-tb="${c.start}">교과서 ${c.n}장 읽기</button>${(T[other]||{})[c.n]?`<button class="btn" id="oth">${very?'쉬운 해설':'아주 쉬운 해설'}</button>`:''}<button class="btn" data-ch="${c.n}">${c.n}장 목차</button>${ytBtn(c.n)}</div>`;
+   <div class="btns" style="margin-top:16px"><button class="btn pri" data-tb="${pv||c.start}">${pv?'교과서 p.'+pv:`교과서 ${c.n}장 읽기`}</button>${(T[other]||{})[c.n]?`<button class="btn" id="oth">${very?'쉬운 해설':'아주 쉬운 해설'}</button>`:''}<button class="btn" data-ch="${c.n}">${c.n}장 목차</button>${ytBtn(c.n)}</div>`;
+  if(pv){ezOnly($('#ezroot'),T.pgmap[kind][c.n],pv);ezp.onclick=()=>{const q=ezStep(kind,pv,-1);goto(GO+tbChapter(q).n+'/'+q)};ezn.onclick=()=>{const q=ezStep(kind,pv,1);goto(GO+tbChapter(q).n+'/'+q)};eza.onclick=()=>goto(GO+c.n)}
   main.querySelectorAll('[data-ezj]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.ezj)?.scrollIntoView({behavior:'smooth',block:'start'})});
   main.querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>goto('tb/'+b.dataset.tb));
-  $('#oth')?.addEventListener('click',()=>goto((very?'tbeasy/':'tbveasy/')+c.n));
-  ttsWire($('#ezroot'),recOf(kind,c.n),`${c.n}장 ${very?'아주 쉬운':'쉬운'} 해설`);relEz($('#ezroot'),c.n,kind);
+  $('#oth')?.addEventListener('click',()=>goto((very?'tbeasy/':'tbveasy/')+c.n+(pv&&ezHas(other,pv)?'/'+pv:'')));
+  ttsWire($('#ezroot'),recOf(kind,c.n),`${c.n}장 ${nmz}${pv?' · p.'+pv:''}`);relEz($('#ezroot'),c.n,kind,pv);
   main.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>goto('tbch/'+b.dataset.ch))}
-VIEWS.tbeasy=n=>ezView(n,'easy');
-VIEWS.tbveasy=n=>ezView(n,'veasy');
+VIEWS.tbeasy=(n,p)=>ezView(n,'easy',p);
+VIEWS.tbveasy=(n,p)=>ezView(n,'veasy',p);
 VIEWS.tbnotes=id=>{const n=TBK().notes.find(x=>x.id===id);if(!n)return goto('textbook');
   setTitle(`요약 노트 · ${n.chapters.map(c=>c+'장').join('·')}`,'textbook');
   main.innerHTML=`<p class="intro">교과서를 내용과 대조하면서 쓴 요약입니다. 쪽 번호를 누르면 그 쪽으로 갑니다.</p><div class="card prose">${mdLite(n.md)}</div>`};
