@@ -70,6 +70,15 @@ nav.tabs button.on svg{stroke-width:2.2}
 .gcard{border:2px solid #ffd3da}.tile,.stat,.card{border-radius:20px}.tile .ic{border-radius:50%}
 @media (prefers-color-scheme:dark){.bub{background:#3a2a30;color:#ffe3e8;border-color:#6d4650}.bub b{color:#ff9fb0}.bub:before{border-color:#6d4650}.gcard{border-color:#6d4650}}
 @media (prefers-reduced-motion:reduce){.pup.wag{animation:none}}
+.p3{display:flex;gap:6px;margin:12px 0 10px}.p3 i{flex:1;height:9px;border-radius:6px;background:var(--soft);overflow:hidden}.p3 em{display:block;height:100%;background:#f29db0;border-radius:6px}
+.pmd{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;margin-bottom:8px}.pmd .chip{margin:0;min-height:30px;padding:3px 10px}
+.ptk{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.ptk>span{font-size:1.2rem}.ptk>div{flex:1;min-width:0}.ptk b{display:block;font-size:.92rem}.ptk small{color:var(--muted)}.ptk .btn{padding:7px 12px;min-height:36px;margin:0;flex:none}.ptk.done b{color:var(--muted)}
+.hmt>.hdd{flex:none}button.hdd{font:inherit;color:inherit}.pst{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0}.pst>span:first-child{min-width:128px;color:var(--muted)}.pst .chip{margin:2px 3px 2px 0;padding:3px 10px;min-height:30px}
+.dst{display:flex;gap:16px;align-items:center}.dst>div:first-child{flex:0 0 42%;max-width:230px}.doll{width:100%;display:block}.dsd{flex:1;min-width:0}.dpw{font-size:1.25rem;margin:10px 0 4px}.dpw small{font-size:.74rem;color:var(--muted);margin-left:6px}
+.wagd .dbody{transform-box:fill-box;transform-origin:50% 100%;animation:wagd 2.8s ease-in-out infinite}@keyframes wagd{0%,60%,100%{rotate:0deg}70%{rotate:-4deg}80%{rotate:4deg}90%{rotate:-2deg}}
+.dgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.dgr button{border:1.5px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);font:inherit;padding:8px;cursor:pointer;text-align:center}.dgr svg{width:100%;height:62px;border-radius:10px;display:block;margin-bottom:4px;overflow:hidden}.dgr b{display:block;font-size:.78rem}.dgr small{font-size:.74rem;color:var(--muted)}.dgr .on{border-color:#f29db0;background:var(--accbg)}.dgr .no svg{opacity:.7}.dgr .can small{color:#c08a14;font-weight:800}
+.dsh{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}.dsh div{text-align:center;border-radius:12px;background:var(--panel);border:1px solid var(--line);padding:8px 2px;opacity:.5}.dsh .on{opacity:1;border-color:#f29db0}.dsh .pup{font-size:2.4rem}.dsh span{display:block;font-size:1.5rem;line-height:2.4rem;filter:grayscale(1)}.dsh small{display:block;font-size:.68rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.wagd .dbody{animation:none}}
 #gpop{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 64px);transform:translate(-50%,-8px);z-index:60;background:#3a2c07;color:#ffd873;border:1px solid #e0a92e;border-radius:999px;padding:6px 16px;font-weight:800;opacity:0;pointer-events:none;white-space:nowrap}#gpop small{font-weight:600}#gpop.on{animation:gpop 1.5s ease-out}
 @keyframes gpop{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}15%{opacity:1;transform:translate(-50%,0) scale(1.06)}75%{opacity:1;transform:translate(-50%,-4px)}100%{opacity:0;transform:translate(-50%,-22px)}}
 #gcheer{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 88px);transform:translateX(-50%);z-index:60;width:max-content;max-width:calc(100vw - 32px);cursor:pointer}#gcheer div{background:#e0a92e;color:#2b2002;font-weight:800;font-size:.9rem;border-radius:12px;padding:9px 16px;margin-top:6px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3)}
@@ -377,7 +386,7 @@ REC.r=REC.r||{};REC.bm=REC.bm||{};REC.ox=REC.ox||{};REC.day=REC.day||{};
 function saveRec(){try{localStorage.setItem(RK,JSON.stringify(REC))}catch(e){}}
 const dayOf=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const today=()=>dayOf(Date.now());
-function mark(ref,ok){const r=REC.r[ref]||{a:0,c:0},was=REC.r[ref]?{l:r.l}:null;r.a++;if(ok)r.c++;r.l=ok?1:0;r.t=Date.now();REC.r[ref]=r;REC.day[today()]=(REC.day[today()]||0)+1;saveRec();gameMark(ref,ok,was)}
+function mark(ref,ok){const r=REC.r[ref]||{a:0,c:0},was=REC.r[ref]?{l:r.l}:null,due=!!was&&r.f!==today()&&isDue(r,today()),pd=D&&D.textbook&&/^[BM]/.test(ref)?planDay():null;r.a++;if(ok)r.c++;srs(r,ok,!was,due);r.l=ok?1:0;r.t=Date.now();REC.r[ref]=r;if(pd&&due)pd.v++;REC.day[today()]=(REC.day[today()]||0)+1;saveRec();gameMark(ref,ok,was);if(pd)planTick()}
 const toggleBM=ref=>{if(REC.bm[ref])delete REC.bm[ref];else REC.bm[ref]=Date.now();saveRec();toast(REC.bm[ref]?'북마크에 추가했습니다':'북마크에서 뺐습니다')};
 /* text size: 3 steps, kept on this device */
 const FS=[15,16.5,18.5];
@@ -447,13 +456,6 @@ const row=(n,t,s,attr,extra='')=>`<button class="it" ${attr}><span class="n">${n
 // ---- home: blocks beyond the quick starts ----
 let HQ=0;                                             // "another question" presses since the app was opened
 const daySeed=()=>[...today()].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
-function homeToday(td){const goal=REC.goal||20,W='일월화수목금토';let st=0;for(let k=REC.day[today()]?0:1;REC.day[dayOf(Date.now()-k*864e5)];k++)st++;
-  const ds=Array.from({length:7},(_,k)=>{const t=Date.now()-(6-k)*864e5;return [W[new Date(t).getDay()],REC.day[dayOf(t)]||0]}),mx=Math.max(goal,...ds.map(x=>x[1]));
-  const dd=REC.exd?Math.round((new Date(REC.exd+'T00:00')-new Date(today()+'T00:00'))/864e5):null;
-  return `<div class="card hm"><div class="hmt"><div><h3>오늘 목표 <button class="chip" id="hgoal" aria-label="하루 목표 바꾸기">${goal}문항</button></h3>
-    <div class="small muted">${td>=goal?'오늘 목표를 채웠음':`${goal-td}문항 남음`}${st>1?` · ${st}일 연속 학습`:''}</div>${bar(Math.min(td,goal),goal,td>=goal?'var(--green)':'var(--acc)')}</div>
-   <label class="hdd"><b>${dd===null?'D-day':dd>0?'D-'+dd:dd?'시험 끝':'오늘 시험'}</b><span>${REC.exd?REC.exd.slice(5).replace('-','월 ')+'일':'시험일 정하기'}</span><input type="date" id="hexd" value="${REC.exd||''}" aria-label="시험일"></label></div>
-   <div class="hwk">${ds.map(([w,n],k)=>`<div class="${k===6?'on':''}"><small>${n||''}</small><i style="height:${n?Math.max(4,Math.round(34*n/mx)):3}px;${n?'':'background:var(--soft)'}"></i><span>${w}</span></div>`).join('')}</div></div>`}
 function homeCh(){const T=TBK(),h=REC.hc,n=h&&h.at===(REC.tbLast||0)?h.n:REC.tbLast?tbChapter(REC.tbLast).n:1,c=T.chapters.find(x=>x.n===n);let rd=0,tot=0;for(let p=c.start;p<=c.end;p++)if(T.pages[p]){tot++;if(REC.tbr[p])rd++}
   const rs=tbChRefs(c),a=acc(rs),nt=T.notes.filter(x=>x.chapters.includes(n)),in_=REC.tbLast>=c.start&&REC.tbLast<=c.end;
   const b=(ic,t,at)=>`<button class="hb" ${at}><span>${ic}</span>${t}</button>`;
@@ -481,7 +483,7 @@ VIEWS.home=()=>{setTitle(D.textbook&&D.textbook.who?`🐾 ${WHO()}의 ABA 학습
   <div class="stats"><div class="stat"><b>${td}</b><span>오늘 푼 문항</span></div>
    <div class="stat"><b>${a.done}</b><span>전체 ${a.n} 중</span></div>
    <div class="stat"><b>${a.done?a.pct+'%':'-'}</b><span>정답률</span></div></div>
-  ${homeToday(td)}
+  ${homeToday()}
   ${homeGame()}
   <label class="search">${svg('search')}<input id="sq" placeholder="문제·해설·요약 검색 (예: 부적강화)" enterkeyhint="search"></label>
   ${REC.hint?'':`<div class="hint" style="margin-top:14px"><button class="x" id="hx">닫기</button><h3>처음이라면 이렇게</h3><ol>
@@ -520,8 +522,7 @@ VIEWS.home=()=>{setTitle(D.textbook&&D.textbook.who?`🐾 ${WHO()}의 ABA 학습
     if(k==='bm')startQuiz('북마크',bm)});
   pupc.onclick=()=>{PT++;const t=document.createElement('template');t.innerHTML=homePup();pupc.innerHTML=t.content.firstChild.innerHTML};
   wireMis();const stay=()=>{const y=scrollY;route();scrollTo(0,y)};
-  hgoal.onclick=()=>{const G=[10,20,30,50,100];REC.goal=G[(G.indexOf(REC.goal||20)+1)%G.length];saveRec();stay()};
-  hexd.onchange=()=>{REC.exd=hexd.value;saveRec();stay()};hexd.onclick=()=>{try{hexd.showPicker()}catch(e){}};
+  wirePlan(stay);
   main.querySelectorAll('[data-hc]').forEach(b=>b.onclick=()=>{REC.hc={n:+b.dataset.hc,at:REC.tbLast||0};saveRec();stay()});
   main.querySelector('[data-hq]')?.addEventListener('click',()=>{const n=+main.querySelector('[data-hc]').dataset.hc+1,c=TBK().chapters.find(x=>x.n===n);startQuiz(`${n}장 ${c.title} · 출제 문항`,tbChRefs(c))});
   $('#hshow')?.addEventListener('click',()=>{hans.hidden=!hans.hidden;hshow.textContent=hans.hidden?'답 보기':'답 가리기'});
@@ -666,7 +667,7 @@ function choose(L){const S=SESSION;if(!S||S.done)return;const it=item(S.refs[S.i
     setTimeout(()=>main.querySelector('.verdict')?.scrollIntoView({behavior:'smooth',block:'center'}),60)}
   else{S.answers[S.i]=L;saveLast();route()}}
 function submit(){const S=SESSION;const left=S.refs.length-Object.keys(S.answers).length;if(left&&!confirm(`아직 ${left}문항에 답하지 않았습니다. 채점할까요?`))return;
-  S.done=true;S.refs.forEach((r,k)=>{if(S.answers[k]!=null)mark(r,S.answers[k]===letterOf(item(r).q.answer))});REC.last=null;saveRec();S.review=null;route()}
+  S.done=true;S.refs.forEach((r,k)=>{if(S.answers[k]!=null)mark(r,S.answers[k]===letterOf(item(r).q.answer))});if(S.refs.length>=100&&Object.keys(S.answers).length>=50){REC.mk.push([today(),S.refs.filter((r,k)=>S.answers[k]===letterOf(item(r).q.answer)).length]);planTick()}REC.last=null;saveRec();S.review=null;route()}
 /* keyboard and swipe */
 document.addEventListener('keydown',e=>{if(D&&location.hash.startsWith('#tb/')&&e.target.tagName!=='INPUT'){if(e.key==='ArrowRight')tbStep(1);if(e.key==='ArrowLeft')tbStep(-1);return}
   if(!D||!location.hash.startsWith('#quiz')||e.target.tagName==='INPUT')return;
@@ -777,8 +778,101 @@ VIEWS.stats=()=>{setTitle('학습 기록','stats');
   main.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>{REC.fs=+b.dataset.fs;saveRec();applyFs();route()});
   lk.onclick=()=>lockNow(false);fg.onclick=()=>{idbDel();toast('다음부터 비밀번호를 입력합니다')};
   hn.onclick=()=>{delete REC.hint;saveRec();goto('home')};
-  rs.onclick=()=>{if(confirm('풀이 기록·북마크·O/X 기록·게임 토큰을 모두 지웁니다. 되돌릴 수 없습니다.')){REC={r:{},bm:{},ox:{},day:{},tbr:{},fs:REC.fs,exd:REC.exd,goal:REC.goal,gOff:REC.gOff};saveRec();route()}};
+  rs.onclick=()=>{if(confirm('풀이 기록·북마크·O/X 기록·게임 토큰을 모두 지웁니다. 되돌릴 수 없습니다.')){REC={r:{},bm:{},ox:{},day:{},tbr:{},pr:{},gd:{},mk:[],dl:{},fs:REC.fs,exd:REC.exd,pl:{...PL(),s:today()},ml:REC.ml,gOff:REC.gOff};saveRec();route()}};
   wireRefs(main)};
+
+/* ================= study plan: everything once by phase 1, then spaced review, done by the goal date ================= */
+REC.pr=REC.pr||{};REC.gd=REC.gd||{};REC.mk=REC.mk||[];REC.dl=REC.dl||{};
+const DAY=864e5,dt=s=>new Date(s+'T12:00').getTime(),addD=(s,n)=>dayOf(dt(s)+n*DAY),gapD=(a,b)=>Math.round((dt(b)-dt(a))/DAY),wd=s=>new Date(s+'T12:00').getDay(),md=s=>`${+s.slice(5,7)}월 ${+s.slice(8)}일`;
+const MINP=3,MINQ=.8,MINR=.6,CAPR=[40,90,80,40],IVL=[1,1,12,40];   // minutes a page / new question / review takes; reviews a day per phase; days until the next look
+const PL=()=>{const p=REC.pl=REC.pl||{s:today(),e:'2027-04-30'};if(p.rest===undefined)p.rest=0;return p};
+const EXAM=()=>REC.exd||'2027-05-09';                 // until the notice: the second Sunday of May, as in 2026
+const phEnd=()=>{const p=PL(),n=gapD(p.s,p.e)+1;return [addD(p.s,Math.max(1,Math.round(n*.65))-1),addD(p.s,Math.max(2,Math.round(n*.88))-1),p.e]};
+const phaseOf=d=>{const e=phEnd();return d<=e[0]?0:d<=e[1]?1:d<=e[2]?2:3};
+const PHN=[['배우기','교과서를 처음부터 끝까지 읽고 그 쪽의 문항을 풂','🌱'],['다지기','장마다 해설을 다시 보고 복습 문항을 늘림','🌿'],['실전 연습','모의고사와 틀린 문항 위주','🌳'],['마무리','시험 전까지 가볍게 감을 유지함','🌸']];
+const isRest=d=>PL().rest===wd(d);
+const studyDays=(a,b)=>{let n=0;for(let d=a;d<=b;d=addD(d,1))if(!isRest(d))n++;return Math.max(1,n)};
+// spaced review of one question: box 1 = missed (again tomorrow), 2 = right once (again in 12 days), 3 = learnt for good
+const boxOf=r=>r.b??(r.l?2:1),nextOf=r=>r.n??dayOf(r.t+(r.l?12:1)*DAY);
+const isDue=(r,d)=>nextOf(r)<=d&&(boxOf(r)<3||phaseOf(d)>=2);
+function srs(r,ok,fresh,due){const t=today();if(fresh)r.f=t;if(!ok)r.b=1;else if(fresh)r.b=2;else if(due)r.b=Math.min(3,boxOf(r)+1);else{r.b=boxOf(r);r.n=nextOf(r);return}r.n=addD(t,IVL[r.b])}
+const planRefs=()=>[...bankRefs(),...mockRefs()];
+let BKO=null;
+function bookOrder(){if(BKO)return BKO;const T=TBK(),by={},rest=[];for(const r of planRefs()){const p=(T.ref_pages[r]||[])[0];p&&T.pages[p]?(by[p]=by[p]||[]).push(r):rest.push(r)}
+  const o=[];for(const p of Object.keys(T.pages).map(Number).sort((a,b)=>a-b)){o.push({p});for(const r of by[p]||[])o.push({r,p})}for(const r of rest)o.push({r});return BKO=o}
+const openStep=(x,t)=>x.r?!REC.r[x.r]||REC.r[x.r].f===t:!REC.pr[x.p]||REC.pr[x.p]===t;
+const stepMin=x=>x.r?MINQ:MINP;
+function dueRefs(){const t=today();return planRefs().filter(r=>REC.r[r]&&REC.r[r].f!==t&&isDue(REC.r[r],t)).sort((a,b)=>boxOf(REC.r[a])-boxOf(REC.r[b])||(nextOf(REC.r[a])<nextOf(REC.r[b])?-1:1))}
+// minutes of new material a day; when much is left over, it runs on into phase 2 rather than pile up
+function newQuota(tot,d){const e=phEnd(),q=tot/studyDays(d,d<=e[0]?e[0]:d<=e[2]?e[2]:EXAM()>d?EXAM():d);return d<=e[0]&&q>65?Math.max(65,tot/studyDays(d,e[1])):q}
+// today's share, fixed when the day is first opened (or when the settings or the mood change)
+function planDay(force){const t=today(),o=REC.pd;if(o&&o.day===t&&!force)return o;const mood=o&&o.day===t?o.mood:1,pd={day:t,mood,v:o&&o.day===t?o.v:0,ch:o&&o.day===t?o.ch:0,ok:o&&o.day===t?o.ok:0,tp:0,tq:0,tr:0,tg:0,tm:0};
+  const ph=pd.ph=phaseOf(t),e=phEnd(),rest=pd.rest=isRest(t),L=bookOrder().filter(x=>openStep(x,t));
+  if(L.length&&!rest){const tot=L.reduce((a,x)=>a+stepMin(x),0),quota=Math.max(8,newQuota(tot,t))*mood;let m=0;for(const x of L){if(m>=quota)break;m+=stepMin(x);x.r?pd.tq++:pd.tp++}}
+  let cap=CAPR[ph]*mood;if(rest)cap=12*mood;
+  if(ph===1&&!rest){const left=TBK().chapters.filter(c=>!REC.gd[c.n]||REC.gd[c.n]===t).length;pd.tg=left?Math.max(1,Math.round(left/studyDays(t,e[1])*mood)):0}
+  if(ph===2&&!rest){const l=REC.mk[REC.mk.length-1];if(!l||l[0]===t||gapD(l[0],t)>=2){pd.tm=1;cap=Math.min(cap,20)}}
+  pd.tr=Math.min(dueRefs().length+pd.v,Math.round(cap));if(pd.tr<pd.v)pd.tr=pd.v;
+  REC.pd=pd;saveRec();return pd}
+function planNow(){const t=today(),d=planDay(),p=Object.values(REC.pr).filter(x=>x===t).length;let q=0;for(const r in REC.r)if(REC.r[r].f===t&&/^[BM]/.test(r))q++;
+  const g=Object.values(REC.gd).filter(x=>x===t).length,m=REC.mk.some(x=>x[0]===t)?1:0,mn=(a,b)=>Math.min(a,b);
+  const all=d.tp*MINP+d.tq*MINQ+d.tr*MINR+d.tg*12+d.tm*60,did=mn(p,d.tp)*MINP+mn(q,d.tq)*MINQ+mn(d.v,d.tr)*MINR+mn(g,d.tg)*12+mn(m,d.tm)*60;
+  return {...d,p,q,g,m,all,did,f:all?did/all:1}}
+const newRefs=()=>bookOrder().filter(x=>x.r&&!REC.r[x.r]).map(x=>x.r);
+const nextPage=()=>{const x=bookOrder().find(x=>!x.r&&!REC.pr[x.p]);return x?x.p:0};
+// after each bit of work: three bundles a day, a rest after each
+function planTick(){if(!TBK())return;const n=planNow(),k=n.all?Math.min(3,Math.floor(n.f*3+.001)):0;REC.dl[today()]=1;
+  if(k>n.ch){REC.pd.ch=k;saveRec();if(k<3)cheer([`🦴 ${k}번째 묶음 끝! 5분 쉬고 오자멍`]),earn(10,'묶음');else if(!n.ok){REC.pd.ok=1;saveRec();if(gameOn())DOLL().box++;cheer(['🎉 오늘 학습량 완료! 남은 시간은 푹 쉬어도 된다멍',...(gameOn()?['🎁 인형 방에 선물 상자가 왔다멍']:[])]);earn(50,'오늘 완료')}}}
+let rdT=0;
+function planPage(p){clearTimeout(rdT);rdT=setTimeout(()=>{if(location.hash!=='#tb/'+p||document.hidden||REC.pr[p])return;REC.pr[p]=today();saveRec();planTick()},15000)}
+function planGuide(n){clearTimeout(rdT);if(phaseOf(today())<1)return;const h=location.hash;rdT=setTimeout(()=>{if(location.hash!==h||document.hidden||REC.gd[n])return;REC.gd[n]=today();saveRec();planTick()},60000)}
+function streak(){let n=0;for(let k=0;k<500;k++){const d=dayOf(Date.now()-k*DAY);if(REC.day[d]||REC.dl[d])n++;else if(k&&!isRest(d))break}return n}
+// dates to keep in mind: [from, to, text, id]
+const MILES=()=>[['2027-02-22','2027-02-28','시험일 공지 확인','m1'],['2027-03-15','2027-03-19','서류접수 (3월 셋째 주)','m2'],[PL().e,PL().e,'학습 완료 목표','m3'],[EXAM(),EXAM(),REC.exd?'시험일':'시험 예상일 (공지 전 · 2026년은 5월 10일)','m4']];
+const dday=(d,t=today())=>{const n=gapD(t,d);return n>0?'D-'+n:n?'지남':'D-day'};
+function mileNote(){const t=today(),m=MILES().slice(0,2).find(x=>gapD(t,x[0])<=10&&t<=addD(x[1],7)&&!(REC.ml||{})[x[3]]);if(!m)return '';
+  return `<div class="hint" style="margin:0 0 14px"><button class="x" id="mlx" data-m="${m[3]}">${m[3]==='m1'?'확인함':'접수함'}</button><h3>📮 ${m[2]}</h3><div class="small">${md(m[0])}–${md(m[1])} · ${t<m[0]?dday(m[0]):t<=m[1]?'지금 기간임':'기간이 지났음. 꼭 확인할 것'}${m[3]==='m1'?' · 날짜가 나오면 학습 계획에 시험일을 입력함':''}</div></div>`}
+const MOOD=[[.5,'🌙 가볍게'],[1,'☀️ 보통'],[1.3,'🔥 힘껏']];
+function planTasks(n){const np=nextPage(),r=[],it=(ic,t,a,b,k,x='')=>r.push(`<div class="ptk ${a>=b?'done':''}"><span>${a>=b?'✅':ic}</span><div><b>${t}</b><small>${Math.min(a,b)} / ${b}${x}</small></div><button class="btn ${a>=b?'':'pri'}" data-pk="${k}">${a>=b?'더 하기':a?'이어서':'시작'}</button>${k==='v'&&gameOn()&&a<b?'<button class="btn" data-pk="vg" aria-label="게임으로 복습">🎮</button>':''}</div>`);
+  if(n.tp)it('📖','교과서 읽기',n.p,n.tp,'p','쪽'+(np&&n.p<n.tp?` · p.${np}부터`:''));if(n.tq)it('✏️','새 문항 풀기',n.q,n.tq,'q','문항');if(n.tr)it('🔁','복습 문항',n.v,n.tr,'v','문항');
+  if(n.tg){const c=TBK().chapters.find(c=>!REC.gd[c.n]);it('📗','해설 다시 보기',n.g,n.tg,'g','장'+(c&&n.g<n.tg?` · ${c.n}장`:''))}if(n.tm)it('🏁','실전 모의고사',n.m,1,'m','회');
+  return r.join('')||'<div class="small muted" style="padding:6px 0">오늘은 정해진 분량이 없음. 게임이나 영상으로 가볍게 놀아도 좋다멍</div>'}
+function homeToday(){if(!TBK())return '';const n=planNow(),W='일월화수목금토',t=today(),st=streak(),ds=Array.from({length:7},(_,k)=>{const d=addD(t,k-6);return [W[wd(d)],REC.day[d]||0]}),mx=Math.max(1,...ds.map(x=>x[1])),left=Math.round(n.all-n.did);
+  return `${mileNote()}<div class="card hm"><div class="hmt"><div><h3>${n.rest?'쉬어 가는 날':'오늘 학습량'} <span class="muted small">약 ${Math.round(n.all)}분</span></h3>
+    <div class="small muted">${n.f>=1?'다 했음! 이제 쉬어도 됨':`${left}분 남음 · 25분쯤씩 끊어서`}${st>1?` · ${st}일 연속`:''}</div></div>
+   <button class="hdd" data-go="plan"><b>${dday(PL().e)}</b><span>${md(PL().e)} 완료</span></button></div>
+   <div class="p3">${[0,1,2].map(k=>`<i><em style="width:${Math.round(100*Math.max(0,Math.min(1,n.f*3-k)))}%"></em></i>`).join('')}</div>
+   <div class="pmd"><span class="small muted">오늘 컨디션</span>${MOOD.map(([v,l])=>`<button class="chip ${n.mood===v?'on':''}" data-mood="${v}">${l}</button>`).join('')}</div>
+   ${planTasks(n)}
+   <div class="hwk">${ds.map(([w,x],k)=>`<div class="${k===6?'on':''}"><small>${x||''}</small><i style="height:${x?Math.max(4,Math.round(34*x/mx)):3}px;${x?'':'background:var(--soft)'}"></i><span>${w}</span></div>`).join('')}</div>
+   <button class="btn" data-go="plan" style="width:100%;margin-top:12px">🗓️ 4월까지 전체 계획 보기</button></div>`}
+function wirePlan(stay){main.querySelectorAll('[data-mood]').forEach(b=>b.onclick=()=>{planDay().mood=+b.dataset.mood;planDay(true);stay()});
+  $('#mlx')?.addEventListener('click',e=>{(REC.ml=REC.ml||{})[e.target.dataset.m]=1;saveRec();stay()});
+  main.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{const k=b.dataset.pk,n=planNow(),few=(L,x)=>L.slice(0,x>0&&x<15?x:10);
+    if(k==='p')return goto('tb/'+(nextPage()||22));if(k==='m')return goto('exam');if(k==='vg')return goto('gboss/r');
+    if(k==='g'){const c=TBK().chapters.find(c=>!REC.gd[c.n])||TBK().chapters[0];return goto('tbeasy/'+c.n)}
+    if(k==='q')return startQuiz('오늘의 새 문항',few(newRefs(),n.tq-n.q));
+    const D_=dueRefs();D_.length?startQuiz('오늘의 복습',few(D_,n.tr-n.v)):toast('지금 복습할 문항이 없음')})}
+// what the coming days look like at today's pace
+function forecast(){const t=today(),e=phEnd(),n=planNow(),L=bookOrder().filter(x=>openStep(x,t)).slice(n.tp+n.tq),days=[],fin={};let i=0;const tot=L.reduce((a,x)=>a+stepMin(x),0);
+  for(const c of TBK().chapters)fin[c.n]=null;const q=L.length?newQuota(tot,addD(t,1)):0;let d=t,acc=0,used=0;
+  while(i<L.length&&days.length<400){d=addD(d,1);const o={d,a:0,b:0,q:0,rest:isRest(d)};if(!o.rest){acc+=q;while(i<L.length&&used<acc-.001){const x=L[i++];used+=stepMin(x);if(x.r)o.q++;else{o.a=o.a||x.p;o.b=x.p}if(x.p)fin[tbChapter(x.p).n]=d}}days.push(o)}return {days,fin}}
+VIEWS.plan=()=>{setTitle('학습 계획','home');const n=planNow(),p=PL(),e=phEnd(),t=today(),F=forecast(),R=planRefs(),done=R.filter(r=>REC.r[r]).length,mas=R.filter(r=>REC.r[r]&&boxOf(REC.r[r])>=3).length,pg=Object.keys(REC.pr).length,np=Object.keys(TBK().pages).length,gd=Object.keys(REC.gd).length;
+  const S=[p.s,addD(e[0],1),addD(e[1],1),addD(e[2],1)],E=[...e,EXAM()],pr=(l,a,b)=>`<div style="margin-top:10px"><div class="small row" style="justify-content:space-between"><span>${l}</span><span class="muted"><b style="color:var(--ink)">${a}</b> / ${b}</span></div>${bar(a,b)}</div>`;
+  main.innerHTML=`<div class="card hm"><div class="hmt"><div><h3>${md(p.e)}까지 끝내기</h3><div class="small muted">지금은 ${n.ph+1}단계 · ${PHN[n.ph][0]}</div></div><div class="hdd"><b>${dday(p.e)}</b><span>완료 목표</span></div></div>
+   ${pr('교과서 읽은 쪽',pg,np)}${pr('한 번 이상 푼 문항',done,R.length)}${pr('완전히 익힌 문항',mas,R.length)}${pr('해설 다시 본 장',gd,31)}</div>
+  <div class="sec-t">네 단계로 나누기</div><div class="list">${PHN.map((x,k)=>`<div class="it" style="cursor:default;${k===n.ph?'outline:2px solid var(--acc)':''}"><span class="n">${x[2]}</span><span class="x"><b>${k+1}단계 ${x[0]}</b><div class="s">${md(S[k])}–${md(E[k])} · ${x[1]}</div></span></div>`).join('')}</div>
+  <div class="sec-t">기억할 날짜</div><div class="list">${MILES().map(m=>`<div class="it" style="cursor:default"><span class="n">${(REC.ml||{})[m[3]]?'✅':'📮'}</span><span class="x"><b>${m[2]}</b><div class="s">${md(m[0])}${m[1]!==m[0]?'–'+md(m[1]):''}</div></span><span class="small muted">${dday(m[0])}</span></div>`).join('')}</div>
+  ${F.days.length?`<div class="sec-t">앞으로 7일 · 복습은 그날 정해짐</div><div class="card hm small">${F.days.slice(0,7).map(o=>`<div class="row" style="justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line)"><span>${md(o.d)} (${'일월화수목금토'[wd(o.d)]})</span><span class="muted">${o.rest?'🛋️ 쉬어 가는 날':`${o.a?`p.${o.a}–${o.b}`:'읽기 없음'} · 새 문항 ${o.q}`}</span></div>`).join('')}</div>`:''}
+  <details class="card hm"><summary style="cursor:pointer;font-weight:700">장마다 끝내는 날</summary><div class="small" style="margin-top:8px">${TBK().chapters.map(c=>`<div class="row" style="justify-content:space-between;padding:4px 0"><span>${c.n}장 ${esc(c.title)}</span><span class="muted" style="flex:none">${F.fin[c.n]?md(F.fin[c.n]):'오늘까지'}</span></div>`).join('')}</div></details>
+  <div class="sec-t">계획 바꾸기</div><div class="card hm small"><div class="pst"><span>쉬어 가는 요일</span><div>${[...'일월화수목금토','없음'].map((w,k)=>`<button class="chip ${p.rest===(k>6?-1:k)?'on':''}" data-rest="${k>6?-1:k}">${w}</button>`).join('')}</div></div>
+   <label class="pst"><span>학습 완료 목표일</span><input type="date" id="ple" value="${p.e}" class="gsel"></label><label class="pst"><span>시험일 (공지 뒤 입력)</span><input type="date" id="plx" value="${REC.exd||''}" class="gsel"></label>
+   <label class="pst"><span>이미 읽은 데까지 (쪽)</span><span class="row" style="flex:1"><input id="plp" inputmode="numeric" placeholder="예: 91" class="gsel"><button class="btn" id="plb">표시</button></span></label></div>
+  <div class="card hm small"><b>분량을 정하는 방법</b><ul style="margin:6px 0 0;padding-left:20px" class="muted"><li>남은 쪽과 문항을 남은 날로 나눔. 못 한 날이 있어도 몰아 하지 않고 남은 날에 고르게 나눔</li><li>틀린 문항은 다음 날, 맞히면 12일 뒤에 한 번 더 나옴. 처음부터 맞힌 문항도 12일 뒤 다시 확인함</li><li>간격을 두고 이어서 맞히면 '완전히 익힘'</li><li>교과서 쪽은 15초 이상 펼쳐 두어야 읽은 것으로 셈</li></ul></div>`;
+  const re=()=>{planDay(true);const y=scrollY;route();scrollTo(0,y)};
+  main.querySelectorAll('[data-rest]').forEach(b=>b.onclick=()=>{p.rest=+b.dataset.rest;re()});
+  ple.onchange=()=>{if(ple.value<=t){toast('오늘보다 뒤의 날짜를 고를 것');ple.value=p.e;return}p.e=ple.value;re()};plx.onchange=()=>{if(plx.value)REC.exd=plx.value;else delete REC.exd;re()};
+  plb.onclick=()=>{const v=+plp.value;if(!TBK().pages[v])return toast('22–771쪽 사이로 입력할 것');for(let q=22;q<=v;q++)if(TBK().pages[q]&&!REC.pr[q])REC.pr[q]=addD(t,-1);toast(`p.${v}까지 읽은 것으로 표시함`);re()}};
 
 /* ================= the white puppy that studies along (own drawing) ================= */
 function pup(mood='hi',cls=''){const eye={hi:'<circle cx="38" cy="56" r="4.4"/><circle cx="62" cy="56" r="4.4"/><circle cx="39.6" cy="54.4" r="1.4" fill="#fff"/><circle cx="63.6" cy="54.4" r="1.4" fill="#fff"/>',
@@ -787,14 +881,15 @@ function pup(mood='hi',cls=''){const eye={hi:'<circle cx="38" cy="56" r="4.4"/><
   mouth=mood==='joy'?'<path d="M43 70q7 11 14 0z" fill="#f2848c" stroke="#3d3230" stroke-width="2" stroke-linejoin="round"/>':mood==='sad'?'<path d="M45 74q5-4 10 0" fill="none" stroke="#3d3230" stroke-width="2.2" stroke-linecap="round"/>':'<path d="M43 69q3.5 4.5 7 0q3.5 4.5 7 0" fill="none" stroke="#3d3230" stroke-width="2.2" stroke-linecap="round"/>';
   return `<svg class="pup ${cls}" viewBox="0 0 100 100" aria-hidden="true"><path d="M28 30C12 24 5 42 11 58c3 8 11 8 14 1z" fill="#f1e2d3" stroke="#d9c4b0" stroke-width="2"/><path d="M72 30c16-6 23 12 17 28-3 8-11 8-14 1z" fill="#f1e2d3" stroke="#d9c4b0" stroke-width="2"/>
   <path d="M50 18c6-5 11-2 12 2 14 4 20 17 20 33 0 20-14 31-32 31S18 73 18 53c0-16 6-29 20-33 1-4 6-7 12-2z" fill="#fff" stroke="#d9cfc6" stroke-width="2"/><g fill="#3d3230">${eye}<ellipse cx="50" cy="64.5" rx="4.6" ry="3.4"/></g>${mouth}<ellipse cx="28" cy="67" rx="5.5" ry="3.6" fill="#ffc2cb"/><ellipse cx="72" cy="67" rx="5.5" ry="3.6" fill="#ffc2cb"/>
-  <path d="M30 83q20 9 40 0l2 7q-22 9-44 0z" fill="#8fd6c0"/><circle cx="50" cy="92" r="4.5" fill="#ffd25e" stroke="#e0a92e" stroke-width="1.2"/></svg>`}
+  ${wearOn('neck')||'<path d="M30 83q20 9 40 0l2 7q-22 9-44 0z" fill="#8fd6c0"/><circle cx="50" cy="92" r="4.5" fill="#ffd25e" stroke="#e0a92e" stroke-width="1.2"/>'}${wearOn('face')}${wearOn('hat')}</svg>`}
+const NICK=()=>((D&&D.textbook&&D.textbook.who)||'강아지 선생님').replace(/\s*선생님$/,'');
 const WHO=()=>(D&&D.textbook&&D.textbook.who)||'선생님';
 let PT=0;
-function pupSay(){const h=new Date().getHours(),td=REC.day[today()]||0,goal=REC.goal||20,st=streak(),w=Object.keys(REC.r).filter(r=>REC.r[r].l===0).length;
+function pupSay(){const h=new Date().getHours(),n=D.textbook?planNow():{f:0,all:0,did:0},st=streak(),w=Object.keys(REC.r).filter(r=>REC.r[r].l===0).length;
   const hi=h<5?'늦은 밤까지 대단함! 이제 눈도 좀 붙이자멍':h<11?'좋은 아침! 오늘도 같이 공부하자멍':h<17?'좋은 오후! 한 문제만 같이 풀자멍':h<22?'좋은 저녁! 오늘 배운 것을 함께 돌아보자멍':'오늘도 수고했음! 가볍게 한 판만 하자멍';
-  const L=[hi];if(td>=goal)L.unshift('오늘 목표 달성! 꼬리가 저절로 흔들린다멍');else if(td)L.push(`목표까지 ${goal-td}문항! 거의 다 왔다멍`);if(st>1)L.push(`${st}일째 이어서 공부 중! 아주 멋지다멍`);if(w)L.push(`틀린 문제 ${w}개가 기다린다멍. 같이 혼내 주자멍`);
+  const L=[hi];if(n.f>=1&&n.all)L.unshift('오늘 학습량 끝! 꼬리가 저절로 흔들린다멍');else if(n.rest)L.unshift('오늘은 쉬어 가는 날! 복습 조금이면 충분하다멍');else if(n.f)L.push(`${Math.round(100*n.f)}% 했음! 남은 건 ${Math.round(n.all-n.did)}분이면 된다멍`);if(st>1)L.push(`${st}일째 이어서 공부 중! 아주 멋지다멍`);if(w)L.push(`틀린 문제 ${w}개가 기다린다멍. 같이 혼내 주자멍`);
   L.push('틀려도 괜찮다멍. 틀린 만큼 똑똑해진다멍','조금씩 매일이 한꺼번에 많이보다 세다멍. 분산 연습의 힘이다멍','잘한 행동은 바로 강화! 한 문제 풀 때마다 토큰 하나씩이다멍','머리를 쓰다듬어 주면 공부 행동이 늘어난다멍. 정적강화다멍');
-  return [L[PT%L.length],td>=goal?'joy':h<5?'zzz':PT%2?'joy':'hi']}
+  return [L[PT%L.length],n.f>=1&&n.all?'joy':h<5?'zzz':PT%2?'joy':'hi']}
 const homePup=()=>{const [t,m]=pupSay();return `<button class="pupc" id="pupc" aria-label="강아지 쓰다듬기">${pup(m,'wag')}<span class="bub"><b>${esc(WHO())}</b>${esc(t)}</span></button>`};
 
 /* ================= game: a token economy over everything studied here (this device only) ================= */
@@ -816,7 +911,6 @@ const BADGE={first:['첫걸음','첫 토큰을 받음','🌱',g=>g.x>0],combo5:[
   p100:['책벌레 100','교과서 100쪽을 읽음','🐛',g=>Object.keys(g.pg).length>=100],p500:['책벌레 500','교과서 500쪽을 읽음','🦋',g=>Object.keys(g.pg).length>=500],
   b1:['첫 보스 격파','장 보스를 처음 이김','⚔️',g=>Object.keys(g.boss).length>=1],b10:['보스 사냥꾼','보스 10명을 이김','🛡️',g=>Object.keys(g.boss).length>=10],b31:['전설의 분석가','31장의 보스를 모두 이김','👑',g=>Object.keys(g.boss).length>=31],
   perf:['무결점 승부','보스를 하트를 잃지 않고 이김','💎',g=>Object.values(g.boss).some(x=>x===3)],match:['번개 손','짝 맞추기를 40초 안에 끝냄','⚡',g=>g.hi.match&&g.hi.match<=40]};
-function streak(){let k=REC.day[today()]?0:1,n=0;for(;REC.day[dayOf(Date.now()-k*864e5)];k++)n++;return n}
 function earn(n,note){if(!gameOn())return;const g=G(),l0=lvOf(g.x),msg=[];g.x+=n;g.d.tok+=n;
   const M=missions();for(const k of M)if(!g.d.paid[k]&&g.d[k]>=MIS[k][1]){g.d.paid[k]=1;g.x+=30;g.d.tok+=30;n+=30;msg.push(`미션 완료 · ${MIS[k][0]} +30`)}
   if(!g.d.paid.all&&M.every(k=>g.d.paid[k])){g.d.paid.all=1;g.x+=60;g.d.tok+=60;n+=60;msg.push('오늘의 미션을 모두 끝냄 +60')}
@@ -840,13 +934,13 @@ function wireMis(w){main.querySelectorAll('[data-ms]').forEach(b=>b.onclick=()=>
   if(k==='game')return location.hash==='#game'?$('#gmini')?.scrollIntoView({behavior:'smooth'}):goto('game');if(k==='read')return goto('tb/'+(REC.tbLast||22));
   if(k==='wrong')return startQuiz('오답 다시 풀기',shuffle(all.filter(r=>REC.r[r]&&!REC.r[r].l)));
   startQuiz(k==='new20'?'안 푼 문제 20':'랜덤 20문항',shuffle(k==='new20'?all.filter(r=>!REC.r[r]):all).slice(0,20))})}
-const homeGame=()=>gameOn()?`<div class="card hm gcard">${lvBar()}${misRow()}<button class="btn pri" data-go="game" style="width:100%;margin-top:10px">🎮 게임방 들어가기</button></div>`:'';
+const homeGame=()=>gameOn()?`<div class="card hm gcard">${lvBar()}<button class="btn pri" data-go="game" style="width:100%;margin-top:10px">🎮 게임방 들어가기</button><button class="btn" data-go="doll" style="width:100%;margin-top:8px">🧸 ${NICK()} 인형 방${DOLL().box?` · 🎁 ${DOLL().box}`:` · 🦴 ${purse()}`}</button></div>`:'';
 const gCh=()=>{const h=REC.hc;return h&&h.at===(REC.tbLast||0)?h.n:REC.tbLast?tbChapter(REC.tbLast).n:1};
 let GCH=0;                                            // chapter picked for the word games; 0 = the one being studied
 VIEWS.game=()=>{setTitle('게임방','home');const T=TBK(),g=G();
   if(!gameOn()){main.innerHTML='<div class="card"><h3>게임을 꺼 두었음</h3><p class="small muted">켜면 공부한 만큼 토큰과 레벨이 쌓인다.</p><button class="btn pri" id="gon">다시 켜기</button></div>';gon.onclick=()=>{delete REC.gOff;saveRec();route()};return}
   const n=GCH||gCh(),hi=g.hi,nb=Object.keys(g.bd).length;let part=0;
-  main.innerHTML=`<div class="card hm gcard">${lvBar()}</div>
+  main.innerHTML=`<div class="card hm gcard">${lvBar()}${T?`<button class="btn pri" data-go="doll" style="width:100%;margin-top:12px">🧸 ${NICK()} 인형 방${DOLL().box?` · 🎁 ${DOLL().box}`:` · 🦴 ${purse()}`}</button>`:''}</div>
   <div class="sec-t">오늘의 미션 · 모두 끝내면 +60</div><div class="card hm">${misRow()}</div>
   <div class="sec-t" id="gmini">미니게임</div>
   ${T?`<div class="card hm"><label class="row small"><span class="muted" style="flex:none">낱말을 뽑을 장</span><select id="gch" class="gsel">${T.chapters.map(c=>`<option value="${c.n}" ${c.n===n?'selected':''}>${c.n}장 ${esc(c.title)}</option>`).join('')}</select></label></div>`:''}
@@ -892,18 +986,77 @@ VIEWS.gox=()=>{setTitle('번개 O / X','home');const A=allOX();let Q=[...shuffle
   gRush('ox','번개 O/X',()=>{const o=Q.pop();return o&&{o,q:fmt(o.q),opts:[['O',o.a==='O'],['X',o.a==='X']],miss:[fmt(o.q),`정답 ${esc(o.a)} · ${fmt(o.why)}`]}},(x,r)=>{REC.ox[x.o.k]=r?1:-1;gameOX(r,true);saveRec()})};
 // ---- boss: real exam questions of one chapter; 3 hearts, one hit per right answer ----
 const BOSSF=['👾','🐲','🦖','🐙','🦂','🧟','🤖','🦍','🐺','🦈'];let BOSS=null;
-VIEWS.gboss=n=>{n=+n;const c=TBK()&&TBK().chapters.find(x=>x.n===n);if(!c)return goto('game');setTitle(`${n}장 보스전`,'home');const refs=tbChRefs(c),hp=Math.min(7,refs.length),f=BOSSF[n%BOSSF.length],g=G();
-  if(!BOSS||BOSS.n!==n){const s=chStar(c),a=acc(refs);main.innerHTML=`<div class="card" style="text-align:center;padding:26px 18px"><div class="gbs">${f}</div><h3>${n}장의 보스</h3><p class="muted" style="margin:0 0 6px">${esc(c.title)}</p>${stars(s)}
-     ${hp>=3?`<p class="small" style="line-height:1.75;margin:12px 0 16px">이 장에서 실제로 출제된 문항으로 겨룬다.<br>보스 체력 ${hp} · 내 하트 3개. 맞히면 보스가, 틀리면 내가 다친다.<br>${g.boss[n]?`전에 하트 ${g.boss[n]}개를 남기고 이겼음`:`이 장에서 푼 문항 ${a.done} / ${a.n}`}</p><div class="btns" style="justify-content:center"><button class="btn pri" id="gs">겨루기</button><button class="btn" data-go="tbveasy/${n}">먼저 아주 쉬운 해설 보기</button></div>`:'<p class="small muted">이 장은 출제 문항이 적어 보스가 없음</p><div class="btns" style="justify-content:center"><button class="btn" data-go="game">게임방으로</button></div>'}</div>`;
+VIEWS.gboss=n=>{const rv=n==='r';if(!rv)n=+n;const c=rv?{n:'r',title:'오늘 복습할 문항으로 겨룸',start:1,end:0}:TBK()&&TBK().chapters.find(x=>x.n===n);if(!c)return goto('game');const NM=rv?'복습':n+'장';setTitle(NM+' 보스전','home');const refs=rv?dueRefs().slice(0,20):tbChRefs(c),hp=Math.min(7,refs.length),f=BOSSF[(rv?daySeed():n)%BOSSF.length],g=G();
+  if(!BOSS||BOSS.n!==n){const s=rv?[]:chStar(c),a=acc(refs);main.innerHTML=`<div class="card" style="text-align:center;padding:26px 18px"><div class="gbs">${f}</div><h3>${NM} 보스</h3><p class="muted" style="margin:0 0 6px">${esc(c.title)}</p>${stars(s)}
+     ${hp>=3?`<p class="small" style="line-height:1.75;margin:12px 0 16px">${rv?'다시 볼 때가 된 문항으로 겨룬다.':'이 장에서 실제로 출제된 문항으로 겨룬다.'}<br>보스 체력 ${hp} · 내 하트 3개. 맞히면 보스가, 틀리면 내가 다친다.<br>${rv?`복습할 문항 ${refs.length}개`:g.boss[n]?`전에 하트 ${g.boss[n]}개를 남기고 이겼음`:`이 장에서 푼 문항 ${a.done} / ${a.n}`}</p><div class="btns" style="justify-content:center"><button class="btn pri" id="gs">겨루기</button>${rv?'':`<button class="btn" data-go="tbveasy/${n}">먼저 아주 쉬운 해설 보기</button>`}</div>`:'<p class="small muted">'+(rv?'지금 복습할 문항이 적어 보스가 없음':'이 장은 출제 문항이 적어 보스가 없음')+'</p><div class="btns" style="justify-content:center"><button class="btn" data-go="game">게임방으로</button></div>'}</div>`;
     main.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goto(b.dataset.go));$('#gs')?.addEventListener('click',()=>{const w=refs.filter(r=>!REC.r[r]||!REC.r[r].l);BOSS={n,hp,max:hp,me:3,q:[...shuffle(w),...shuffle(refs.filter(r=>!w.includes(r)))],i:0,ch:null};route()});return}
   const B=BOSS,it=item(B.q[B.i%B.q.length]),q=it.q,right=letterOf(q.answer),rev=B.ch!=null;
   main.innerHTML=`<div class="gar"><div><span class="gbs ${rev&&B.ch===right?'hit':''}" style="font-size:2.4rem">${B.hp?f:'💥'}</span>${bar(B.hp,B.max,'var(--red)')}<small>보스 ${B.hp}/${B.max}</small></div><b>VS</b><div><span class="gbs ${rev&&B.ch!==right?'hit':''}" style="font-size:2.4rem">${pup(!B.me?'sad':!rev?'hi':B.ch===right?'joy':'sad')}</span><div>${'❤️'.repeat(B.me)}${'🤍'.repeat(3-B.me)}</div><small>우리 편</small></div></div>
    <div class="card"><div class="small muted" style="margin-bottom:6px">${esc(it.short)}</div><div class="stem">${fmt(q.stem)}</div>${fig(q.fig)}${q.stem2?`<div class="stem">${fmt(q.stem2)}</div>`:''}<div class="opts">${q.options.map((o,k)=>{const [L,t]=optParts(o,k);const cl=rev?L===right?'ok':L===B.ch?'no':'dim':'';return `<button class="opt ${cl}" data-l="${L}"><span class="l">${L}</span><span class="t">${fmt(t)}</span><span class="mk">${rev?L===right?'✓':L===B.ch?'✗':'':''}</span></button>`}).join('')}</div>
    ${rev?`<button class="btn pri" id="gnx" style="width:100%;margin:4px 0 12px">${!B.hp||!B.me?'결과 보기':'다음 공격 ›'}</button>`+explain(it,B.ch):''}</div>`;
   if(!rev)main.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{B.ch=b.dataset.l;const ok=B.ch===right;ok?B.hp--:B.me--;mark(it.ref,ok);route();main.querySelector('.verdict')?.scrollIntoView({block:'center'})});
-  $('#gnx')?.addEventListener('click',()=>{if(B.hp&&B.me){B.i++;B.ch=null;return route()}const win=!B.hp,me=B.me,first=win&&!g.boss[n];BOSS=null;if(win)G().boss[n]=Math.max(G().boss[n]||0,me);
-    gEnd(win?`${n}장 보스를 이김`:'아쉽게 짐',[win?`남은 하트 ${'❤️'.repeat(me)}`:'틀린 문항의 해설을 읽고 다시 도전',first?'이 장의 보스 별을 얻음':''].filter(Boolean),win?(first?50:20)+me*5:10,()=>goto('gboss/'+n),first,win?'joy':'sad')})};
+  $('#gnx')?.addEventListener('click',()=>{if(B.hp&&B.me){B.i++;B.ch=null;return route()}const win=!B.hp,me=B.me,first=win&&!rv&&!g.boss[n];BOSS=null;if(win&&!rv)G().boss[n]=Math.max(G().boss[n]||0,me);
+    gEnd(win?`${NM} 보스를 이김`:'아쉽게 짐',[win?`남은 하트 ${'❤️'.repeat(me)}`:'틀린 문항의 해설을 읽고 다시 도전',first?'이 장의 보스 별을 얻음':''].filter(Boolean),win?(first?50:20)+me*5:10,()=>goto('gboss/'+n),first,win?'joy':'sad')})};
 window.addEventListener('hashchange',()=>{if(BOSS&&!location.hash.startsWith('#gboss'))BOSS=null});
+
+/* ================= the puppy doll: what the tokens are for (back-up reinforcers) ================= */
+// drawn in the head's own coordinates (0-100), so an outfit also shows on every small puppy in the app
+const WEAR={
+ ribbon:['hat','분홍 리본',200,'<g transform="translate(70 22) rotate(18)"><path d="M0 0l-13-8v16zM0 0l13-8v16z" fill="#ff8fa8" stroke="#d9647a" stroke-width="1.5" stroke-linejoin="round"/><circle r="4" fill="#ffb6c5" stroke="#d9647a" stroke-width="1.5"/></g>'],
+ flower:['hat','꽃 화관',500,'<path d="M24 29q26-16 52 0" fill="none" stroke="#6fb07f" stroke-width="4"/>'+[[26,27,'#ffb6c5'],[38,21,'#ffe08a'],[50,18,'#ff9fb0'],[62,21,'#c9b6ff'],[74,27,'#ffe08a']].map(([x,y,c])=>`<g fill="${c}"><circle cx="${x-3}" cy="${y}" r="3.4"/><circle cx="${x+3}" cy="${y}" r="3.4"/><circle cx="${x}" cy="${y-3}" r="3.4"/><circle cx="${x}" cy="${y+3}" r="3.4"/></g><circle cx="${x}" cy="${y}" r="2" fill="#fff6d6"/>`).join('')],
+ straw:['hat','밀짚모자',700,'<ellipse cx="50" cy="25" rx="40" ry="8" fill="#f2d28b" stroke="#c99d4b" stroke-width="1.6"/><path d="M29 24q1-22 21-22t21 22q-21 7-42 0z" fill="#f7dfa5" stroke="#c99d4b" stroke-width="1.6"/><path d="M29 20q21 7 42 0v5q-21 7-42 0z" fill="#e4776b"/>'],
+ party:['hat','고깔모자',400,'<path d="M50-12L33 23q17 6 34 0z" fill="#8fb8f5" stroke="#5b86c8" stroke-width="1.6"/><path d="M44 1l14 8M39 12l22 9" stroke="#fff" stroke-width="3"/><circle cx="50" cy="-12" r="5" fill="#ffd25e"/>'],
+ grad:['hat','학사모',2500,'<path d="M30 20v9q20 9 40 0v-9z" fill="#33415c"/><path d="M50 3L12 17l38 13 38-13z" fill="#46587c" stroke="#26324a" stroke-width="1.5" stroke-linejoin="round"/><path d="M50 17l28 5v12" fill="none" stroke="#ffd25e" stroke-width="2"/><circle cx="78" cy="36" r="3.4" fill="#ffd25e"/>'],
+ crown:['hat','황금 왕관',5000,'<path d="M28 27L24 4l14 10L50-2l12 16L76 4l-4 23q-22 7-44 0z" fill="#ffd25e" stroke="#d09a1f" stroke-width="1.8" stroke-linejoin="round"/><circle cx="50" cy="19" r="3.6" fill="#ff7f93"/><circle cx="35" cy="20" r="2.6" fill="#7fc4f5"/><circle cx="65" cy="20" r="2.6" fill="#8fd6a4"/>'],
+ glass:['face','동글 안경',300,'<g fill="rgba(190,220,255,.28)" stroke="#5c4a3d" stroke-width="2.4"><circle cx="38" cy="56" r="10"/><circle cx="62" cy="56" r="10"/></g><path d="M48 55q2-2 4 0" fill="none" stroke="#5c4a3d" stroke-width="2.4"/>'],
+ sun:['face','선글라스',800,'<g fill="#2b2f3a"><path d="M26 49h22q1 15-11 15T26 49zM52 49h22q0 15-11 15T52 49z"/><path d="M46 49h8v4h-8z"/></g><path d="M31 53l6 7M57 53l6 7" stroke="#8fa3c8" stroke-width="2"/>'],
+ heart:['face','하트 볼터치',250,'<g fill="#ff7f93"><path d="M28 72c-9-6-5-11 0-7 5-4 9 1 0 7zM72 72c-9-6-5-11 0-7 5-4 9 1 0 7z"/></g>'],
+ bow:['neck','나비넥타이',300,'<g transform="translate(50 90)"><path d="M0 0l-15-8v16zM0 0l15-8v16z" fill="#6f8fe0" stroke="#4361b0" stroke-width="1.6" stroke-linejoin="round"/><circle r="4" fill="#a9bdf5" stroke="#4361b0" stroke-width="1.6"/></g>'],
+ scarf:['neck','빨간 목도리',600,'<path d="M26 80q24 13 48 0l3 10q-27 13-54 0z" fill="#e4605e" stroke="#b3403f" stroke-width="1.5"/><path d="M62 90l12-2 3 21-11 2z" fill="#e4605e" stroke="#b3403f" stroke-width="1.5"/>'],
+ medal:['neck','금메달',3000,'<path d="M34 84l16 17 16-17" fill="none" stroke="#5b86c8" stroke-width="5"/><circle cx="50" cy="106" r="10" fill="#ffd25e" stroke="#d09a1f" stroke-width="2"/><path d="M50 99l2 4.6 5 .4-3.8 3.2 1.2 4.8-4.4-2.6-4.4 2.6 1.2-4.8L43 104l5-.4z" fill="#fff3c9"/>'],
+ bone:['hand','뼈다귀',150,'<g transform="translate(82 120) rotate(-35)" fill="#fffaf0" stroke="#cdb99b" stroke-width="1.6"><path d="M-11-3a5 5 0 1 0-5 3 5 5 0 1 0 5 3h22a5 5 0 1 0 5-3 5 5 0 1 0-5-3z"/></g>'],
+ ball:['hand','알록달록 공',250,'<circle cx="86" cy="130" r="12" fill="#ffd25e" stroke="#d09a1f" stroke-width="1.6"/><path d="M75 126q11 7 22 0M86 118q-7 12 0 24" stroke="#e4605e" stroke-width="3" fill="none"/>'],
+ book:['hand','ABA 책',450,'<g transform="translate(50 126)"><path d="M0 0q-12-7-24-2v18q12-5 24 2 12-7 24-2V-2Q12-7 0 0z" fill="#fff" stroke="#5b86c8" stroke-width="2.4" stroke-linejoin="round"/><path d="M0 0v18" stroke="#5b86c8" stroke-width="2"/><text x="-12" y="11" font-size="8" font-weight="800" fill="#5b86c8" text-anchor="middle">AB</text><text x="12" y="11" font-size="8" font-weight="800" fill="#5b86c8" text-anchor="middle">A</text></g>'],
+ balloon:['hand','하트 풍선',700,'<path d="M84 122Q100 90 100 58" fill="none" stroke="#b9a7a0" stroke-width="1.5"/><path d="M100 58c-22-15-13-30 0-19 13-11 22 4 0 19z" fill="#ff8fa8" stroke="#d9647a" stroke-width="1.6"/>'],
+ school:['bg','아늑한 교실',900,'#dfe9d8|<rect x="12" y="14" width="96" height="50" rx="5" fill="#4f7a63" stroke="#b98d5d" stroke-width="4"/><text x="60" y="44" font-size="15" font-weight="800" fill="#f4fff4" text-anchor="middle">A → B → C</text>'],
+ cherry:['bg','벚꽃 동산',1200,'#ffeef3|'+[[18,24],[40,12],[70,20],[98,12],[108,46],[12,58],[96,74],[24,92]].map(([x,y])=>`<g fill="#ffbccb"><circle cx="${x-3}" cy="${y}" r="3.6"/><circle cx="${x+3}" cy="${y}" r="3.6"/><circle cx="${x}" cy="${y-4}" r="3.6"/><circle cx="${x}" cy="${y+3}" r="3.6"/></g>`).join('')],
+ sea:['bg','푸른 바다',1500,'#cfeeff|<circle cx="98" cy="22" r="11" fill="#ffe08a"/><path d="M0 92q10-8 20 0t20 0 20 0 20 0 20 0 20 0v78H0z" fill="#8fd0f0"/><path d="M0 122q15-7 30 0t30 0 30 0 30 0v48H0z" fill="#f6e3b8"/>'],
+ night:['bg','별밤 하늘',2000,'#2c3766|<path d="M100 16a13 13 0 1 0 8 22 11 11 0 0 1-8-22z" fill="#ffe9a8"/>'+[[14,20],[34,40],[60,12],[82,52],[18,78],[106,84],[46,24]].map(([x,y])=>`<path d="M${x} ${y-4}l1.3 2.7 2.7 1.3-2.7 1.3L${x} ${y+4}l-1.3-2.7-2.7-1.3 2.7-1.3z" fill="#fff6d6"/>`).join('')]};
+const SLOT={hat:'머리',face:'얼굴',neck:'목',hand:'손',bg:'배경'};
+const DOLL=()=>{const g=G(),d=g.doll=g.doll||{};d.own=d.own||{};d.on=d.on||{};d.box=d.box||0;d.love=d.love||0;d.sp=d.sp||0;d.wish=d.wish||[['좋아하는 간식 먹기',1500],[NICK()+' 인형과 나들이 가서 사진 찍기',4000],[`새 ${NICK()} 인형 데려오기`,20000]];d.got=d.got||[];return d};
+const purse=()=>G().x-DOLL().sp;
+const wearOn=s=>{const k=gameOn()&&REC.g&&REC.g.doll&&REC.g.doll.on[s];return k&&WEAR[k]?WEAR[k][3]:''};
+function dollSVG(mood='hi',cls=''){const bg=wearOn('bg')||'#ffeef1|<circle cx="24" cy="26" r="7" fill="#ffd9e0"/><circle cx="100" cy="40" r="5" fill="#ffd9e0"/><circle cx="92" cy="14" r="3" fill="#ffd9e0"/>',[c,x]=[bg.slice(0,bg.indexOf('|')),bg.slice(bg.indexOf('|')+1)];
+  return `<svg class="doll ${cls}" viewBox="0 0 120 170" role="img" aria-label="강아지 인형"><rect width="120" height="170" rx="16" fill="${c}"/>${x}<ellipse cx="60" cy="160" rx="40" ry="6" fill="rgba(60,40,40,.13)"/>
+   <g class="dbody" transform="translate(10 18)"><path d="M78 118q20-4 16-20-3-6-8-2 0 10-12 12z" fill="#fff" stroke="#d9cfc6" stroke-width="2"/><path d="M27 84q-9 52 4 56h38q13-4 4-56z" fill="#fff" stroke="#d9cfc6" stroke-width="2"/><ellipse cx="50" cy="118" rx="14" ry="17" fill="#fff6ee"/><path d="M50 101v34" stroke="#e6d5c5" stroke-width="1.4" stroke-dasharray="3 3"/>
+   <ellipse cx="33" cy="139" rx="12" ry="7.5" fill="#fff" stroke="#d9cfc6" stroke-width="2"/><ellipse cx="67" cy="139" rx="12" ry="7.5" fill="#fff" stroke="#d9cfc6" stroke-width="2"/><g fill="#ffc2cb"><circle cx="33" cy="140" r="3"/><circle cx="67" cy="140" r="3"/></g>
+   <path d="M28 92q-13 11-9 25 5 5 10-1zM72 92q13 11 9 25-5 5-10-1z" fill="#fff" stroke="#d9cfc6" stroke-width="2"/>${pup(mood).replace('<svg class="pup "','<svg width="100" height="100" style="overflow:visible"')}${wearOn('hand')}</g></svg>`}
+// a present for a full day's work: what is inside is a surprise
+function openBox(){const d=DOLL();if(d.box<1)return;d.box--;const no=Object.keys(WEAR).filter(k=>!d.own[k]&&WEAR[k][2]<=1500);let t;
+  if(no.length&&Math.random()<.35){const k=no[Math.floor(Math.random()*no.length)];d.own[k]=1;d.on[WEAR[k][0]]=k;t=`🎀 ${WEAR[k][1]} 당첨! 바로 입혀 봤다멍`}else{const n=[50,80,100,150,300][Math.floor(Math.random()*5)];G().x+=n;t=`🦴 토큰 ${n}개가 들어 있었다멍`}
+  saveRec();route();cheer(['🎁 '+t])}
+const SHOW=()=>TBK().chapters.filter(c=>chStar(c).every(Boolean)).map(c=>c.n);
+let DSAY='',DM='hi';
+VIEWS.doll=()=>{if(!gameOn()||!TBK())return goto('game');setTitle(NICK()+' 인형 방','home');const d=DOLL(),w=purse(),have=new Set(SHOW()),say=DSAY||(d.box?'선물 상자가 왔다멍! 얼른 열어 보자멍':'공부한 만큼 예쁘게 꾸며 달라멍');
+  main.innerHTML=`<div class="card hm gcard dst"><div>${dollSVG(DM,'wagd')}</div><div class="dsd"><div class="bub" style="padding:10px 14px">${esc(say)}</div><div class="dpw">🦴 <b>${w}</b><small>쓸 수 있는 토큰</small></div><div class="small muted">친밀도 ${'💗'.repeat(Math.min(5,1+Math.floor(d.love/10)))} ${d.love}</div>
+    <div class="btns" style="margin-top:8px"><button class="btn" id="dpat">✋ 쓰다듬기</button><button class="btn" id="dfeed">🍖 간식 20</button></div>${d.box?`<button class="btn pri" id="dbox" style="width:100%;margin-top:8px">🎁 선물 상자 열기 · ${d.box}개</button>`:''}</div></div>
+  ${Object.entries(SLOT).map(([s,nm])=>`<div class="sec-t">${nm} 꾸미기</div><div class="dgr">${Object.entries(WEAR).filter(([,v])=>v[0]===s).sort((a,b)=>a[1][2]-b[1][2]).map(([k,v])=>{const o=d.own[k],on=d.on[s]===k,pv=s==='bg'?`<svg viewBox="0 0 120 120"><rect width="120" height="120" fill="${v[3].split('|')[0]}"/>${v[3].split('|')[1]}</svg>`:`<svg viewBox="${s==='hand'?'20 50 90 100':s==='neck'?'12 66 76 56':s==='face'?'18 30 64 56':'4 -20 92 64'}">${v[3]}</svg>`;
+     return `<button data-w="${k}" class="${on?'on':''} ${o?'':w>=v[2]?'can':'no'}">${pv}<b>${v[1]}</b><small>${on?'착용 중':o?'입히기':'🦴 '+v[2]}</small></button>`}).join('')}</div>`).join('')}
+  <div class="sec-t">인형 진열장 ${have.size} / 31 · 장의 별 세 개를 모으면 하나씩</div><div class="dsh">${TBK().chapters.map(c=>`<div class="${have.has(c.n)?'on':''}" title="${esc(c.title)}">${have.has(c.n)?pup('joy').replace('#8fd6c0',`hsl(${c.n*47%360} 60% 70%)`):'<span>🎁</span>'}<small>${c.n}장</small></div>`).join('')}</div>
+  <div class="sec-t">나에게 주는 진짜 선물</div><div class="card hm small"><div class="muted" style="margin-bottom:6px">토큰을 모아 실제 선물과 바꿈. 이름과 값은 마음대로 정할 수 있음</div>${d.wish.map((x,i)=>`<div class="ptk"><span>🎁</span><div><b>${esc(x[0])}</b><small>🦴 ${x[1]}${w<x[1]?` · ${x[1]-w}개 더`:''}</small>${bar(Math.min(w,x[1]),x[1],'#f29db0')}</div><button class="btn ${w>=x[1]?'pri':''}" data-wy="${i}" ${w>=x[1]?'':'disabled'}>바꾸기</button><button class="btn" data-wx="${i}" aria-label="지우기">✕</button></div>`).join('')}
+   <div class="row" style="margin-top:10px"><input id="wn" class="gsel" placeholder="예: 카페에서 케이크 먹기" maxlength="40"><input id="wc" class="gsel" inputmode="numeric" placeholder="토큰" style="flex:0 0 76px"><button class="btn pri" id="wa">추가</button></div>
+   ${d.got.length?`<div class="muted" style="margin-top:12px">받은 선물 ${d.got.length}개</div>${d.got.slice(-5).reverse().map(x=>`<div style="padding:3px 0">✅ ${md(x[0])} · ${esc(x[1])}</div>`).join('')}`:''}</div>
+  <div class="card hm small"><b>토큰이 모이는 길</b><div class="muted" style="margin-top:4px">하루 학습량을 다 하면 선물 상자 1개. 문제, 읽기, 미션, 보스전으로도 모임. 토큰을 써도 레벨은 내려가지 않음</div></div>`;
+  main.querySelectorAll('.dgr svg:not([viewBox="0 0 120 120"])').forEach(v=>{const b=v.getBBox();v.setAttribute('viewBox',[b.x-4,b.y-4,b.width+8,b.height+8].join(' '))});
+  const re=(t,m)=>{DSAY=t;DM=m||'joy';const y=scrollY;route();scrollTo(0,y)};
+  dpat.onclick=()=>{const k='pat'+today();d.pat=d.pat&&d.pat[0]===k?[k,d.pat[1]+1]:[k,1];if(d.pat[1]<=5)d.love++;saveRec();re(['기분 좋다멍~','꼬리가 멈추지 않는다멍','한 번 더! 한 번 더다멍','오늘도 수고했다멍'][d.pat[1]%4])};
+  dfeed.onclick=()=>{if(purse()<20)return re('토큰이 모자라다멍. 문제 두 개만 풀고 오자멍','sad');d.sp+=20;d.love+=2;saveRec();re(['냠냠! 공부한 뒤의 간식이 최고다멍','맛있다멍! 힘이 난다멍'][d.love%2])};
+  $('#dbox')?.addEventListener('click',()=>{DSAY='';DM='joy';openBox()});
+  main.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const k=b.dataset.w,v=WEAR[k];if(d.own[k]){d.on[v[0]]===k?delete d.on[v[0]]:d.on[v[0]]=k;saveRec();return re(d.on[v[0]]?'어때? 잘 어울리나멍':'가볍고 편하다멍')}
+    if(purse()<v[2])return re(`${v[2]-purse()}개만 더 모으면 된다멍`,'hi');if(!confirm(`${v[1]}을(를) 토큰 ${v[2]}개로 살까?`))return;d.sp+=v[2];d.own[k]=1;d.on[v[0]]=k;saveRec();re(`${v[1]}! 정말 마음에 든다멍`)});
+  main.querySelectorAll('[data-wy]').forEach(b=>b.onclick=()=>{const x=d.wish[+b.dataset.wy];if(purse()<x[1]||!confirm(`'${x[0]}' 선물을 토큰 ${x[1]}개와 바꿀까?`))return;d.sp+=x[1];d.got.push([today(),x[0]]);saveRec();re('축하한다멍! 꼭 누리고 오자멍');cheer([`🎁 ${x[0]}`])});
+  main.querySelectorAll('[data-wx]').forEach(b=>b.onclick=()=>{const x=d.wish[+b.dataset.wx];if(confirm(`'${x[0]}'을(를) 목록에서 지울까?`)){d.wish.splice(+b.dataset.wx,1);saveRec();re('목록을 고쳤다멍','hi')}});
+  wa.onclick=()=>{const t=wn.value.trim(),c=Math.round(+wc.value);if(!t||!(c>0))return toast('선물 이름과 토큰 수를 적을 것');d.wish.push([t,c]);saveRec();re('좋은 목표다멍! 같이 모아 보자멍')}};
 
 /* ================= textbook (교과서) ================= */
 const TBK=()=>D.textbook;
@@ -949,7 +1102,7 @@ VIEWS.tbch=n=>{const c=TBK().chapters.find(x=>x.n===+n);if(!c)return goto('textb
 
 let TBZ=1;
 VIEWS.tb=p=>{p=+p;const T=TBK();const pg=T&&T.pages[p];if(!pg)return goto('textbook');const c=tbChapter(p);
-  setTitle(`p.${p} · ${c.n}장 ${c.title}`,'textbook');REC.tbr[p]=1;REC.tbLast=p;saveRec();gamePage(p);
+  setTitle(`p.${p} · ${c.n}장 ${c.title}`,'textbook');REC.tbr[p]=1;REC.tbLast=p;saveRec();gamePage(p);planPage(p);
   const show=REC.tbHi!==0;const f=(D.figs||{})[pg.img]||{};
   const mCls=pg.marks.map(m=>{const r=m.g.flatMap(g=>g.refs),B=r.some(x=>x[0]==='B'),M=r.some(x=>x[0]==='M');return B&&M?'bm':B?'b':'m'}),paint={};
   {const A=[];pg.marks.forEach((m,k)=>(m.l||[]).forEach((b,i)=>A.push({k,i,b})));
@@ -1334,7 +1487,7 @@ function ezView(n,kind,page){const T=TBK();page=+page||0;const h=T&&(T[kind]||{}
   main.querySelectorAll('[data-ezj]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.ezj)?.scrollIntoView({behavior:'smooth',block:'start'})});
   main.querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>goto('tb/'+b.dataset.tb));
   $('#oth')?.addEventListener('click',()=>goto((very?'tbeasy/':'tbveasy/')+c.n+(pv&&ezHas(other,pv)?'/'+pv:'')));
-  ttsWire($('#ezroot'),recOf(kind,c.n),`${c.n}장 ${nmz}${pv?' · p.'+pv:''}`);relEz($('#ezroot'),c.n,kind,pv);
+  ttsWire($('#ezroot'),recOf(kind,c.n),`${c.n}장 ${nmz}${pv?' · p.'+pv:''}`);relEz($('#ezroot'),c.n,kind,pv);if(!pv)planGuide(c.n);
   main.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>goto('tbch/'+b.dataset.ch))}
 VIEWS.tbeasy=(n,p)=>ezView(n,'easy',p);
 VIEWS.tbveasy=(n,p)=>ezView(n,'veasy',p);
