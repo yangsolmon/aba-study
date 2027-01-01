@@ -308,6 +308,11 @@ a.tbl{color:var(--acc);font-weight:700;text-decoration:none;border-bottom:1px do
 .ttsbar{position:sticky;top:calc(env(safe-area-inset-top) + 56px);z-index:5;display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;margin:0 0 12px}.ttsbar .btn{min-height:38px;padding:6px 12px}.ttsbar select{font:inherit;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .tbrd{position:absolute;pointer-events:none;margin:0;border-radius:4px;z-index:3}.tbrd i{position:absolute;border-radius:4px}.tbrd.tts-on,.tbrd.tts-on i{background:rgba(255,150,0,.13);box-shadow:0 0 0 2px rgba(235,120,0,.55)}
 .ez .tts-on{background:var(--amberbg);border-radius:6px;box-shadow:0 0 0 4px var(--amberbg)}
+@media (max-width:700px){.ez table{min-width:0!important;font-size:inherit;line-height:1.45;margin:0}.ez .ez-wrap{font-size:14px;margin:8px -12px;overflow-x:visible}.ez th,.ez td{padding:4px 5px;word-break:keep-all;overflow-wrap:break-word}.ez td .ez-ex,.ez th .ez-ex,.ez .ez-grid .ez-ex{font-size:.94em}.ez .brk th,.ez .brk td{overflow-wrap:anywhere;padding:3px 2px}.ez details .ez-wrap{margin:8px -8px}
+main>.ttsbar{position:static}.ttson main>.ttsbar{position:sticky;flex-wrap:nowrap;gap:4px;padding:5px}.ttson main>.ttsbar .btn{padding:4px 7px;min-height:36px;font-size:.8rem;white-space:nowrap}.ttson main>.ttsbar .small,.ttson main>.ttsbar #ttsv{display:none}.ttson main>.tbbar{position:static}}
+.ez .ez-fh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 4px;font-size:12px;color:var(--muted);height:30px}.ez .ez-fh+.ez-grid{margin-top:0}.ez .ez-fh button{border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--acc);font:700 12px inherit;font-family:inherit;padding:5px 12px;cursor:pointer}
+.ez table.ez-pt{margin-bottom:14px}.ez table.ez-pt:last-child{margin-bottom:0}.ez .ez-rep th::before{content:attr(data-h)}
+#fitv{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:hidden}#fitv .fx{position:absolute;right:6px;top:calc(env(safe-area-inset-top) + 4px);z-index:2;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font:700 14px inherit;font-family:inherit;padding:7px 14px;cursor:pointer}#fitv .fs{position:absolute;left:4px;transform-origin:0 0}#fitv .fs .ez-wrap{margin:0;overflow:visible}#fitv .ez table{min-width:0!important;font-size:12px;margin:0;line-height:1.35}#fitv .ez th,#fitv .ez td{padding:3px 4px;word-break:keep-all;overflow-wrap:break-word}#fitv .ez-ex{font-size:.94em}#fitv .ez-grid{font-size:12px;line-height:1.45}
 .ez .ez-gl{font-size:.76em;color:var(--muted);font-weight:400;margin:0 1px}
 .ez.vz{font-size:1.02rem;line-height:1.85}
 .gls{margin:12px 0 0}.gls summary{cursor:pointer;font-weight:700}.gls dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.9rem}.gls dt{font-weight:700;color:var(--acc);white-space:nowrap}.gls dd{margin:0;color:var(--sub)}@media (max-width:520px){.gls dl{grid-template-columns:1fr}.gls dd{margin:0 0 6px}}
@@ -2903,7 +2908,7 @@ function ttsNext(){clearTimeout(TTS.tm);if(!TTS.on)return;if(TTS.i>=TTS.q.length
   u.onend=()=>{if(!TTS.on||TTS.paused)return;const g=gap();TTS.i++;clearTimeout(TTS.tm);TTS.tm=setTimeout(()=>{if(TTS.on&&!TTS.paused&&!speechSynthesis.speaking)ttsNext()},g)};u.onerror=e=>{if(e.error==='interrupted'||e.error==='canceled')return;TTS.i++;ttsNext()};
   ttsMark();speechSynthesis.speak(u)}
 function ttsHush(){AUD.run++;AUD.a&&AUD.a.pause();clearTimeout(TTS.tm);if('speechSynthesis' in window)speechSynthesis.cancel()}
-function ttsFloat(){const b=$('#tbrb');if(!b||!b.firstElementChild)return;const y=TTS.on&&TTS.off;if(y)b.style.height=b.offsetHeight+'px';else b.style.height='';b.firstElementChild.classList.toggle('flt',!!y)}
+function ttsFloat(){document.body.classList.toggle('ttson',!!TTS.on);const b=$('#tbrb');if(!b||!b.firstElementChild)return;const y=TTS.on&&TTS.off;if(y)b.style.height=b.offsetHeight+'px';else b.style.height='';b.firstElementChild.classList.toggle('flt',!!y)}
 function ttsEnd(){const f=TTS.onEnd;ttsStop();f&&f()}
 function ttsStop(){ttsHush();window.__bodyAuto=0;TTS.on=false;TTS.paused=false;AUD.on=false;AUD.part=-1;audMedia(false);document.querySelectorAll('.tts-on').forEach(x=>x.classList.remove('tts-on'));const b=$('#ttsp');if(b)b.textContent='▶ 듣기';ttsFloat()}
 const recOf=(kind,n)=>((((TBK()||{}).aud||{})[kind]||{})[n]||null);
@@ -2947,6 +2952,43 @@ async function bodyWire(p,c){const auto=window.__bodyAuto===p;window.__bodyAuto=
   // scrolled away while listening: the controls come along at the bottom of the screen
   new IntersectionObserver(e=>{TTS.off=!e[e.length-1].isIntersecting;ttsFloat()},{rootMargin:'-100px 0px 0px'}).observe(bar);
   ttsWire(root,rec,`${c.n}장 ${c.title} · p.${p}`);TTS.onEnd=more;const nx=recOf('body',p+1);TTS.nextId=nx?nx[0].id:null;if(auto)TTS.startAt(0)}
+// phones: every table and side-by-side box of a guide is made to fit one screen (width always; height by smaller type, down to 11px; what is still too tall is cut into screenfuls, with a button that shows it whole)
+const EZFIT={w:0,h:0};
+function fitRoom(){const d=document.createElement('div');d.style.cssText='position:fixed;top:0;height:100svh;width:1px;visibility:hidden';document.body.append(d);const h=d.offsetHeight||innerHeight;d.remove();
+  const nav=document.querySelector('nav.tabs'),hd=document.querySelector('header');return h-(nav?nav.offsetHeight:60)-(hd?hd.offsetHeight:58)-60}   // 60 = the listening controls while they follow along
+function fitUndo(root){root.querySelectorAll('.ez-fh').forEach(x=>x.remove());root.querySelectorAll('.ez-wrap').forEach(w=>{const T=[...w.querySelectorAll('table')];if(!T.length)return;
+    T.slice(1).forEach(t=>{t.querySelectorAll('tr:not(.ez-rep)').forEach(r=>T[0].tBodies[0].append(r));t.remove()});T[0].classList.remove('ez-pt');
+    [...T[0].rows[0].cells].forEach(c=>{if(c.dataset.w0!==undefined){c.style.width=c.dataset.w0;delete c.dataset.w0}});w.style.fontSize='';w.classList.remove('brk');delete w.dataset.fit});
+  root.querySelectorAll('.ez-grid').forEach(g=>{g.style.fontSize=g.style.gridTemplateColumns='';delete g.dataset.fit})}
+function fitHead(el,txt){const d=document.createElement('div');d.className='ez-fh';d.innerHTML=`<span>${txt}</span><button type="button">⛶ 한 화면에 전체 보기</button>`;d.lastChild.onclick=e=>{e.stopPropagation();fitView(el)};return d}
+function fitAll(root){if(!root||!root.isConnected||innerWidth>700)return;const H=fitRoom();if(H<260){root.querySelectorAll('.ez-wrap').forEach(w=>{if(w.offsetWidth)w.classList.toggle('brk',w.scrollWidth>w.clientWidth+1)});return}   // phone on its side: width only
+  root.querySelectorAll('.ez-wrap').forEach(w=>{if(w.dataset.fit||!w.offsetHeight)return;w.dataset.fit=1;const t=w.querySelector('table');if(!t||!t.tBodies[0])return;
+    const over=()=>t.offsetWidth>w.clientWidth+1;let f=14;for(;f>11&&(over()||t.offsetHeight>H);)w.style.fontSize=(f-=.5)+'px';
+    if(over()){w.classList.add('brk');for(f=13;f>11&&t.offsetHeight>H;)f-=.5;w.style.fontSize=f+'px'}
+    if(t.offsetHeight<=H||t.querySelector('[rowspan]'))return;
+    // too long even so: screenfuls at an easy size, each with the headings on top
+    const L=H-34,R=[...t.rows],hd=R[0];for(f=13;f>11;f-=.5){w.style.fontSize=f+'px';if(!over()&&hd.offsetHeight+Math.max(...R.slice(1).map(r=>r.offsetHeight))<=L)break}w.style.fontSize=f+'px';
+    const W=[...hd.cells].map(c=>c.offsetWidth/t.offsetWidth*100),hh=hd.offsetHeight,hs=R.map(r=>r.offsetHeight);
+    const cut=g=>{const P=[[]];let y=0;R.slice(1).forEach((r,i)=>{const h=hs[i+1];if(P[P.length-1].length&&y+h>g){P.push([]);y=0}P[P.length-1].push(r);y+=h});return P};
+    let P=cut(L-hh);for(let g=L-hh-8,q;g>60&&(q=cut(g)).length===P.length;g-=8)P=q;   // as few pieces as possible, of even height
+    [...hd.cells].forEach((c,i)=>{c.dataset.w0=c.style.width;c.style.width=W[i]+'%'});let last=t;t.classList.add('ez-pt');
+    P.forEach((rows,i)=>{if(!i)return;const u=t.cloneNode(false),b=document.createElement('tbody'),h=document.createElement('tr');h.className='ez-rep';h.setAttribute('aria-hidden','true');
+      [...hd.cells].forEach((c,j)=>{const x=document.createElement('th');x.dataset.h=c.textContent.trim();x.style.width=W[j]+'%';h.append(x)});b.append(h,...rows);u.append(b);last.after(u);last=u});
+    w.prepend(fitHead(w,P.length>1?`${R.length-1}줄 표 · ${P.length}화면으로 나눔`:`${R.length-1}줄 표`))});
+  root.querySelectorAll('.ez-grid').forEach(g=>{if(g.dataset.fit||!g.offsetHeight)return;g.dataset.fit=1;if(g.offsetHeight<=H)return;const z=parseFloat(getComputedStyle(g).fontSize);
+    for(let f=z;f>=11;f-=.5)for(const c of ['1fr','1fr 1fr']){g.style.fontSize=f+'px';g.style.gridTemplateColumns=c;if(g.offsetHeight<=H&&g.scrollWidth<=g.clientWidth+1)return}
+    g.style.fontSize='13px';g.style.gridTemplateColumns='1fr';g.before(fitHead(g,'비교 상자'))})}
+// the whole thing on one screen: laid out at the width whose height just fills the screen, then scaled down (two fingers enlarge it)
+function fitView(el){document.getElementById('fitv')?.remove();const v=document.createElement('div');v.id='fitv';v.setAttribute('role','dialog');v.setAttribute('aria-label','한 화면에 전체 보기');const c=el.cloneNode(true),box=document.createElement('div');
+  if(c.matches('.ez-wrap')){const hold=document.createElement('div');hold.append(c);fitUndo(hold)}else{c.style.cssText=''}
+  box.className='ez fs';box.append(c);v.innerHTML='<button class="fx" type="button">✕ 닫기</button>';v.append(box);document.body.append(v);
+  const lay=()=>{const top=44,W=v.clientWidth-8,H=v.clientHeight-top-6;let lo=.2,hi=1.25;for(let i=0;i<14;i++){const s=(lo+hi)/2;box.style.width=W/s+'px';if(c.matches('.ez-grid'))c.style.gridTemplateColumns=`repeat(${W/s>430?Math.min(c.children.length,W/s>800?4:2):1},1fr)`;box.offsetHeight*s<=H&&box.scrollWidth<=W/s+1?lo=s:hi=s}
+    box.style.width=W/lo+'px';if(c.matches('.ez-grid'))c.style.gridTemplateColumns=`repeat(${W/lo>430?Math.min(c.children.length,W/lo>800?4:2):1},1fr)`;box.style.top=top+'px';box.style.transform=`scale(${lo})`;v.dataset.s=lo.toFixed(3)};lay();
+  const end=()=>{v.remove();removeEventListener('resize',lay);removeEventListener('hashchange',end);removeEventListener('keydown',key)},key=e=>{if(e.key==='Escape')end()};
+  addEventListener('resize',lay);addEventListener('hashchange',end);addEventListener('keydown',key);v.querySelector('.fx').onclick=end;v.querySelector('.fx').focus({preventScroll:true})}
+function fitWire(root){if(!root)return;const go=()=>{EZFIT.w=innerWidth;EZFIT.h=innerHeight;fitUndo(root);fitAll(root)};go();document.fonts?.ready.then(()=>{if(root.isConnected)go()});
+  root.addEventListener('toggle',()=>fitAll(root),true);
+  const rs=()=>{if(!root.isConnected)return removeEventListener('resize',rs);if(innerWidth===EZFIT.w&&Math.abs(innerHeight-EZFIT.h)<140)return;clearTimeout(EZFIT.t);EZFIT.t=setTimeout(go,150)};addEventListener('resize',rs)}
 // pgmap: for every top-level piece of a guide, the textbook pages it explains (made by pagemap.py); -1 = section title, 0 = whole chapter
 const ezHas=(kind,p)=>{const T=TBK(),c=tbChapter(p),M=c&&((T.pgmap||{})[kind]||{})[c.n];return !!M&&M.some(x=>Array.isArray(x)&&x.includes(p))};
 const ezStep=(kind,p,d)=>{for(let q=p+d;q>=22&&q<=771;q+=d)if(TBK().pages[q]&&ezHas(kind,q))return q;return 0};
@@ -2963,7 +3005,7 @@ function ezView(n,kind,page){const T=TBK();page=+page||0;const h=T&&(T[kind]||{}
   main.querySelectorAll('[data-ezj]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.ezj)?.scrollIntoView({behavior:'smooth',block:'start'})});
   main.querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>goto('tb/'+b.dataset.tb));
   $('#oth')?.addEventListener('click',()=>goto((very?'tbeasy/':'tbveasy/')+c.n+(pv&&ezHas(other,pv)?'/'+pv:'')));
-  ttsWire($('#ezroot'),recOf(kind,c.n),`${c.n}장 ${nmz}${pv?' · p.'+pv:''}`);relEz($('#ezroot'),c.n,kind,pv);if(!pv)planGuide(c.n);
+  ttsWire($('#ezroot'),recOf(kind,c.n),`${c.n}장 ${nmz}${pv?' · p.'+pv:''}`);relEz($('#ezroot'),c.n,kind,pv);fitWire($('#ezroot'));if(!pv)planGuide(c.n);
   main.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>goto('tbch/'+b.dataset.ch))}
 VIEWS.tbeasy=(n,p)=>ezView(n,'easy',p);
 VIEWS.tbveasy=(n,p)=>ezView(n,'veasy',p);
