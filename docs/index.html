@@ -387,6 +387,7 @@ function idb(){return new Promise((ok,no)=>{const r=indexedDB.open('aba-study',1
 async function idbGet(){try{const db=await idb();return await new Promise(ok=>{const t=db.transaction('k').objectStore('k').get('key');t.onsuccess=()=>ok(t.result);t.onerror=()=>ok(null)})}catch(e){return null}}
 async function idbPut(v){try{const db=await idb();db.transaction('k','readwrite').objectStore('k').put(v,'key')}catch(e){}}
 async function idbDel(){try{const db=await idb();db.transaction('k','readwrite').objectStore('k').delete('key')}catch(e){}}
+const RLK=1;   // raise by one to make every device ask for the app password again
 let VAULT=null;
 async function loadVault(){if(!VAULT)VAULT=await (await fetch('core.json',{cache:'no-cache'})).json();VTAG=VAULT.salt.replace(/[^A-Za-z0-9]/g,'').slice(0,10);return VAULT}
 async function unlockWith(key){const v=await loadVault();D=await openCore(key,v);KEY=key;start()}
@@ -394,15 +395,15 @@ lf.onsubmit=async e=>{e.preventDefault();lockmsg.style.color='var(--muted)';lock
   try{const v=await loadVault();const key=await deriveKey(pw.value,v);
     try{D=await openCore(key,v)}catch(err){throw new Error('bad')}
     KEY=key;pw.value='';
-    if(rem.checked)await idbPut({key,salt:v.salt,exp:Date.now()+30*864e5});else await idbDel();
+    if(rem.checked)await idbPut({key,salt:v.salt,exp:Date.now()+30*864e5,rl:RLK});else await idbDel();
     start();
   }catch(err){lockmsg.style.color='';lockmsg.textContent=err.message==='bad'?'비밀번호가 맞지 않습니다.':'열 수 없습니다: '+err.message}
   go.disabled=false};
 (async()=>{if(PLAIN){D=JSON.parse(await gunzip(new Uint8Array(await (await fetch('/plain/core')).arrayBuffer())));start();return}
- try{const s=await idbGet();if(s&&s.exp>Date.now()){const v=await loadVault();if(s.salt===v.salt){lockmsg.style.color='var(--muted)';lockmsg.textContent='여는 중…';await unlockWith(s.key);return}}if(s)await idbDel()}catch(e){lockmsg.textContent=''}})();
+ try{const s=await idbGet();if(s&&s.rl===RLK&&s.exp>Date.now()){const v=await loadVault();if(s.salt===v.salt){lockmsg.style.color='var(--muted)';lockmsg.textContent='여는 중…';await unlockWith(s.key);return}}if(s)await idbDel()}catch(e){lockmsg.textContent=''}})();
 function lockNow(forget){if(forget)idbDel();location.hash='';location.reload()}
 let hiddenAt=0;
-document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(D&&hiddenAt&&Date.now()-hiddenAt>20*60e3)idbGet().then(s=>{if(!s)lockNow()})});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(D&&hiddenAt&&Date.now()-hiddenAt>20*60e3)idbGet().then(s=>{if(!s||s.rl!==RLK)lockNow()})});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ================= records (this device only, ids only) ================= */
