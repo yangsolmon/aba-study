@@ -787,7 +787,7 @@ function choose(L){const S=SESSION;if(!S||S.done)return;const it=item(S.refs[S.i
     setTimeout(()=>main.querySelector('.verdict')?.scrollIntoView({behavior:'smooth',block:'center'}),60)}
   else{S.answers[S.i]=L;saveLast();route()}}
 function submit(){const S=SESSION;const left=S.refs.length-Object.keys(S.answers).length;if(left&&!confirm(`아직 ${left}문항에 답하지 않았습니다. 채점할까요?`))return;
-  S.done=true;S.refs.forEach((r,k)=>{if(S.answers[k]!=null)mark(r,S.answers[k]===letterOf(item(r).q.answer))});if(S.refs.length>=80&&Object.keys(S.answers).length>=S.refs.length/2){REC.mk.push([today(),Math.round(100*S.refs.filter((r,k)=>S.answers[k]===letterOf(item(r).q.answer)).length/S.refs.length)]);planTick()}REC.last=null;saveRec();S.review=null;route()}
+  S.done=true;S.refs.forEach((r,k)=>{if(S.answers[k]!=null)mark(r,S.answers[k]===letterOf(item(r).q.answer))});if(S.refs.length>=80&&Object.keys(S.answers).length>=S.refs.length/2){REC.mk.push([today(),Math.round(100*S.refs.filter((r,k)=>S.answers[k]===letterOf(item(r).q.answer)).length/S.refs.length)]);planTick()}noYay(false);heldOut();REC.last=null;saveRec();S.review=null;route()}
 /* keyboard and swipe */
 document.addEventListener('keydown',e=>{if(D&&location.hash.startsWith('#tb/')&&e.target.tagName!=='INPUT'){if(e.key==='ArrowRight')tbStep(1);if(e.key==='ArrowLeft')tbStep(-1);return}
   if(!D||!location.hash.startsWith('#quiz')||e.target.tagName==='INPUT')return;
@@ -1469,8 +1469,11 @@ function earn(n,note){if(!gameOn())return;const g=G(),l0=lvOf(g.x),msg=[],n0=n;g
   const M=missions();for(const k of M)if(!g.d.paid[k]&&g.d[k]>=MIS[k][1]){g.d.paid[k]=1;g.x+=30;g.d.tok+=30;n+=30;msg.push(`미션 완료 · ${MIS[k][0]} +30`)}
   if(!g.d.paid.all&&M.every(k=>g.d.paid[k])){g.d.paid.all=1;g.x+=60;g.d.tok+=60;n+=60;msg.push('오늘의 미션을 모두 끝냄 +60')}
   for(const k in BADGE)if(!g.bd[k]&&BADGE[k][3](g)){g.bd[k]=Date.now();msg.push(`${BADGE[k][2]} 배지 · ${BADGE[k][0]}`)}
-  const l=lvOf(g.x);if(l>l0)msg.push(`레벨 ${l} · ${rankOf(l)[1]}`);wkAdd(n0,n-n0,note);saveRec();pop(n,note);if(msg.length){cheer(msg);confetti();snd('win')}}
-function cheer(msg){let e=$('#gcheer');if(!e){e=document.createElement('div');e.id='gcheer';document.body.append(e);e.onclick=()=>e.remove()}
+  const l=lvOf(g.x);if(l>l0)msg.push(`레벨 ${l} · ${rankOf(l)[1]}`);wkAdd(n0,n-n0,note);saveRec();if(NOYAY){if(msg.length){HELD.push(...msg);HBIG=1}return}pop(n,note);if(msg.length||HELD.length){if(msg.length)HBIG=1;HELD.push(...msg);heldOut()}}
+// nothing is celebrated right after a wrong answer: a badge, level or bundle reached then is kept and shown with the next right one
+let NOYAY=false,HELD=[],HBIG=0;
+const noYay=v=>{NOYAY=v;if(v)setTimeout(()=>NOYAY=false,0)},heldOut=()=>{const m=HELD,b=HBIG;HELD=[];HBIG=0;if(!m.length)return;cheer(m);if(b){confetti();snd('win')}};
+function cheer(msg){if(NOYAY){HELD.push(...msg);return}let e=$('#gcheer');if(!e){e=document.createElement('div');e.id='gcheer';document.body.append(e);e.onclick=()=>e.remove()}
   for(const m of msg)e.insertAdjacentHTML('beforeend',`<div>${esc(tail(m))}</div>`);while(e.children.length>4)e.firstChild.remove();clearTimeout(e.__t);e.__t=setTimeout(()=>e.remove(),4200)}
 /* --- feedback: a soft sound, a burst of confetti, a cheering character --- */
 let AC=null;function snd(k){if(REC.mute)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t=AC.currentTime,N=k==='win'?[523,659,784,1047]:k==='ok'?[660,990]:[300,250];N.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),a=t+i*(k==='win'?.11:.08);o.type=k==='no'?'sine':'triangle';o.frequency.value=f;g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(k==='no'?.05:.07,a+.015);g.gain.exponentialRampToValueAtTime(.0005,a+.24);o.connect(g).connect(AC.destination);o.start(a);o.stop(a+.26)})}catch(e){}}
@@ -1482,7 +1485,7 @@ const weekOf=()=>addD(today(),-new Date(dt(today())).getDay()),sumA=(a,n=7)=>a.s
 function wkx(){const w=weekOf(),o=REC.wx;if(o&&o.w===w)return o;return REC.wx={w,d:Array(7).fill(0),p:o&&o.w===addD(w,-7)?o.d:Array(7).fill(0)}}
 function wkAdd(n,bonus,note){const d=G().d;if(note==='게임'){n=Math.max(0,Math.min(n,60-(d.gp||0)));d.gp=(d.gp||0)+n}wkx().d[gapD(weekOf(),today())]+=n+bonus}   // games count for at most 60 a day, so studying decides the week
 const PRZ=['참 잘했다','바로 그거다','눈부시다','척척박사다','머리에 쏙'];
-const combo=ok=>{snd(ok?'ok':'no');if(ok&&(COMBO+1)%5===0){yay(`${COMBO+1}연속! ${PRZ[Math.floor(Math.random()*PRZ.length)]}`);confetti(14)}COMBO=ok?COMBO+1:0;const g=G();if(COMBO>g.best)g.best=COMBO;return COMBO>=10?5:COMBO>=5?3:COMBO>=3?1:0};
+const combo=ok=>{noYay(!ok);snd(ok?'ok':'no');if(ok&&(COMBO+1)%5===0){yay(`${COMBO+1}연속! ${PRZ[Math.floor(Math.random()*PRZ.length)]}`);confetti(14)}COMBO=ok?COMBO+1:0;const g=G();if(COMBO>g.best)g.best=COMBO;return COMBO>=10?5:COMBO>=5?3:COMBO>=3?1:0};
 // every answered question: a right one earns more; the same question pays in full once a day
 function gameMark(ref,ok,was){if(!gameOn())return;const g=G(),d=g.d,again=d.seen[ref];d.q++;if(ok)d.ok++;if(ok&&was&&was.l===0)d.redo++;d.seen[ref]=1;
   const b=combo(ok);const lucky=ok&&!again&&Math.random()<1/12?15:0;if(lucky){confetti(12);cheer(['✨ 깜짝 간식 발견! +15'])}earn(lucky+(again?1:(ok?10:3)+b),lucky?'깜짝 간식':COMBO>=3?COMBO+'연속':'')}
@@ -1524,7 +1527,7 @@ VIEWS.game=()=>{setTitle('게임방','home');const T=TBK(),g=G();
 function gWords(n,max=60){const T=TBK(),c=T.chapters.find(x=>x.n===n),W=new Map(),D_=new Set();for(let p=c.start;p<=c.end;p++)for(const i of (T.glossCore||{})[p]||[]){const g=(T.gloss[p]||[])[i];if(!g)continue;
     const t=g[0].trim(),b=t.replace(/\(.*?\)/g,'').trim(),d=g[1].trim();if(b==='핵심 용어'||W.has(b)||D_.has(d)||d.length>max||t.length>34||d.includes(b))continue;W.set(b,[t,d,p]);D_.add(d)}return [...W.values()]}
 function gClock(sec,onTick,onEnd){const end=Date.now()+sec*1000,el=$('#gtime'),id=setInterval(()=>{if(!el.isConnected)return clearInterval(id);const s=Math.max(0,(end-Date.now())/1000);onTick(s);if(!s){clearInterval(id);onEnd()}},100);return ()=>clearInterval(id)}
-function gEnd(title,lines,tok,again,best,mood){const g=G();g.d.game++;saveRec();earn(tok,'게임');if(mood!=='sad'){confetti(best?34:18);snd('win')}
+function gEnd(title,lines,tok,again,best,mood){const g=G();g.d.game++;saveRec();if(mood==='sad')noYay(true);earn(tok,'게임');if(mood!=='sad'){confetti(best?34:18);snd('win')}
   main.innerHTML=`<div class="card" style="text-align:center;padding:28px 18px">${pup(mood||'joy','big')}<div style="font-size:1.6rem">${best?'🏆':mood==='sad'?'💪':'🎉'}</div><h3 style="font-size:1.25rem">${title}</h3>${best?'<div class="pill" style="background:var(--accbg);color:var(--acc)">새 기록</div>':''}<div style="margin:10px 0 16px;line-height:1.8">${lines.join('<br>')}<br><b>🦴 +${tok}</b></div><div class="btns" style="justify-content:center"><button class="btn pri" id="ga">한 판 더</button><button class="btn" id="gb">게임방으로</button></div></div><div id="grev"></div>`;
   ga.onclick=again;gb.onclick=()=>goto('game')}
 const gReview=L=>{if(L.length)grev.innerHTML=`<div class="sec-t">다시 볼 것 ${L.length}</div><div class="list">${L.map(([a,b,p])=>row('!',a,b+(p?` · p.${p}`:''),p?`data-go="tb/${p}"`:'disabled')).join('')}</div>`;grev.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goto(b.dataset.go))};
@@ -1539,7 +1542,7 @@ VIEWS.gmatch=()=>{const n=GCH||gCh();setTitle(`${n}장 용어 짝 맞추기`,'ho
 // shared 60-second round: next() gives {q,opts:[[label,ok]],why}
 function gRush(key,name,next,onAns){let sc=0,ht=3,cb=0,mx=0,n=0,ok=0,busy=false,left=60;const miss=[];
   main.innerHTML=`<div class="ghd"><span>⏱ <b id="gtime">60</b></span><span id="ghp">❤️❤️❤️</span><span><b id="gsc">0</b>점</span></div><div class="prog"><i id="gbar" style="width:100%"></i></div><div class="card" id="gq"></div>`;
-  const over=()=>{if(busy==='end')return;busy='end';stop();const g=G(),best=sc>(g.hi[key]||0);if(best)g.hi[key]=sc;gEnd(ht?'시간 끝':'하트를 다 씀',[`${sc}점 · ${n}문항 중 ${ok}개 정답 · 최고 ${mx}연속`],Math.min(60,5+ok*2+mx),route,best);gReview(miss.slice(0,8))};
+  const over=()=>{if(busy==='end')return;busy='end';stop();const g=G(),best=sc>(g.hi[key]||0);if(best)g.hi[key]=sc;gEnd(ht?'시간 끝':'하트를 다 씀',[`${sc}점 · ${n}문항 중 ${ok}개 정답 · 최고 ${mx}연속`],Math.min(60,5+ok*2+mx),route,best,ht&&ok*2>=n&&ok?'joy':'sad');gReview(miss.slice(0,8))};
   const stop=gClock(60,s=>{left=s;gtime.textContent=Math.ceil(s);gbar.style.width=s/60*100+'%'},over);
   const show=()=>{const x=next();if(!x)return over();busy=false;gq.innerHTML=`<div class="stem">${x.q}</div><div class="${x.opts.length===2?'oxbtn':'gop'}">${x.opts.map(([l],i)=>`<button data-k="${i}">${l}</button>`).join('')}</div>`;
     gq.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(busy)return;busy=true;n++;const r=x.opts[+b.dataset.k][1];b.classList.add(r?'ok':'no');if(!r)gq.querySelectorAll('[data-k]').forEach((y,i)=>x.opts[i][1]&&y.classList.add('ok'));
