@@ -2869,7 +2869,7 @@ const AUD={a:null,part:-1,url:new Map(),run:0,on:false};
 const h53=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
   a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return ((2097151&b)*4294967296+(a>>>0)).toString(16)};
 // same paragraph units and keys as blocks() in the recorder
-const BLK='h1,h2,h3,h4,p,li,tr,summary,div.ez-key,div.ez-tip,div.ez-box,div.ez-formula,div.ez-card,div.mn-stop';
+const BLK='h1,h2,h3,h4,p,li,tr,summary,div.ez-key,div.ez-tip,div.ez-box,div.ez-formula,div.ez-card,div.mn-stop,div.ez-ex';
 function ttsBlocks(root){const out=[],raw=n=>n.nodeType===3?n.data:n.nodeType!==1||n.matches('.ez-pg,.ez-no')?'':[...n.childNodes].map(raw).join('');
   const go=n=>{if(n.matches('.ez-toc,.ez-sub,.rel,.dia'))return;if(!n.matches(BLK)){[...n.children].forEach(go);return}
     let own='';const inner=[];for(const x of n.childNodes){if(x.nodeType===1&&(x.matches(BLK)||x.querySelector(BLK)))inner.push(x);else own+=raw(x)}
