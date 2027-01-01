@@ -353,9 +353,14 @@ a.tbl{color:var(--acc);font-weight:700;text-decoration:none;border-bottom:1px do
 .ez .ez-formula span{display:inline-block;padding:2px 8px;border-radius:6px;margin:2px;background:var(--soft)}
 .ttsbar{position:sticky;top:calc(env(safe-area-inset-top) + 56px);z-index:5;display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;margin:0 0 12px}.ttsbar .btn{min-height:38px;padding:6px 12px}.ttsbar select{font:inherit;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .tbrd{position:absolute;pointer-events:none;margin:0;border-radius:4px;z-index:3}.tbrd i{position:absolute;border-radius:4px}.tbrd.tts-on,.tbrd.tts-on i{background:rgba(255,150,0,.13);box-shadow:0 0 0 2px rgba(235,120,0,.55)}
+/*tpg*/.tpg{flex:1 0 100%;order:5;min-width:0;padding:1px 3px 0}.ttsbar>.small{order:6}.tpg input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:26px;margin:0;padding:0;background:none;cursor:pointer;touch-action:pan-y}
+.tpg input::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(90deg,#2f6fe0 var(--p,0%),#c9cfda var(--p,0%));box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}.tpg input::-moz-range-track{height:10px;border-radius:9px;background:linear-gradient(90deg,#2f6fe0 var(--p,0%),#c9cfda var(--p,0%))}
+.tpg input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-5px;border-radius:50%;background:#fff;border:4px solid #2f6fe0;box-shadow:0 1px 4px rgba(0,0,0,.35)}.tpg input::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:4px solid #2f6fe0}
+.tpl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.82rem;font-variant-numeric:tabular-nums;white-space:nowrap}.tpl b{font-size:.95rem}.tpl span{flex:1}.tpl span:last-child{text-align:right}.reltop .tpl{font-size:12px}
+/*tpg9*/
 .ez .tts-on{background:var(--amberbg);border-radius:6px;box-shadow:0 0 0 4px var(--amberbg)}
 @media (max-width:700px){.ez table{min-width:0!important;font-size:inherit;line-height:1.45;margin:0}.ez .ez-wrap{font-size:14px;margin:8px -12px;overflow-x:visible}.ez th,.ez td{padding:4px 5px;word-break:keep-all;overflow-wrap:break-word}.ez td .ez-ex,.ez th .ez-ex,.ez .ez-grid .ez-ex{font-size:.94em}.ez .brk th,.ez .brk td{overflow-wrap:anywhere;padding:3px 2px}.ez details .ez-wrap{margin:8px -8px}
-main>.ttsbar{position:static}.ttson main>.ttsbar{position:sticky;flex-wrap:nowrap;gap:4px;padding:5px}.ttson main>.ttsbar .btn{padding:4px 7px;min-height:36px;font-size:.8rem;white-space:nowrap}.ttson main>.ttsbar .small,.ttson main>.ttsbar #ttsv{display:none}.ttson main>.tbbar{position:static}}
+main>.ttsbar{position:static}.ttson main>.ttsbar{position:sticky;flex-wrap:wrap;gap:4px;padding:5px}.ttson main>.ttsbar .btn{padding:4px 7px;min-height:36px;font-size:.8rem;white-space:nowrap}.ttson main>.ttsbar .small,.ttson main>.ttsbar #ttsv{display:none}.ttson main>.tbbar{position:static}}
 .ez .ez-fh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 4px;font-size:12px;color:var(--muted);height:30px}.ez .ez-fh+.ez-grid{margin-top:0}.ez .ez-fh button{border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--acc);font:700 12px inherit;font-family:inherit;padding:5px 12px;cursor:pointer}
 .ez table.ez-pt{margin-bottom:14px}.ez table.ez-pt:last-child{margin-bottom:0}.ez .ez-rep th::before{content:attr(data-h)}
 #fitv{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:hidden}#fitv .fx{position:absolute;right:6px;top:calc(env(safe-area-inset-top) + 4px);z-index:2;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font:700 14px inherit;font-family:inherit;padding:7px 14px;cursor:pointer}#fitv .fs{position:absolute;left:4px;transform-origin:0 0}#fitv .fs .ez-wrap{margin:0;overflow:visible}#fitv .ez table{min-width:0!important;font-size:12px;margin:0;line-height:1.35}#fitv .ez th,#fitv .ez td{padding:3px 4px;word-break:keep-all;overflow-wrap:break-word}#fitv .ez-ex{font-size:.94em}#fitv .ez-grid{font-size:12px;line-height:1.45}
@@ -3210,7 +3215,7 @@ function audEl(){if(AUD.a)return AUD.a;const a=AUD.a=new Audio();a.preload='auto
 async function audGo(i){const run=++AUD.run,a=audEl(),q=TTS.q,it=q[i],P=TTS.rec.parts;TTS.i=i;ttsMark();
   try{if(it.p!==AUD.part||!AUD.on){AUD.on=false;const u=await audURL(P[it.p].id);if(run!==AUD.run||!TTS.on)return;AUD.part=it.p;a.src=u;a.loop=false;
       await new Promise((ok,no)=>{a.onloadedmetadata=ok;a.onerror=()=>no(new Error('audio'));a.load()});if(run!==AUD.run)return}
-    AUD.on=true;a.currentTime=it.t0;a.playbackRate=TTS.rate;if(!TTS.paused)await a.play();
+    AUD.on=true;a.currentTime=it.t0+(TTS.sk||0);TTS.sk=0;a.playbackRate=TTS.rate;if(!TTS.paused)await a.play();
     const nx=P[it.p+1]?P[it.p+1].id:TTS.nextId;if(nx)audURL(nx).catch(()=>{})}
   catch(e){if(run!==AUD.run||e.name==='AbortError')return;console.warn('recording',e);const el=it.el;TTS.rec=null;ttsFill();   // no recording reachable: the device voice goes on from here
     if(!('speechSynthesis' in window)){ttsStop();return}AUD.on=false;TTS.q=ttsQueue(TTS.root);const k=TTS.q.findIndex(x=>x.el===el||el.contains(x.el));TTS.i=Math.max(0,k);ttsNext()}}
@@ -3219,7 +3224,7 @@ const HUSH='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACAB
 function audWake(){const a=audEl();if(!AUD.on){a.src=HUSH;a.play().catch(()=>{})}}
 function audMedia(on){const m=navigator.mediaSession;if(!m)return;try{m.metadata=on&&window.MediaMetadata?new MediaMetadata({title:TTS.title||'해설 듣기',artist:'ABA 학습',artwork:[{src:'icon-192.png',sizes:'192x192',type:'image/png'}]}):null;
   for(const [k,b] of [['play','#ttsp'],['pause','#ttsp'],['previoustrack','#ttsb'],['nexttrack','#ttsf']])m.setActionHandler(k,on?()=>$(b)?.click():null)}catch(e){}}
-function ttsMark(){document.querySelectorAll('.tts-on').forEach(x=>x.classList.remove('tts-on'));const it=TTS.q[TTS.i];if(TTS.on&&it){it.el.classList.add('tts-on');const r=it.el.getBoundingClientRect();if(r.top<120||r.bottom>innerHeight-80)it.el.scrollIntoView({block:'center',behavior:'smooth'})}}
+function ttsMark(){document.querySelectorAll('.tts-on').forEach(x=>x.classList.remove('tts-on'));const it=TTS.q[TTS.i];if(TTS.on&&it){it.el.classList.add('tts-on');const r=it.el.getBoundingClientRect();const br=$('.ttsbar'),bh=br?br.offsetHeight:0,fl=br&&br.classList.contains('flt');if(r.top<(fl?80:68+bh)||r.bottom>innerHeight-(fl?84+bh:80))it.el.scrollIntoView({block:'center',behavior:'smooth'})}}
 function ttsNext(){clearTimeout(TTS.tm);if(!TTS.on)return;if(TTS.i>=TTS.q.length)return ttsEnd();
   const u=new SpeechSynthesisUtterance(TTS.q[TTS.i].t);u.lang='ko-KR';const v=ttsVoice();if(v)u.voice=v;
   // brighter, livelier delivery: headings and questions a little higher, a short breath between paragraphs
@@ -3230,30 +3235,44 @@ function ttsNext(){clearTimeout(TTS.tm);if(!TTS.on)return;if(TTS.i>=TTS.q.length
   ttsMark();speechSynthesis.speak(u)}
 function ttsHush(){AUD.run++;AUD.a&&AUD.a.pause();clearTimeout(TTS.tm);if('speechSynthesis' in window)speechSynthesis.cancel()}
 function ttsFloat(){document.body.classList.toggle('ttson',!!TTS.on);const b=$('#tbrb');if(!b||!b.firstElementChild)return;const y=TTS.on&&TTS.off;if(y)b.style.height=b.offsetHeight+'px';else b.style.height='';b.firstElementChild.classList.toggle('flt',!!y)}
-function ttsEnd(){const f=TTS.onEnd;ttsStop();f&&f()}
-function ttsStop(){ttsHush();window.__bodyAuto=0;TTS.on=false;TTS.paused=false;AUD.on=false;AUD.part=-1;audMedia(false);document.querySelectorAll('.tts-on').forEach(x=>x.classList.remove('tts-on'));const b=$('#ttsp');if(b)b.textContent='▶ 듣기';ttsFloat()}
+function ttsEnd(){const f=TTS.onEnd;ttsStop();tpShow(1);f&&f()}
+function ttsStop(){ttsHush();window.__bodyAuto=0;TTS.on=false;TTS.paused=false;AUD.on=false;AUD.part=-1;audMedia(false);document.querySelectorAll('.tts-on').forEach(x=>x.classList.remove('tts-on'));const b=$('#ttsp');if(b)b.textContent='▶ 듣기';ttsFloat();tpIdle()}
 const recOf=(kind,n)=>((((TBK()||{}).aud||{})[kind]||{})[n]||null);
 function ttsBar(rec){if(!rec&&!('speechSynthesis' in window))return '';
   return `<div class="ttsbar"><button class="btn pri" id="ttsp">▶ 듣기</button><button class="btn" id="ttss">■ 정지</button><button class="btn" id="ttsb" aria-label="앞 문단">⏮</button><button class="btn" id="ttsf" aria-label="다음 문단">⏭</button>
    <select id="ttsr" aria-label="읽기 속도">${RATES.map(r=>`<option value="${r}" ${r==TTS.rate?'selected':''}>${r}배</option>`).join('')}</select>
    <select id="ttsv" aria-label="목소리" hidden></select>
+   <div class="tpg" id="ttsg"><input type="range" id="ttsx" min="0" max="1000" step="1" value="0" aria-label="읽기 진도. 밀면 그 자리부터 읽음"><div class="tpl"><span id="ttsa"></span><b id="ttsc"></b><span id="ttsz"></span></div></div>
    <span class="small muted">듣는 중에 문단을 누르면 거기서부터 읽음</span></div>`}
+// ---- how far the reading has come: real times with the recording, an estimate by text length with a device voice ----
+const TPG={q:null,sum:null,rec:false,drag:false,cps:6.2,t:0,i:-1,at:0,el:0};
+const tpTime=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s/60)%60,z=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${z}`:`${m}:${z}`};
+function tpSet(q,rec){if(TPG.q===q&&TPG.rec===rec&&TPG.sum)return;let a=0;TPG.q=q;TPG.rec=rec;TPG.i=-1;TPG.sum=q.map(x=>{const b=a;a+=rec?Math.max(0,x.t1-x.t0):x.t.length;return b});TPG.all=a}
+function tpPos(){const i=TTS.i,it=TTS.q[i];if(!it)return 0;if(TPG.rec){const a=AUD.a,in_=AUD.on&&AUD.part===it.p&&a?Math.max(0,Math.min(it.t1-it.t0,a.currentTime-it.t0)):TTS.sk||0;return TPG.sum[i]+in_}
+  const n=Date.now();if(TPG.i!==i){TPG.i=i;TPG.el=0}else if(!TTS.paused)TPG.el+=(n-TPG.at)/1000;TPG.at=n;return TPG.sum[i]+Math.min(it.t.length*.96,TPG.el*TPG.cps*TTS.rate)}
+function tpShow(f,idle){const x=$('#ttsx');if(!x||!TPG.all)return;f=Math.max(0,Math.min(1,f));const T=TPG.all/(TPG.rec?1:TPG.cps)/TTS.rate,ab=TPG.rec?'':'약 ',pc=T>1200&&f<1?(Math.floor(f*1000)/10).toFixed(1):Math.floor(f*100+.001);x.value=f*1000;x.style.setProperty('--p',f*100+'%');
+  $('#ttsa').textContent=idle?'듣기 전':`읽음 ${ab}${tpTime(T*f)}`;$('#ttsc').textContent=idle?'':pc+'%';$('#ttsz').textContent=idle?`전체 ${ab}${tpTime(T)}`:f>=1?'끝까지 읽음':`남음 ${ab}${tpTime(T*(1-f))}`;x.setAttribute('aria-valuetext',idle?'듣기 전':`${pc}퍼센트 읽음, ${ab}${tpTime(T*(1-f))} 남음`)}
+function tpIdle(){if(TTS.on||TPG.drag||!$('#ttsx')||!TTS.root)return;const on=recOn();tpSet(on?TTS.rec.q:ttsQueue(TTS.root),on);tpShow(0,true)}
+setInterval(()=>{if(TTS.on&&!TPG.drag&&$('#ttsx')&&TTS.q.length){tpSet(TTS.q,!!TTS.q[0]&&TTS.q[0].t1!=null);tpShow(tpPos()/TPG.all)}},200);
+function tpWire(){const x=$('#ttsx');if(!x)return;TPG.drag=false;TPG.q=TPG.sum=null;const at=()=>{const v=x.value/1000*TPG.all;let k=0;while(k<TPG.sum.length-1&&TPG.sum[k+1]<=v)k++;return [k,v-TPG.sum[k]]};
+  x.oninput=()=>{if(!TPG.sum)return;TPG.drag=true;tpShow(x.value/1000)};x.onchange=()=>{TPG.drag=false;if(!TPG.sum)return;const [k,o]=at();TTS.startAt(k,TPG.rec?Math.min(o,Math.max(0,TPG.q[k].t1-TPG.q[k].t0-.5)):0)};x.onpointercancel=()=>{TPG.drag=false};
+  setTimeout(tpIdle,60)}
 function ttsWire(root,rec,title){const sp='speechSynthesis' in window;TTS.root=root;TTS.onEnd=null;TTS.nextId=null;TTS.title=title;const rq=recQueue(root,rec);TTS.rec=rq?{q:rq,parts:rec}:null;AUD.part=-1;AUD.on=false;
   if(!$('#ttsp'))return;ttsFill();if(sp)speechSynthesis.onvoiceschanged=ttsFill;
   const lab=()=>$('#ttsp').textContent=TTS.paused?'▶ 이어 듣기':'⏸ 일시정지';
   const queue=()=>recOn()?TTS.rec.q:ttsQueue(root);
   const go=()=>recOn()?audGo(TTS.i):ttsNext();
-  const start=i=>{if(!recOn()&&!sp)return;ttsHush();if(recOn())audWake();TTS.q=queue();TTS.i=Math.max(0,Math.min(i,TTS.q.length-1));TTS.on=true;TTS.paused=false;lab();ttsFloat();audMedia(recOn());go()};
-  TTS.startAt=start;
+  const start=(i,o=0)=>{if(!recOn()&&!sp)return;ttsHush();TTS.sk=o;TPG.i=-1;if(recOn())audWake();TTS.q=queue();TTS.i=Math.max(0,Math.min(i,TTS.q.length-1));TTS.on=true;TTS.paused=false;lab();ttsFloat();audMedia(recOn());go()};
+  TTS.startAt=start;tpWire();
   const firstVisible=()=>{const k=queue().findIndex(x=>x.el.getBoundingClientRect().top>110);return k<0?0:k};
   $('#ttsv').onchange=e=>{const el=TTS.on?TTS.q[TTS.i].el:null,was=TTS.on&&!TTS.paused;if(e.target.value==='rec')localStorage.ttsSrc='rec';else{localStorage.ttsSrc='dev';const v=ttsVoices()[+e.target.value];if(v)localStorage.ttsVoice=v.voiceURI}
-    if(!TTS.on)return;ttsHush();AUD.on=false;if(!was)return ttsStop();const k=queue().findIndex(x=>x.el===el||x.el.contains(el)||el.contains(x.el));start(k<0?firstVisible():k)};
+    if(!TTS.on)return tpIdle();ttsHush();AUD.on=false;if(!was)return ttsStop();const k=queue().findIndex(x=>x.el===el||x.el.contains(el)||el.contains(x.el));start(k<0?firstVisible():k)};
   $('#ttsp').onclick=()=>{if(!TTS.on)return start(firstVisible());
     if(TTS.paused){TTS.paused=false;lab();if(recOn()&&AUD.on)AUD.a.play().catch(()=>{});else go()}else{TTS.paused=true;lab();if(recOn()&&AUD.on)AUD.a.pause();else ttsHush()}};
   $('#ttss').onclick=ttsStop;
-  const step=d=>{if(!TTS.on)return;ttsHush();TTS.i=Math.max(0,Math.min(TTS.q.length-1,TTS.i+d));TTS.paused=false;lab();go()};
+  const step=d=>{if(!TTS.on)return;ttsHush();TTS.sk=0;TTS.i=Math.max(0,Math.min(TTS.q.length-1,TTS.i+d));TTS.paused=false;lab();go()};
   $('#ttsb').onclick=()=>step(-1);$('#ttsf').onclick=()=>step(1);
-  $('#ttsr').onchange=e=>{TTS.rate=+e.target.value;localStorage.ttsRate=TTS.rate;if(!TTS.on)return;if(recOn()&&AUD.a)AUD.a.playbackRate=TTS.rate;else if(!TTS.paused){speechSynthesis.cancel();ttsNext()}};
+  $('#ttsr').onchange=e=>{TTS.rate=+e.target.value;localStorage.ttsRate=TTS.rate;if(!TTS.on)return tpIdle();if(recOn()&&AUD.a)AUD.a.playbackRate=TTS.rate;else if(!TTS.paused){speechSynthesis.cancel();ttsNext()}};
   if(root.__blocks)return root.addEventListener('click',e=>{if(!TTS.on)return;const z=root.getBoundingClientRect(),x=(e.clientX-z.left)/z.width,y=(e.clientY-z.top)/z.height;
     const b=root.__blocks.find(b=>b.r.some(q=>x>=q[0]&&x<=q[1]&&y>=q[2]&&y<=q[3]));if(!b)return;e.stopPropagation();e.preventDefault();const k=queue().findIndex(o=>o.el===b.el);if(k>=0)start(k)},true);
   root.addEventListener('click',e=>{if(!TTS.on||e.target.closest('a,button,summary'))return;const q=queue();for(let x=e.target;x&&x!==root;x=x.parentElement){const k=q.findIndex(y=>y.el===x);if(k>=0)return start(k)}})}
@@ -3276,7 +3295,7 @@ async function bodyWire(p,c){const auto=window.__bodyAuto===p;window.__bodyAuto=
 // phones: every table and side-by-side box of a guide is made to fit one screen (width always; height by smaller type, down to 11px; what is still too tall is cut into screenfuls, with a button that shows it whole)
 const EZFIT={w:0,h:0};
 function fitRoom(){const d=document.createElement('div');d.style.cssText='position:fixed;top:0;height:100svh;width:1px;visibility:hidden';document.body.append(d);const h=d.offsetHeight||innerHeight;d.remove();
-  const nav=document.querySelector('nav.tabs'),hd=document.querySelector('header');return h-(nav?nav.offsetHeight:60)-(hd?hd.offsetHeight:58)-60}   // 60 = the listening controls while they follow along
+  const nav=document.querySelector('nav.tabs'),hd=document.querySelector('header');return h-(nav?nav.offsetHeight:60)-(hd?hd.offsetHeight:58)-112}   // 112 = the listening controls while they follow along
 function fitUndo(root){root.querySelectorAll('.ez-fh').forEach(x=>x.remove());root.querySelectorAll('.ez-wrap').forEach(w=>{const T=[...w.querySelectorAll('table')];if(!T.length)return;
     T.slice(1).forEach(t=>{t.querySelectorAll('tr:not(.ez-rep)').forEach(r=>T[0].tBodies[0].append(r));t.remove()});T[0].classList.remove('ez-pt');
     [...T[0].rows[0].cells].forEach(c=>{if(c.dataset.w0!==undefined){c.style.width=c.dataset.w0;delete c.dataset.w0}});w.style.fontSize='';w.classList.remove('brk');delete w.dataset.fit});
