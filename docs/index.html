@@ -3026,20 +3026,21 @@ VIEWS.tbman=n=>{const T=TBK();if(+n)return ezView(n,'man');if(!T.man)return goto
   main.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goto(b.dataset.go))};
 /* PDF books: encrypted files, opened here and handed to the browser as a download */
 const PDFU={};
-async function pdfGet(x,onp){if(PDFU[x.id])return PDFU[x.id];let b;
-  const r=await fetch(PLAIN?'/plain/fig/'+x.id:'fig/'+x.id+'.bin?pdf='+VTAG);if(!r.ok)throw new Error(r.status);
-  const tot=+r.headers.get('Content-Length')||x.b,rd=r.body.getReader(),ps=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;ps.push(value);n+=value.length;onp(Math.min(1,n/tot))}
-  const e=new Uint8Array(await new Blob(ps).arrayBuffer());b=PLAIN?e:await crypto.subtle.decrypt({name:'AES-GCM',iv:e.subarray(0,12)},KEY,e.subarray(12));
-  const f=new File([b],x.f,{type:'application/pdf'});return PDFU[x.id]={f,u:URL.createObjectURL(f)}}
+async function pdfGet(x,onp){if(PDFU[x.id])return PDFU[x.id];const out=[];let n=0;   // a book over the host's file limit comes in several encrypted pieces
+  for(const id of x.ps||[x.id]){const r=await fetch(PLAIN?'/plain/fig/'+id:'fig/'+id+'.bin?pdf='+VTAG);if(!r.ok)throw new Error(r.status);
+    const rd=r.body.getReader(),ps=[];for(;;){const {done,value}=await rd.read();if(done)break;ps.push(value);n+=value.length;onp(Math.min(1,n/x.b))}
+    const e=new Uint8Array(await new Blob(ps).arrayBuffer());out.push(new Blob([PLAIN?e:await crypto.subtle.decrypt({name:'AES-GCM',iv:e.subarray(0,12)},KEY,e.subarray(12))]))}
+  const f=new File(out,x.f,{type:'application/pdf'});if(f.size!==x.b||await f.slice(0,5).text()!=='%PDF-')throw new Error('broken');return PDFU[x.id]={f,u:URL.createObjectURL(f)}}
 const pdfSave=o=>{const a=document.createElement('a');a.href=o.u;a.download=o.f.name;document.body.append(a);a.click();a.remove()};
 VIEWS.pdf=()=>{const L=TBK().pdf;if(!L)return goto('textbook');setTitle('PDF 받기','textbook');
-  const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  main.innerHTML=`<p class="intro">A4 크기 PDF다. 받아 두면 인터넷 없이 보고, 쪽을 골라 인쇄할 수 있다.</p>${L.map((x,i)=>`${x.g&&x.g!==(L[i-1]||{}).g?`<div class="sec-t">${esc(x.g)}</div>`:''}<div class="card pdfc" style="border-left:6px solid ${x.c}"><h3>${esc(x.t)}</h3><p class="small muted" style="margin:4px 0 10px">${esc(x.s)}<br>${x.p}쪽 · ${(x.b/1048576).toFixed(1)}MB</p><div class="btns" data-i="${i}"><button class="btn pri pg">받기</button></div></div>`).join('')}
+  const andr=/Android/.test(navigator.userAgent),ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  main.innerHTML=`<p class="intro">A4 크기 PDF다. 받아 두면 인터넷 없이 보고, 쪽을 골라 인쇄할 수 있다.</p>${/KAKAOTALK|NAVER\(|FBAN|FBAV|Instagram|; wv\)/i.test(navigator.userAgent)?'<p class="card small">지금은 다른 앱 안의 브라우저라 PDF가 제대로 저장되지 않을 수 있다. 크롬이나 사파리에서 이 주소를 열고 받는다.</p>':''}${L.map((x,i)=>`${x.g&&x.g!==(L[i-1]||{}).g?`<div class="sec-t">${esc(x.g)}</div>`:''}<div class="card pdfc" style="border-left:6px solid ${x.c}"><h3>${esc(x.t)}</h3><p class="small muted" style="margin:4px 0 10px">${esc(x.s)}<br>${x.p}쪽 · ${(x.b/1048576).toFixed(1)}MB</p><div class="btns" data-i="${i}"><button class="btn pri pg">받기</button></div></div>`).join('')}
    <p class="small muted">받은 PDF에는 비밀번호가 없다. 교과서와 문제집을 담은 개인 공부 자료이니 다른 사람에게 보내거나 인터넷에 올리지 않는다.</p>`;
   main.querySelectorAll('.pg').forEach(b=>b.onclick=async()=>{const w=b.parentElement,x=L[w.dataset.i];b.disabled=true;
     try{const o=await pdfGet(x,p=>{b.textContent=`받는 중 ${Math.round(p*100)}%`});if(!w.isConnected)return;
       const sh=navigator.canShare&&navigator.canShare({files:[o.f]});
-      w.innerHTML=`<button class="btn pri sv">${ios&&sh?'파일에 저장·보내기':'다시 저장'}</button><a class="btn" href="${o.u}" target="_blank" rel="noopener">열어 보기</a>`;
+      w.innerHTML=`<button class="btn pri sv">${ios&&sh?'파일에 저장·보내기':'다시 저장'}</button>${andr?(sh&&o.f.size<5e7?'<button class="btn op">PDF 앱으로 보내기</button>':''):`<a class="btn" href="${o.u}" target="_blank" rel="noopener">열어 보기</a>`}`;
+      const op=w.querySelector('.op');if(op)op.onclick=()=>navigator.share({files:[o.f]}).catch(e=>{if(e.name!=='AbortError')toast('보내지 못했다. 내 파일의 내려받기 폴더에서 열면 된다')});
       w.querySelector('.sv').onclick=()=>ios&&sh?navigator.share({files:[o.f]}).catch(()=>{}):pdfSave(o);
       if(ios&&sh)toast('준비됐다. 파일에 저장을 누르면 된다');else{pdfSave(o);toast('저장했다. 내려받기 폴더에서 열면 된다')}
     }catch(e){b.disabled=false;b.textContent='다시 받기';toast('받지 못했다. 인터넷 연결을 확인한 뒤 다시 누르면 된다')}})};
