@@ -1885,15 +1885,15 @@ function ytKo(p,st){try{
 function narItems(x,kind,n){const P=recOf(kind,n),S=P?P.flatMap((q,j)=>q.s.map((y,m)=>({k:y[0],p:j,id:q.id,t0:y[1],t1:(q.s[m+1]||[0,q.d])[1]}))):[];
   return [...x.split('교과서와 연결')[0].matchAll(/<li>\s*<small>(.*?)<\/small>([\s\S]*?)<\/li>/g)].map((m,i)=>{const tx=m[2].replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&[lg]t;/g,' ').trim(),r=S.find(y=>y.k===i+'@'+m[1]);
     return {t:relSec(m[1]),tx,r,d:r?r.t1-r.t0-.3:tx.length/5.5}})}
-function narWire(N,player,sheet){const box=sheet.querySelector('#ytnar'),b=sheet.querySelector('#ynb'),md=sheet.querySelector('#ynm');if(!box||!(N[0].r||'speechSynthesis' in window))return;box.hidden=false;
-  md.value=localStorage.narMode||'low';let on=false,cur=-1,tm=0,run=0,src='',vol=null;const a=new Audio();a.preload='auto';const sp=window.speechSynthesis;
+function narWire(N,player,sheet,a){const box=sheet.querySelector('#ytnar'),b=sheet.querySelector('#ynb'),md=sheet.querySelector('#ynm');if(!box||!(N[0].r||'speechSynthesis' in window))return;box.hidden=false;
+  md.value='low';let on=false,cur=-1,tm=0,run=0,src='',vol=null;const sp=window.speechSynthesis;
   const duck=y=>{const p=player();if(!p)return;try{const m=md.value;if(y){if(vol===null)vol=p.isMuted()?-1:p.getVolume();if(vol<0)return;if(m==='off')p.mute();else{p.unMute();p.setVolume(m==='low'?Math.min(vol,15):vol)}}
     else if(vol!==null){if(vol>=0){p.unMute();p.setVolume(vol)}vol=null}}catch(e){}};
   const hush=()=>{run++;cur=-1;a.pause();if(sp&&!N[0].r)sp.cancel();mark(-1)};
   const mark=i=>sheet.querySelectorAll('#ytsum ul')[0]?.querySelectorAll('li').forEach((li,j)=>li.classList.toggle('now',j===i));
   const say=async(i,off,rate)=>{const it=N[i],my=++run;cur=i;mark(i);duck(true);
     if(it.r){try{const u=await audURL(it.r.id);if(my!==run||!on)return;if(src!==it.r.id){a.src=u;src=it.r.id;await new Promise((ok,no)=>{a.onloadedmetadata=ok;a.onerror=no;a.load()});if(my!==run||!on)return}
-        a.currentTime=it.r.t0+off;a.playbackRate=rate;await a.play()}catch(e){if(my===run&&e.name!=='AbortError'){console.warn('narration',e);src=''}}}
+        a.currentTime=it.r.t0+off;a.playbackRate=rate;await a.play()}catch(e){if(my===run&&e.name==='NotAllowedError'){turn(false);return}if(my===run&&e.name!=='AbortError'){console.warn('narration',e);src=''}}}
     else if(off<2){sp.cancel();const u=new SpeechSynthesisUtterance(it.tx);u.lang='ko-KR';const v=ttsVoice();if(v)u.voice=v;u.rate=Math.min(1.6,1.05*rate);u.onend=()=>{if(my===run){cur=-1;mark(-1);duck(false)}};sp.speak(u)}};
   const tick=()=>{if(!sheet.isConnected){on=false;clearInterval(tm);run++;a.pause();a.removeAttribute('src');if(sp)sp.cancel();return}
     const p=player();if(!on||!p||!p.getPlayerState)return;const st=p.getPlayerState(),t=p.getCurrentTime(),rate=p.getPlaybackRate()||1;
@@ -1901,8 +1901,10 @@ function narWire(N,player,sheet){const box=sheet.querySelector('#ytnar'),b=sheet
     let i=-1;for(let j=0;j<N.length;j++)if(N[j].t<=t+.1)i=j;
     if(i>=0&&t<N[i].t+N[i].d-(cur===i?0:1)){const o=Math.max(0,t-N[i].t);if(cur!==i)say(i,o,rate);else if(N[i].r&&!a.paused&&!a.seeking){if(a.playbackRate!==rate)a.playbackRate=rate;if(Math.abs(a.currentTime-N[i].r.t0-o)>1.5)a.currentTime=N[i].r.t0+o}}
     else if(cur>=0&&(N[cur].r||i!==cur)){hush();duck(false)}};
-  b.onclick=()=>{on=!on;b.textContent=on?'🔇 한국어 해설 끄기':'🔊 한국어 해설 동시 듣기';clearInterval(tm);if(on){if(N[0].r&&!src){a.src=HUSH;a.play().catch(()=>{})}const p=player();try{p&&p.getPlayerState()!==1&&p.playVideo()}catch(e){}tm=setInterval(tick,250)}else{hush();duck(false)}};
-  md.onchange=()=>{localStorage.narMode=md.value;if(cur>=0)duck(true)};
+  const turn=y=>{on=y;b.textContent=on?'🔇 한국어 해설 끄기':'🔊 한국어 해설 동시 듣기';b.classList.toggle('pri',!on);clearInterval(tm);if(on)tm=setInterval(tick,250);else{hush();duck(false)}};
+  b.onclick=()=>{turn(!on);if(on){if(N[0].r&&!src){a.src=HUSH;a.play().catch(()=>{})}const p=player();try{p&&p.getPlayerState()!==1&&p.playVideo()}catch(e){}}};
+  turn(true);   // every video opens with the Korean narration on and the English low; it speaks once the video plays
+  md.onchange=()=>{if(cur>=0)duck(true)};
   sheet.__nar=()=>({on,cur,t:a.currentTime,paused:a.paused,vol})}
 function ytPlay(n,kind,at,hit){kind=kind||'lec';at=at||0;const VID={pod:PODV,drd:DRDV}[kind]||YTV,LIST={pod:POD_LIST,drd:''}[kind]??YT_LIST,LBL={pod:'팟캐스트',drd:'Dr. D 리뷰'}[kind]||'영상 강의';$('#sheet')?.remove();ttsStop?.();const s=document.createElement('div');s.id='sheet';
   const q=`cc_load_policy=1&cc_lang_pref=ko&hl=ko&rel=0&playsinline=1${LIST?'&list='+LIST:''}`;
@@ -1912,22 +1914,23 @@ function ytPlay(n,kind,at,hit){kind=kind||'lec';at=at||0;const VID={pod:PODV,drd
    <p class="small muted" style="margin:4px 2px 0">한국어 자막은 YouTube 자동 번역입니다. 화면 속 영어 글자는 영상에 그려져 있어 바꿀 수 없습니다. 음성은 원래 영어입니다. YouTube가 한국어 음성(자동 더빙)을 제공하는 영상이면 ⚙ → 오디오 트랙 → 한국어로 바꿀 수 있습니다.</p>
    <div id="ytnar" hidden class="row" style="gap:6px;flex-wrap:wrap;margin-top:10px"><button class="btn pri" id="ynb">🔊 한국어 해설 동시 듣기</button>
     <select id="ynm" class="btn" aria-label="영어 소리"><option value="low">영어 작게</option><option value="off">영어 끄기</option><option value="full">영어 그대로</option></select>
-    <span class="small muted" style="flex-basis:100%">영상이 그 내용에 이르면 우리말 해설을 들려줍니다. 말을 그대로 옮긴 통역이 아니라 핵심 정리입니다. 휴대폰에서 영어가 작아지지 않으면 '영어 끄기'를 고릅니다.</span></div>
+    <span class="small muted" style="flex-basis:100%">영상과 함께 저절로 시작되고, 그 내용에 이를 때마다 우리말 해설을 들려줍니다. 말을 그대로 옮긴 통역이 아니라 핵심 정리입니다. 휴대폰에서 영어가 작아지지 않으면 '영어 끄기'를 고릅니다.</span></div>
    <div id="ytsum" class="small" style="margin-top:10px"></div><a class="btn" style="width:100%;margin-top:8px" href="https://www.youtube.com/watch?v=${VID[n]}${LIST?'&list='+LIST:''}" target="_blank" rel="noopener">YouTube 앱에서 열기</a></div>`;
   s.onclick=e=>{if(e.target===s)s.remove()};document.body.appendChild(s);shx.onclick=()=>s.remove();let NR=null;
+  const NA=new Audio();NA.preload='auto';NA.src=HUSH;NA.play().catch(()=>{});   // inside the tap that opened the video, so phones let the narration start by itself
   mediaSum().then(m=>{const x=(m[kind]||{})[n],el=document.getElementById('ytsum');if(!el||!x)return;NR=narItems(x,kind,n);el.innerHTML=`<details open style="border:1px solid var(--line,#334);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;font-weight:600">📝 한국어 내용 정리</summary><p class="muted" style="margin:6px 0">파란 시각을 누르면 그 부분부터 재생하고, 아래 단추는 같은 내용을 다룬 다른 자료로 갑니다.</p>${x}</details>`;
-    if(NR.length)narWire(NR,()=>PK.p,s);
+    if(NR.length)narWire(NR,()=>PK.p,s,NA);
     relLoad().then(()=>{const M=((m.map||{})[kind]||{})[n]||[];(el.querySelector('ul')||el).querySelectorAll('li').forEach((li,j)=>{const t=li.querySelector('small');if(!t)return;if(j===hit)li.classList.add('now');
       const b=document.createElement('button');b.className='tmb';b.dataset.rel='seek:'+relSec(t.textContent);b.textContent='▶ '+t.textContent;t.replaceWith(b);
       (RELI?M[j]||[]:[]).forEach(k=>{const [cn,ci]=String(k).includes(':')?k.split(':'):[n,k];const T=relTopics(cn).find(z=>z.i===+ci);if(!T)return;const d=document.createElement('div');d.className='relr';d.innerHTML=`<small>${+cn!==n?cn+'장 ':''}${T.t}</small>`+relChips(cn,ci,[kind]);li.append(d)})})})});
   const PK={p:null};
   const st=t=>{const e=document.getElementById('ytst');if(e)e.textContent=t};
-  const plain=()=>{window.__ytSeek=t=>{at=t;plain()};const box=document.getElementById('ytp');if(box&&box.tagName==='IFRAME')return void(box.src=`https://www.youtube.com/embed/${VID[n]}?${q}&start=${at}&autoplay=1`);if(box)box.innerHTML=`<iframe src="https://www.youtube.com/embed/${VID[n]}?${q}${at?`&start=${at}&autoplay=1`:''}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;st('자막이 한국어가 아니면 ⚙ → 자막 → 자동 번역 → 한국어를 고르세요.')};
+  const plain=()=>{window.__ytSeek=t=>{at=t;plain()};const box=document.getElementById('ytp');if(box&&box.tagName==='IFRAME')return void(box.src=`https://www.youtube.com/embed/${VID[n]}?${q}&start=${at}&autoplay=1`);if(box)box.innerHTML=`<iframe src="https://www.youtube.com/embed/${VID[n]}?${q}&autoplay=1${at?`&start=${at}`:''}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;st('자막이 한국어가 아니면 ⚙ → 자막 → 자동 번역 → 한국어를 고르세요.')};
   ytLoadApi().then(()=>{if(!document.getElementById('ytp'))return;let tries=0,done=false;
     const p=new YT.Player('ytp',{width:'100%',height:'100%',videoId:VID[n],
       host:'https://www.youtube.com',
-      playerVars:{cc_load_policy:1,cc_lang_pref:'ko',hl:'ko',rel:0,playsinline:1,...(at?{start:at,autoplay:1}:{}),...(LIST?{list:LIST,listType:'playlist'}:{}),origin:location.origin},
-      events:{onReady:()=>{PK.p=p;try{p.loadModule('captions')}catch(e){}window.__ytSeek=t=>{p.seekTo(t,true);p.playVideo();s.querySelector('.sh').scrollTo({top:0,behavior:'smooth'})};if(at){p.seekTo(at,true);p.playVideo()}},
+      playerVars:{cc_load_policy:1,cc_lang_pref:'ko',hl:'ko',rel:0,playsinline:1,autoplay:1,...(at?{start:at}:{}),...(LIST?{list:LIST,listType:'playlist'}:{}),origin:location.origin},
+      events:{onReady:()=>{PK.p=p;try{p.loadModule('captions')}catch(e){}window.__ytSeek=t=>{p.seekTo(t,true);p.playVideo();s.querySelector('.sh').scrollTo({top:0,behavior:'smooth'})};if(at)p.seekTo(at,true);p.playVideo();setTimeout(()=>{try{if(s.isConnected&&![1,3].includes(p.getPlayerState())&&!p.getCurrentTime())st('이 기기가 자동 재생을 막았음. 영상의 ▶를 한 번 누르면 시작함')}catch(e){}},4000)},
         onApiChange:()=>{if(!done)done=ytKo(p,st)},
         onStateChange:ev=>{if(ev.data===1&&!done){const t=setInterval(()=>{if(!document.getElementById('ytp')||done||++tries>12){clearInterval(t);if(!done&&tries>12)st('자막이 한국어가 아니면 ⚙ → 자막 → 자동 번역 → 한국어를 고르세요.');return}
           try{p.loadModule('captions')}catch(e){}done=ytKo(p,st)},800)}}}});
