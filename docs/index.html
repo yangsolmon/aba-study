@@ -1710,7 +1710,7 @@ async function bodyWire(p,c){const auto=window.__bodyAuto===p;window.__bodyAuto=
   root.__blocks=L.map(([k,h,q,r])=>{const [a,b,y,z]=r[0],el=document.createElement(h?'h3':'div');el.className='tbrd';el.style.cssText=`left:${pc(a)};top:${pc(y)};width:${pc(b-a)};height:${pc(z-y)}`;
     for(const [e,f,g,i] of r.slice(1)){const d=document.createElement('i');d.style.cssText=`left:${pc((e-a)/(b-a))};top:${pc((g-y)/(z-y))};width:${pc((f-e)/(b-a))};height:${pc((i-g)/(z-y))}`;el.append(d)}
     root.append(el);return {el,k,q,r}});
-  const rec=recOf('body',p);bar.innerHTML=ttsBar(rec);if(!$('#ttsp'))return;bar.querySelector('.small').textContent='쪽이 끝나면 다음 쪽을 이어 읽음 · 듣는 중에 문단을 누르면 거기서부터 읽음';
+  const rec=recOf('body',p);bar.innerHTML=ttsBar(rec);if(!$('#ttsp'))return;bar.querySelector('.small').textContent='쪽이 끝나면 다음 쪽을 이어 읽음 · 듣는 중에 문단을 누르면 거기서부터 읽음 · 표·그림과 글자가 흐린 곳은 건너뜀'+(rec?'':' · 아직 녹음 전이라 기기 목소리로 읽음');
   ttsWire(root,rec,`${c.n}장 ${c.title} · p.${p}`);TTS.onEnd=more;const nx=recOf('body',p+1);TTS.nextId=nx?nx[0].id:null;if(auto)TTS.startAt(0)}
 // pgmap: for every top-level piece of a guide, the textbook pages it explains (made by pagemap.py); -1 = section title, 0 = whole chapter
 const ezHas=(kind,p)=>{const T=TBK(),c=tbChapter(p),M=c&&((T.pgmap||{})[kind]||{})[c.n];return !!M&&M.some(x=>Array.isArray(x)&&x.includes(p))};
