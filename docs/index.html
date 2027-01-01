@@ -118,6 +118,9 @@ nav.tabs button.on svg{stroke-width:2.2}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 16px;font-size:.92rem;font-weight:600;min-height:44px}
 .btn.pri{background:var(--brand);border-color:var(--brand);color:var(--panel)}
 .btn:disabled{opacity:.4}
+.cpk{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:8px}.cpk button{font:inherit;color:inherit;background:var(--panel2);border:2px solid var(--line);border-radius:16px;padding:8px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}.cpk button.on{border-color:#f29db0;background:var(--accbg)}.cpk .pup{font-size:4.2rem}.cpk b{font-size:.84rem}
+body.gate .tabs{display:none}body.gate #back{visibility:hidden}.cgt{max-width:440px;margin:0 auto}.cfc{display:flex;justify-content:center;gap:2px;margin:4px 0 14px}.cfc .pup{font-size:2.9rem}.cbn{display:block;width:100%;border-radius:18px;margin-bottom:14px}.cfl{display:block;margin-bottom:14px}.cfl>span{display:block;font-weight:700;font-size:.9rem;margin-bottom:5px}.cfl input{width:100%;box-sizing:border-box;font:inherit;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink)}.cfl small{color:var(--muted);font-size:.78rem}
+.pnd{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:var(--red);color:#fff;font-size:.78rem}.mcd{display:flex;gap:12px;align-items:flex-start;width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer}.mfc .pup{font-size:3.6rem}.mbd{flex:1;min-width:0}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:5px 12px;font-size:.84rem;margin:4px 5px 0 0;min-height:34px}
 button.chip.on{background:var(--brand);color:var(--panel);border-color:var(--brand)}
@@ -389,9 +392,12 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 
 /* ================= records (this device only, ids only) ================= */
 const RK='aba-study.rec.v1';
-let REC=(()=>{try{return JSON.parse(localStorage.getItem(RK))||{}}catch(e){return {}}})();
-REC.r=REC.r||{};REC.bm=REC.bm||{};REC.ox=REC.ox||{};REC.day=REC.day||{};
-function saveRec(){try{localStorage.setItem(RK,JSON.stringify(REC))}catch(e){}}
+const BRK=RK,MEK='aba-study.me',OWN='aba-study.own';        // a member's record has a place of its own; BRK is the record from before joining
+let RO=false,ME=(()=>{try{return JSON.parse(localStorage.getItem(MEK))}catch(e){return null}})();
+const rk=()=>ME?RK+'.'+ME.id:RK,readRec=(k=rk())=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}};
+let REC=readRec();
+function recInit(){for(const k of ['r','bm','ox','day','pr','gd','dl','tbr'])REC[k]=REC[k]||{};REC.mk=REC.mk||[]}recInit();
+function saveRec(){if(RO)return;try{localStorage.setItem(rk(),JSON.stringify(REC))}catch(e){}clubTouch()}
 const dayOf=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const today=()=>dayOf(Date.now());
 function mark(ref,ok){const r=REC.r[ref]||{a:0,c:0},was=REC.r[ref]?{l:r.l}:null,due=!!was&&r.f!==today()&&isDue(r,today()),pd=D&&D.textbook&&/^[BM]/.test(ref)?planDay():null;r.a++;if(ok)r.c++;srs(r,ok,!was,due);r.l=ok?1:0;r.t=Date.now();REC.r[ref]=r;if(pd&&due)pd.v++;REC.day[today()]=(REC.day[today()]||0)+1;saveRec();gameMark(ref,ok,was);if(pd)planTick()}
@@ -453,10 +459,10 @@ back.onclick=()=>history.length>1?history.back():goto('home');
 tabs.onclick=e=>{const b=e.target.closest('button');if(b)goto(b.dataset.go)};
 function setTitle(t,tab){title.textContent=t;for(const b of tabs.children)b.classList.toggle('on',b.dataset.go===tab);
   hstar.classList.add('hidden');back.style.visibility=ROOTS.includes(location.hash.slice(1)||'home')?'hidden':'visible'}
-function route(){if(!D)return;const h=decodeURIComponent(location.hash.slice(1))||'home';const [name,...args]=h.split('/');
+function route(){if(!D)return;const gate=!!CLUB()&&!ME;document.body.classList.toggle('gate',gate);if(gate){document.querySelector('.qnav')?.remove();document.body.classList.remove('inquiz');clubGate();scrollTo(0,0);return}const h=decodeURIComponent(location.hash.slice(1))||'home';const [name,...args]=h.split('/');
   document.querySelector('.qnav')?.remove();document.getElementById('zoom')?.remove();document.body.classList.toggle('inquiz',name==='quiz');
   (VIEWS[name]||VIEWS.home)(...args);window.scrollTo(0,0);hydrate(main)}
-function start(){$('#lock').classList.add('hidden');$('#app').classList.remove('hidden');for(const t of D.topics)TN[t.id]=t.name;route()}
+function start(){$('#lock').classList.add('hidden');$('#app').classList.remove('hidden');for(const t of D.topics)TN[t.id]=t.name;route();if(ME&&CLUB())clubPull()}
 const tile=(ic,col,t,s,attr)=>`<button class="tile" ${attr}><div class="ic" style="background:${col}">${svg(ic)}</div><div class="t">${t}</div><div class="s">${s}</div></button>`;
 const row=(n,t,s,attr,extra='')=>`<button class="it" ${attr}><span class="n">${n}</span><span class="x"><b>${t}</b>${s?`<div class="s">${s}</div>`:''}${extra}</span><span class="go">${svg('chev')}</span></button>`;
 
@@ -782,14 +788,145 @@ VIEWS.stats=()=>{setTitle('학습 기록','stats');
   <div class="card"><h3>틀린 문항 · ${wrong.length}</h3><div>${wrong.slice(0,200).map(r=>`<button class="chip" data-ref="${r}" style="border-color:var(--red);color:var(--red)">${esc(item(r).short)}</button>`).join('')||'<span class="small muted">아직 없습니다.</span>'}</div>
    ${wrong.length?`<button class="btn pri" id="rw" style="width:100%;margin-top:12px">모두 다시 풀기</button>`:''}</div>
   <div class="card"><h3>${svg('text')} 글자 크기</h3><div class="fsz">${['작게','보통','크게'].map((n,k)=>`<button class="btn ${(REC.fs??1)===k?'pri':''}" data-fs="${k}">${n}</button>`).join('')}</div></div>
-  <div class="card"><h3>${svg('lock')} 보안과 기록</h3><p class="small muted" style="margin:0 0 10px">기록은 이 기기의 브라우저에만 저장됩니다(문항 번호와 정오만 저장, 내용은 저장하지 않음).</p>
+  <div class="card"><h3>${svg('lock')} 보안과 기록</h3><p class="small muted" style="margin:0 0 10px">${ME?'기록은 이 기기와 내 계정에 저장됨. 마스터가 진도를 볼 수 있음(문항 번호와 정오만 저장)':'기록은 이 기기의 브라우저에만 저장됩니다(문항 번호와 정오만 저장, 내용은 저장하지 않음).'}</p>
    <div class="btns"><button class="btn" id="lk">지금 잠그기</button><button class="btn" id="fg">잠금 해제 유지 끄기</button><button class="btn" id="hn">처음 안내 다시 보기</button><button class="btn" id="rs" style="color:var(--red)">기록 모두 지우기</button></div></div>`;
   $('#rw')?.addEventListener('click',()=>startQuiz('틀린 문항',shuffle(wrong)));
   main.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>{REC.fs=+b.dataset.fs;saveRec();applyFs();route()});
   lk.onclick=()=>lockNow(false);fg.onclick=()=>{idbDel();toast('다음부터 비밀번호를 입력합니다')};
   hn.onclick=()=>{delete REC.hint;saveRec();goto('home')};
-  rs.onclick=()=>{if(confirm('풀이 기록·북마크·O/X 기록·게임 토큰을 모두 지웁니다. 되돌릴 수 없습니다.')){REC={r:{},bm:{},ox:{},day:{},tbr:{},pr:{},gd:{},mk:[],dl:{},dn:{},fs:REC.fs,exd:REC.exd,pl:{...PL(),s:today()},ml:REC.ml,mb:REC.mb,gOff:REC.gOff};saveRec();route()}};
+  rs.onclick=()=>{if(confirm('풀이 기록·북마크·O/X 기록·게임 토큰을 모두 지웁니다. 되돌릴 수 없습니다.')){REC={r:{},bm:{},ox:{},day:{},tbr:{},pr:{},gd:{},mk:[],dl:{},dn:{},fs:REC.fs,exd:REC.exd,pl:{...PL(),s:today()},ml:REC.ml,mb:REC.mb,gOff:REC.gOff,ch:REC.ch};saveRec();route()}};
   wireRefs(main)};
+
+/* ================= members: an account of one's own, a character, and a record kept apart from everyone else's ================= */
+const CLUB=()=>D&&D.textbook&&D.textbook.club;
+const CHS=()=>(D&&D.textbook&&D.textbook.chs)||{};
+const CHL=()=>[...(D&&D.textbook&&D.textbook.pup?[['hin','흰둥이']]:[]),...Object.entries(CHS()).map(([k,v])=>[k,v.n])];
+const CH=()=>{const c=(ME&&ME.ch)||REC.ch||'hin';return c==='hin'||CHS()[c]?c:'hin'};
+const tail=s=>{const c=CHS()[CH()];return c?String(s).replace(/꼬리가/g,'어깨가').replace(/멍(?=[.!?~,\s]|$)/g,c.t):s};
+// a character from the locked pictures; w = with the outfit that was bought for it
+function picArt(k,mood,w,hand,medal){const c=CHS()[k],put=(s,cx,cy,inner)=>{const a=c[s];return `<g transform="translate(${a[0]} ${a[1]}) rotate(${a[3]||0}) scale(${a[2]}) translate(${-cx} ${-cy})">${inner}</g>`};
+  const on=w?[['neck',50,88],['face',50,56],['hat',50,26],...(hand?[['hand',86,125]]:[])].map(([s,x,y])=>{const g=wearKey(s);return g?put(s,x,y,WEAR[g][3]):''}).join(''):'',m=c.w,sg={joy:`<path d="M${m-22} 34l20-16M${m-10} 62l24-6M20 34L2 18M8 62l-22-6" fill="none" stroke="#f29db0" stroke-width="8" stroke-linecap="round"/>`,sad:`<path d="M${m-10} 40q-18 30 0 38 18-8 0-38z" fill="#8fd0f0" stroke="#5aa7cf" stroke-width="4"/>`,zzz:`<g fill="#9aa7c8" font-weight="800" font-family="sans-serif"><text x="${m-26}" y="60" font-size="60">z</text><text x="${m+14}" y="20" font-size="42">z</text></g>`}[mood]||'';
+  return `<image href="${c.src}" width="${c.w}" height="${c.h}"/>${medal?put('neck',50,90,`<circle cx="50" cy="90" r="9" fill="${medal}" stroke="#222" stroke-width="1.6"/>`):''}${on}${sg}`}
+const picBox=k=>{const c=CHS()[k],s=Math.max(c.w,c.h)+60;return `${(c.w-s)/2} ${(c.h-s)/2} ${s} ${s}`};
+const face=(k,cls='')=>CHS()[k]?`<svg class="pup ${cls}" viewBox="${picBox(k)}" aria-hidden="true">${picArt(k,'hi',false)}</svg>`:D.textbook&&D.textbook.pup?`<svg class="pup ${cls}" viewBox="95 -50 710 710" aria-hidden="true"><image href="${D.textbook.pup}" width="900" height="588"/></svg>`:'<span class="pup">🐶</span>';
+const pickCh=(sel,at)=>`<div class="cpk">${CHL().map(([k,n])=>`<button type="button" ${at}="${k}" class="${k===sel?'on':''}" aria-pressed="${k===sel}">${face(k)}<b>${esc(n)}</b></button>`).join('')}</div>`;
+/* --- talking to the member server --- */
+const CERR={dup:'이미 쓰는 닉네임임. 다른 닉네임을 넣을 것',bad:'닉네임이나 비밀번호가 맞지 않음',wait:'여러 번 틀려 잠시 막힘. 15분 뒤에 다시 할 것',pend:'아직 마스터의 승인을 기다리는 중임. 승인된 뒤 로그인할 것',off:'이용이 멈춘 계정임. 마스터에게 물어볼 것',auth:'로그인이 풀렸음. 다시 로그인할 것',full:'지금은 가입할 수 없음. 나중에 다시 할 것',role:'마스터만 볼 수 있음',last:'마스터가 한 명뿐이라 탈퇴할 수 없음. 다른 마스터를 먼저 정할 것',net:'서버에 닿지 못했음. 인터넷 연결을 확인할 것'};
+const cerr=j=>CERR[j&&j.err]||'처리하지 못했음. 잠시 뒤 다시 할 것';
+async function api(q,live){try{const body=JSON.stringify(ME?{id:ME.id,tok:ME.tok,...q}:q),r=await fetch(CLUB().url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:!!live&&body.length<60000});return await r.json()}catch(e){return {ok:false,err:'net'}}}
+const proof=async(id,pw)=>{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw.normalize('NFC')),'PBKDF2',false,['deriveBits']);return [...new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:310000,salt:new TextEncoder().encode('aba-member:'+id)},k,256))].map(b=>b.toString(16).padStart(2,'0')).join('')};
+const NKR=/^[가-힣A-Za-z0-9][가-힣A-Za-z0-9 ]{0,11}$/,nid=async n=>'n'+[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(n.normalize('NFC').replace(/ /g,'').toLowerCase())))].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,14);
+async function pack(o){const b=new Uint8Array(await new Response(new Blob([JSON.stringify(o)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)}
+const unpack=async t=>t?JSON.parse(await gunzip(d64(t))):{};
+/* --- keeping the record in step: pushed a little after each change, merged when two devices changed it --- */
+let PEND=0,CT=0,CN=0,CBUSY=false,CSEEN=0;
+const syKey=()=>'aba-study.syn.'+ME.id,SY=()=>{try{return JSON.parse(localStorage.getItem(syKey()))||{v:0,d:0}}catch(e){return {v:0,d:0}}},sySet=o=>{try{localStorage.setItem(syKey(),JSON.stringify({...SY(),...o}))}catch(e){}};
+function clubTouch(){if(!ME||!CLUB())return;CN++;if(!SY().d)sySet({d:1});if(!CT)CT=setTimeout(()=>{CT=0;clubPush()},20000)}
+function mgRec(a,b){                                       // a = this device (newer choices win), b = the server's copy
+  const big=new Set(['day','dl','dn','ox','gd','iv','g','tbr','bm','ivq','dc','ml','nw']),m=(x,y)=>{if(x===undefined)return y;if(y===undefined)return x;if(typeof x==='number'&&typeof y==='number')return Math.max(x,y);
+    if(Array.isArray(x)&&Array.isArray(y)){const s=new Set(x.map(v=>JSON.stringify(v)));return [...x,...y.filter(v=>!s.has(JSON.stringify(v)))]}
+    if(x&&y&&typeof x==='object'&&typeof y==='object'&&!Array.isArray(x)&&!Array.isArray(y)){const o={...y};for(const k in x)o[k]=m(x[k],y[k]);return o}return x};
+  const o={...b,...a};for(const k of big)if(a[k]!==undefined||b[k]!==undefined)o[k]=m(a[k],b[k]);
+  o.mk=m(a.mk||[],b.mk||[]).sort((p,q)=>String(p[0]).localeCompare(String(q[0])));
+  o.pr={...(b.pr||{})};for(const p in a.pr||{})o.pr[p]=o.pr[p]&&o.pr[p]<a.pr[p]?o.pr[p]:a.pr[p];
+  o.r={...(b.r||{})};for(const k in a.r||{}){const x=a.r[k],y=o.r[k];if(!y){o.r[k]=x;continue}const n=(x.t||0)>=(y.t||0)?x:y;o.r[k]={...n,a:Math.max(x.a||0,y.a||0),c:Math.max(x.c||0,y.c||0),...(x.f||y.f?{f:[x.f,y.f].filter(Boolean).sort()[0]}:{})}}
+  return o}
+const noMail=r=>{const o={...r};delete o.mb;return o};    // the mail key never leaves this device
+function useRec(o){const mb=REC.mb;REC=o||{};if(mb)REC.mb=mb;recInit();applyFs();try{localStorage.setItem(rk(),JSON.stringify(REC))}catch(e){}}
+function clubSum(){const a=acc([...bankRefs(),...mockRefs()]),T=TBK();let pg=0,pt=0;if(T)for(const p in T.pages){pt++;if(REC.pr[p])pg++}let w=0;for(let k=0;k<7;k++)w+=REC.day[addD(today(),-k)]||0;
+  return {pg,pt,q:a.done,qt:a.n,p:a.pct,st:streak(),w,mk:REC.mk.length?REC.mk[REC.mk.length-1][1]:null,ch:T&&REC.tbLast?tbChapter(REC.tbLast).n:0}}
+async function clubPush(live){if(!ME||!CLUB()||CBUSY||!SY().d)return true;CBUSY=true;const who=ME.id;
+  try{for(let k=0;k<3;k++){const n=CN,j=await api({do:'put',base:SY().v,data:await pack(noMail(REC)),sum:clubSum()},live);if(!ME||ME.id!==who)return false;
+      if(j.ok){sySet({v:j.rev,d:CN===n?0:1});return true}
+      if(j.err==='rev'){const o=await unpack(j.data);if(!ME||ME.id!==who)return false;useRec(mgRec(noMail(REC),o));sySet({v:j.rev,d:1});continue}
+      if(j.err==='auth'||j.err==='off')clubOut(cerr(j));return false}return false}catch(e){console.warn('club',e);return false}finally{CBUSY=false}}
+async function clubPull(){if(!ME||!CLUB()||CBUSY)return;CSEEN=Date.now();const who=ME.id,j=await api({do:'get',have:SY().v});if(!ME||ME.id!==who)return;
+  if(!j.ok){if(j.err==='auth'||j.err==='off')clubOut(cerr(j));return}
+  const ch=ME.ch!==j.me.ch||ME.nick!==j.me.nick||ME.role!==j.me.role;const pn=PEND;PEND=num(j.pend);if(PEND!==pn&&!ch)reHome();meSet({...ME,...j.me});
+  if(j.data!==null&&j.rev!==SY().v){const o=await unpack(j.data);if(!ME||ME.id!==who)return;if(SY().d){useRec(mgRec(noMail(REC),o));sySet({v:j.rev,d:1})}else{useRec(o);sySet({v:j.rev,d:0})}reHome()}else if(ch)reHome();
+  if(SY().d)clubPush()}
+const reHome=()=>{if(ROOTS.includes(location.hash.slice(1)||'home')){const y=scrollY;route();scrollTo(0,y)}};
+function meSet(o){ME=o;try{o?localStorage.setItem(MEK,JSON.stringify(o)):localStorage.removeItem(MEK)}catch(e){}}
+function clubOut(msg){clearTimeout(CT);CT=0;ttsStop();SESSION=null;meSet(null);REC=readRec();recInit();applyFs();location.hash='';route();if(msg)toast(msg)}
+async function clubIn(j,take){                              // after joining or logging in: this member's record becomes the one in use
+  const base=noMail(readRec(BRK)),mb=readRec(BRK).mb;meSet({...j.me,tok:j.tok});const loc=readRec(),dirty=SY().d&&Object.keys(loc).length;let o=await unpack(j.data);
+  if(dirty)o=mgRec(noMail(loc),o);if(take)o=mgRec(base,o);
+  REC={};useRec(o);if(loc.mb)REC.mb=loc.mb;else if(take&&mb)REC.mb=mb;if(take)try{localStorage.setItem(OWN,ME.id)}catch(e){}
+  sySet({v:j.rev,d:dirty||take||!j.rev?1:0});SESSION=null;saveRec();clubPush();location.hash='';route()}
+document.addEventListener('visibilitychange',()=>{if(!D||!ME)return;if(document.hidden)clubPush(true);else if(Date.now()-CSEEN>3e5)clubPull()});
+/* --- joining and logging in --- */
+const hasOld=()=>{if(localStorage.getItem(OWN))return false;const b=readRec(BRK);return Object.keys(b.r||{}).length+Object.keys(b.pr||{}).length>0};
+let CF={m:'in',id:'',nick:'',ch:'hin'};
+const fld=(id,l,x,n='')=>`<label class="cfl"><span>${l}</span><input id="${id}" ${x}>${n?`<small>${n}</small>`:''}</label>`;
+function clubGate(){setTitle('ABA 학습','home');const jn=CF.m==='join',old=hasOld();
+  main.innerHTML=`<div class="cgt">${TBK()&&TBK().ban?`<img class="cbn" src="${TBK().ban}" alt="">`:`<div class="cfc">${CHL().slice(0,7).map(([k])=>face(k)).join('')}</div>`}
+  <div class="seg"><button class="${jn?'':'on'}" data-cm="in">로그인</button><button class="${jn?'on':''}" data-cm="join">회원가입</button></div>
+  <form id="cfm" class="card hm" autocomplete="on">${fld('cnk','닉네임',`autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="12" required value="${esc(CF.nick)}"`,jn?'한글·영어·숫자 12자까지. 로그인할 때 쓰며 나중에 바꿀 수 없음. 실명은 쓰지 말 것':'')}
+   ${fld('cpw','비밀번호',`type="password" autocomplete="${jn?'new-password':'current-password'}" required minlength="${jn?8:1}" maxlength="64"`,jn?'8자 이상. 다른 곳에서 쓰는 비밀번호는 쓰지 말 것':'')}<label class="chk" style="margin:-4px 0 12px"><input type="checkbox" id="csh"> 비밀번호 보기</label>
+   ${jn?`<div class="cfl"><span>함께 공부할 캐릭터</span>${pickCh(CF.ch,'data-cc')}</div>`:''}
+   ${old?`<label class="chk" style="margin:10px 0"><input type="checkbox" id="cold" ${jn||(CF.id&&localStorage.getItem('aba-study.take')===CF.id)?'checked':''}> 이 기기에 있던 학습 기록을 내 기록으로 가져오기</label>`:''}
+   ${jn?'<p class="small muted" style="line-height:1.6">이름·메일·전화번호는 받지 않음. 닉네임과 학습 기록(읽은 쪽, 푼 문항, 점수, 마지막 접속 때)만 저장됨. <b>마스터는 모든 회원의 진도를 볼 수 있음.</b> 다른 회원에게는 보이지 않음. 탈퇴하면 서버의 기록은 바로 지워짐. <b>가입은 마스터가 승인하면 확정됨</b></p>':''}
+   <div id="cms" class="small" style="color:var(--red);min-height:1.4em" role="alert"></div><button class="btn pri" id="cgo" style="width:100%">${jn?'동의하고 가입 신청':'로그인'}</button></form>
+  ${jn?'':'<p class="small muted" style="text-align:center">비밀번호를 잊었으면 마스터에게 다시 정해 달라고 할 것</p>'}</div>`;
+  const sv=()=>{CF.nick=cnk.value.trim().replace(/ +/g,' ')};csh.onchange=()=>{cpw.type=csh.checked?'text':'password'};
+  main.querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>{sv();CF.m=b.dataset.cm;clubGate()});
+  main.querySelectorAll('[data-cc]').forEach(b=>b.onclick=()=>{CF.ch=b.dataset.cc;main.querySelectorAll('[data-cc]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)})});
+  cfm.onsubmit=async e=>{e.preventDefault();sv();const say=t=>{cms.textContent=t},pw=cpw.value,take=!!($('#cold')||{}).checked;
+    if(!NKR.test(CF.nick))return say('닉네임은 한글·영어·숫자 12자까지');if(jn&&pw.length<8)return say('비밀번호는 8자 이상이어야 함');
+    say('');cgo.disabled=true;cgo.textContent='확인하는 중…';CF.id=await nid(CF.nick);const pf=await proof(CF.id,pw),j=await api(jn?{do:'join',id:CF.id,nick:CF.nick,ch:CF.ch,proof:pf}:{do:'login',id:CF.id,proof:pf});
+    if(!j.ok){if($('#cgo')){cgo.disabled=false;cgo.textContent=jn?'동의하고 가입 신청':'로그인';say(cerr(j))}return}
+    if(j.wait){try{take?localStorage.setItem('aba-study.take',CF.id):localStorage.removeItem('aba-study.take')}catch(e){}return clubWait(pf)}
+    await clubIn(j,take);toast(jn?`반가워, ${ME.nick}!`:`${ME.nick}, 다시 만나 반가움!`)}}
+function clubWait(pf){main.innerHTML=`<div class="cgt"><div class="card hm" style="text-align:center"><div style="font-size:7rem;line-height:1">${face(CF.ch)}</div><h3>가입 신청을 보냈음</h3><p class="small muted" style="line-height:1.7"><b>${esc(CF.nick)}</b><br>마스터가 승인하면 바로 시작할 수 있음</p><div id="cms" class="small" style="min-height:1.4em" role="status"></div><div class="btns" style="justify-content:center"><button class="btn pri" id="cwk">승인됐는지 확인</button><button class="btn" id="cwb">로그인 화면</button></div></div></div>`;
+  cwb.onclick=()=>{CF.m='in';clubGate()};cwk.onclick=async()=>{cwk.disabled=true;const j=await api({do:'login',id:CF.id,proof:pf});if(!$('#cwk'))return;cwk.disabled=false;if(!j.ok){cms.textContent=j.err==='pend'?'아직 기다리는 중임':j.err==='bad'?'가입이 승인되지 않았음':cerr(j);return}await clubIn(j,localStorage.getItem('aba-study.take')===CF.id&&hasOld());toast(`반가워, ${ME.nick}!`)}}
+/* --- my account --- */
+VIEWS.me=()=>{setTitle(ME?'내 계정':'캐릭터 고르기','home');const s=ME&&SY(),inp=(i,p,a)=>`<input id="${i}" class="gsel" type="password" placeholder="${p}" autocomplete="${a}" maxlength="64" style="width:100%;box-sizing:border-box;margin-bottom:8px">`;
+  main.innerHTML=`<div class="card hm" style="display:flex;align-items:center;gap:14px"><div style="font-size:5rem;line-height:1">${face(CH())}</div><div><h3 style="margin:0">${esc(WHO())}</h3><div class="small muted">${ME?`${ME.role==='master'?'👑 마스터':'회원'}<br>${s.d?'올릴 기록이 있음':'기록이 모두 저장됨'}`:'이 기기에서 쓰는 캐릭터'}</div></div></div>
+  <div class="card hm"><h3>캐릭터</h3>${pickCh(CH(),'data-cc')}</div>
+  ${ME?`<div class="card hm"><div class="btns"><button class="btn" id="msy">지금 저장하기</button>${ME.role==='master'?'<button class="btn" id="mms">👑 회원 현황</button>':''}<button class="btn" id="mlo">로그아웃</button></div></div>
+  <details class="card hm"><summary style="cursor:pointer;font-weight:700">비밀번호 바꾸기</summary><form id="mpf" style="margin-top:10px">${inp('mp0','지금 비밀번호','current-password')}${inp('mp1','새 비밀번호 (8자 이상)','new-password')}${inp('mp2','새 비밀번호 한 번 더','new-password')}<button class="btn pri">바꾸기</button></form></details>
+  <details class="card hm"><summary style="cursor:pointer;font-weight:700;color:var(--red)">회원 탈퇴</summary><p class="small muted">서버와 이 기기에 있는 내 기록이 모두 지워지고 되돌릴 수 없음</p><form id="mbf">${inp('mb0','비밀번호','current-password')}<button class="btn" style="color:var(--red)">탈퇴하기</button></form></details>`:''}`;
+  const prof=async c=>{if(!ME){REC.ch=c;saveRec();return route()}const j=await api({do:'prof',ch:c});if(!j.ok)return toast(cerr(j));meSet({...ME,...j.me});toast('바꿨음');route()};
+  main.querySelectorAll('[data-cc]').forEach(b=>b.onclick=()=>prof(b.dataset.cc));if(!ME)return;
+  msy.onclick=async()=>{msy.disabled=true;if(!SY().d)await clubPull();toast(await clubPush()?'저장했음':'저장하지 못했음. 잠시 뒤 다시 할 것');route()};$('#mms')?.addEventListener('click',()=>goto('members'));
+  mlo.onclick=async()=>{mlo.disabled=true;const ok=await clubPush();if(!ok&&SY().d&&!confirm('아직 올리지 못한 기록이 있음. 기록은 이 기기에 남고 다음 로그인 때 올라감. 로그아웃할까?')){mlo.disabled=false;return}const k=rk(),sk=syKey();await api({do:'out'});if(!SY().d&&!REC.mb){localStorage.removeItem(k);localStorage.removeItem(sk)}clubOut('로그아웃했음')};
+  mpf.onsubmit=async e=>{e.preventDefault();if(mp1.value.length<8||mp1.value!==mp2.value)return toast('새 비밀번호를 8자 이상으로 두 번 같게 넣을 것');const j=await api({do:'pass',proof:await proof(ME.id,mp0.value),next:await proof(ME.id,mp1.value)});if(!j.ok)return toast(cerr(j));meSet({...ME,tok:j.tok});toast('비밀번호를 바꿨음');route()};
+  mbf.onsubmit=async e=>{e.preventDefault();if(!confirm('정말 탈퇴할까? 기록은 되돌릴 수 없음'))return;const j=await api({do:'bye',proof:await proof(ME.id,mb0.value)});if(!j.ok)return toast(cerr(j));localStorage.removeItem(rk());localStorage.removeItem(syKey());clubOut('탈퇴했음')}};
+/* --- the master's view of everyone --- */
+const ago=t=>{if(!t)return '아직 없음';const m=Math.floor((Date.now()-t)/6e4);return m<2?'방금':m<60?m+'분 전':m<1440?Math.floor(m/60)+'시간 전':Math.floor(m/1440)+'일 전'};
+const isM=()=>ME&&ME.role==='master',num=v=>Number.isFinite(+v)?+v:0,hbar=(l,a,b,t,c)=>`<div style="margin-top:8px"><div class="small row" style="justify-content:space-between"><span>${l}</span><span class="muted">${t}</span></div>${bar(a,b,c)}</div>`;
+let MSORT='seen';
+VIEWS.members=async()=>{if(!isM())return goto('home');setTitle('회원 현황','home');main.innerHTML='<div class="card">불러오는 중…</div>';const j=await api({do:'list'});if(location.hash!=='#members')return;
+  if(!j.ok){main.innerHTML=`<div class="card">${cerr(j)}</div>`;return}
+  const A=j.list.map(u=>{let s={};try{s=JSON.parse(u.sum)||{}}catch(e){}return {...u,s}}),Q=A.filter(u=>u.state==='wait'),L=A.filter(u=>u.state!=='wait');PEND=Q.length;const act=L.filter(u=>Date.now()-u.seen<7*864e5).length;
+  const key={seen:u=>-u.seen,pg:u=>-num(u.s.pg),q:u=>-num(u.s.q),p:u=>-num(u.s.p),nick:u=>u.nick}[MSORT];L.sort((a,b)=>{const x=key(a),y=key(b);return x<y?-1:x>y?1:0});
+  main.innerHTML=`<div class="stats"><div class="stat"><b>${L.length}</b><span>전체 회원</span></div><div class="stat"><b>${act}</b><span>최근 7일 접속</span></div><div class="stat"><b>${L.reduce((a,u)=>a+num(u.s.w),0)}</b><span>7일간 푼 문항</span></div></div>
+  ${Q.length?`<div class="sec-t">가입 승인을 기다리는 사람 ${Q.length}</div>${Q.map(u=>`<div class="card hm mcd" style="cursor:default;align-items:center"><span class="mfc">${face(u.ch)}</span><span class="mbd"><b>${esc(u.nick)}</b> <small class="muted">${ago(u.made)} 신청</small><span class="btns" style="margin-top:8px"><button class="btn pri" data-ok="${esc(u.id)}">승인</button><button class="btn" data-no="${esc(u.id)}" data-nn="${esc(u.nick)}">거절</button></span></span></div>`).join('')}`:''}
+  <div class="pmd" style="margin:4px 0 10px"><span class="small muted">정렬</span>${[['seen','최근 접속'],['pg','읽은 쪽'],['q','푼 문항'],['p','정답률'],['nick','닉네임']].map(([k,n])=>`<button class="chip ${MSORT===k?'on':''}" data-ms="${k}">${n}</button>`).join('')}</div>
+  ${L.map(u=>`<button class="card hm mcd" data-mu="${esc(u.id)}"><span class="mfc">${face(u.ch)}</span><span class="mbd"><b>${esc(u.nick)}</b> <small class="muted">${u.role==='master'?'👑':''}${u.state==='on'?'':' · 멈춤'}</small><small class="muted" style="display:block">${ago(u.seen)} · ${num(u.s.st)}일 연속${u.s.mk==null?'':` · 모의 ${num(u.s.mk)}점`}</small>
+    ${hbar('읽은 쪽',num(u.s.pg),num(u.s.pt)||750,`${num(u.s.pg)}/${num(u.s.pt)||750}`,'var(--acc)')}${hbar('푼 문항',num(u.s.q),num(u.s.qt)||1,`${num(u.s.q)}/${num(u.s.qt)}${num(u.s.q)?` · 정답률 ${num(u.s.p)}%`:''}`)}</span></button>`).join('')}`;
+  const dec=async(b,q,t)=>{b.disabled=true;const r=await api(q);toast(r.ok?t:cerr(r));if(location.hash==='#members')VIEWS.members()};main.querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>dec(b,{do:'state',who:b.dataset.ok,on:true},'승인했음'));main.querySelectorAll('[data-no]').forEach(b=>b.onclick=()=>{if(confirm(`${b.dataset.nn} 님의 가입 신청을 거절하고 지울까?`))dec(b,{do:'del',who:b.dataset.no},'거절했음')});
+  main.querySelectorAll('[data-ms]').forEach(b=>b.onclick=()=>{MSORT=b.dataset.ms;VIEWS.members()});main.querySelectorAll('[data-mu]').forEach(b=>b.onclick=()=>goto('member/'+b.dataset.mu))};
+// another member's record is data from outside: only known fields, only numbers and dates
+function safeRec(o){const D8=/^\d{4}-\d\d-\d\d$/,ds=v=>D8.test(v)?v:undefined,mp=(x,f,g)=>{const r={};for(const k in (x&&typeof x==='object'?x:{}))if(f(k)){const v=g(x[k]);if(v!==undefined)r[k]=v}return r},n=v=>Number.isFinite(v)?v:undefined;
+  return {r:mp(o.r,k=>{try{return !!item(k)}catch(e){return false}},v=>v&&typeof v==='object'?{a:num(v.a),c:num(v.c),l:v.l?1:0,t:num(v.t),...(ds(v.f)?{f:v.f}:{}),...(n(v.b)?{b:v.b}:{}),...(ds(v.n)?{n:v.n}:{})}:undefined),pr:mp(o.pr,k=>/^\d+$/.test(k),ds),day:mp(o.day,k=>D8.test(k),n),dl:mp(o.dl,k=>D8.test(k),n),gd:mp(o.gd,k=>/^\d+$/.test(k),v=>v?1:undefined),
+    mk:(Array.isArray(o.mk)?o.mk:[]).filter(x=>Array.isArray(x)&&ds(x[0])).map(x=>[x[0],num(x[1])]),iv:(Array.isArray(o.iv)?o.iv:[]).filter(x=>Array.isArray(x)&&ds(x[0])).map(x=>[x[0],num(x[1])]),tbLast:num(o.tbLast),bm:{},ox:{},pl:{s:ds(o.pl&&o.pl.s)||today(),e:ds(o.pl&&o.pl.e)||'2027-04-30',rest:num(o.pl&&o.pl.rest)}}}
+function withRec(o,f){const was=REC;RO=true;REC=o;try{return f()}finally{REC=was;RO=false}}
+VIEWS.member=async id=>{if(!isM())return goto('home');setTitle('회원 진도','home');main.innerHTML='<div class="card">불러오는 중…</div>';const at=location.hash,j=await api({do:'view',who:id});if(location.hash!==at)return;if(!j.ok){main.innerHTML=`<div class="card">${cerr(j)}</div>`;return}
+  let o;try{o=safeRec(await unpack(j.data))}catch(e){o=safeRec({})}const u=j.who,T=TBK();if(location.hash!==at)return;
+  main.innerHTML=withRec(o,()=>{const all=[...bankRefs(),...mockRefs()],a=acc(all),s=clubSum(),ds=Array.from({length:14},(_,k)=>{const d=addD(today(),k-13);return [d,REC.day[d]||0]}),mx=Math.max(1,...ds.map(x=>x[1])),W=D.topics.map(t=>({t,w:[...topicRefs(t.id,'B'),...topicRefs(t.id,'M')].filter(r=>REC.r[r]&&!REC.r[r].l).length})).filter(x=>x.w).sort((x,y)=>y.w-x.w).slice(0,6);
+    return `<div class="card hm" style="display:flex;align-items:center;gap:14px"><div style="font-size:4.6rem;line-height:1">${face(u.ch)}</div><div><h3 style="margin:0">${esc(u.nick)}</h3><div class="small muted">${u.role==='master'?'👑 마스터':'회원'}<br>${s.st}일 연속${REC.tbLast?` · 마지막으로 읽은 곳 p.${REC.tbLast}`:''}</div></div></div>
+    <div class="stats"><div class="stat"><b>${s.pg}</b><span>읽은 쪽 / ${s.pt}</span></div><div class="stat"><b>${a.done}</b><span>푼 문항 / ${a.n}</span></div><div class="stat"><b>${a.done?a.pct+'%':'-'}</b><span>정답률</span></div></div>
+    <div class="card"><h3>최근 2주 푼 문항</h3><div style="display:flex;align-items:flex-end;gap:4px;height:70px;margin-top:8px">${ds.map(([d,n])=>`<div title="${d} ${n}" style="flex:1;background:${n?'var(--acc)':'var(--soft)'};border-radius:4px 4px 0 0;height:${Math.max(4,70*n/mx)}px"></div>`).join('')}</div><div class="small muted row" style="justify-content:space-between;margin-top:4px"><span>2주 전</span><span>오늘 ${REC.day[today()]||0}</span></div></div>
+    <div class="card"><h3>KBA 과목별 정답률</h3>${KBS.map(x=>{const q=acc(all.filter(r=>x.t.includes(item(r).topic)));return hbar(esc(x.s),q.done?q.pct:0,100,`${q.done}/${q.n} · ${q.done?q.pct+'%':'-'}`,q.done&&q.pct<70?'var(--red)':'var(--green)')}).join('')}</div>
+    <div class="card"><h3>장별로 읽은 만큼</h3><div class="hgr" style="margin-top:8px">${T.chapters.map(c=>{let r=0,n=0;for(let p=c.start;p<=c.end;p++)if(T.pages[p]){n++;if(REC.pr[p])r++}const q=Math.round(100*r/n);return `<button disabled title="${esc(c.title)} ${r}/${n}" style="color:var(--ink);background:linear-gradient(to top,var(--accbg) ${q}%,var(--panel) ${q}%)"><b>${c.n}</b><span>${q}%</span></button>`}).join('')}</div></div>
+    ${W.length?`<div class="card"><h3>틀린 문항이 많은 주제</h3>${W.map(x=>`<div class="small row" style="justify-content:space-between;margin-top:8px"><span>${esc(x.t.name)}</span><b style="color:var(--red)">${x.w}문항</b></div>`).join('')}</div>`:''}
+    <div class="card"><h3>모의고사와 면접 연습</h3><p class="small muted" style="margin:6px 0 0;line-height:1.7">${REC.mk.length?'모의고사 '+REC.mk.slice(-8).map(x=>`${md(x[0])} <b>${x[1]}점</b>`).join(' · '):'아직 본 모의고사가 없음'}<br>${REC.iv.length?'면접 '+REC.iv.slice(-8).map(x=>`${md(x[0])} <b>${x[1]}점</b>`).join(' · '):'아직 한 면접 연습이 없음'}</p></div>`})+(u.id===ME.id?'':`<details class="card hm"><summary style="cursor:pointer;font-weight:700">계정 관리</summary><div class="btns" style="margin-top:10px"><button class="btn" data-ma="reset">비밀번호 다시 정하기</button><button class="btn" data-ma="off">이용 멈추기</button><button class="btn" data-ma="on">다시 이용하게 하기</button><button class="btn" data-ma="role">${u.role==='master'?'마스터 해제':'마스터로 지정'}</button><button class="btn" data-ma="del" style="color:var(--red)">회원 삭제</button></div><div id="mout" class="small" style="margin-top:10px"></div></details>`);
+  main.querySelectorAll('[data-ma]').forEach(b=>b.onclick=async()=>{const k=b.dataset.ma,nm=u.nick;let q,ok='바꿨음',show='';
+    if(k==='reset'){if(!confirm(`${nm} 회원의 비밀번호를 새로 정할까? 지금 로그인된 기기는 모두 로그아웃됨`))return;const A='abcdefghjkmnpqrstuvwxyz23456789';show=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>A[x%A.length]).join('');q={do:'reset',who:u.id,next:await proof(u.id,show)}}
+    else if(k==='off'||k==='on')q={do:'state',who:u.id,on:k==='on'};else if(k==='role'){if(u.role!=='master'&&!confirm(`${nm} 회원이 모든 회원의 진도를 보고 계정을 관리하게 됨. 지정할까?`))return;q={do:'role',who:u.id,master:u.role!=='master'}}
+    else{if(!confirm(`${nm} 회원과 그 기록을 모두 지울까? 되돌릴 수 없음`))return;q={do:'del',who:u.id}}
+    b.disabled=true;const r=await api(q);b.disabled=false;if(!r.ok)return toast(cerr(r));if(k==='del'){toast('지웠음');return goto('members')}if(show){mout.innerHTML=`새 비밀번호: <b style="font-size:1.1rem">${show}</b><br><span class="muted">이 화면에서만 보임. 전해 준 뒤 내 계정에서 바꾸게 할 것</span>`;return}toast(ok);if(k==='role')VIEWS.member(id)})};
 
 /* ================= study plan: everything once by phase 1, then spaced review, done by the goal date ================= */
 REC.pr=REC.pr||{};REC.gd=REC.gd||{};REC.mk=REC.mk||[];REC.dl=REC.dl||{};
@@ -847,7 +984,7 @@ function planTasks(n){const np=nextPage(),r=[],it=(ic,t,a,b,k,x='')=>r.push(`<di
   if(n.tp)it('📖','교과서 읽기',n.p,n.tp,'p','쪽'+(np&&n.p<n.tp?` · p.${np}부터`:''));if(n.tq)it('✏️','새 문항 풀기',n.q,n.tq,'q','문항');if(n.tr)it('🔁','복습 문항',n.v,n.tr,'v','문항');
   if(n.ph>=2&&!n.rest){const k=Object.keys(REC.ivd||{}).includes(today())?REC.ivd[today()]:0;r.push(`<div class="ptk ${k>=3?'done':''}"><span>${k>=3?'✅':'🎤'}</span><div><b>면접 말하기</b><small>${Math.min(k,3)} / 3문제</small></div><button class="btn ${k>=3?'':'pri'}" data-go="iv">${k>=3?'더 하기':'시작'}</button></div>`)}
   if(n.tg){const c=TBK().chapters.find(c=>!REC.gd[c.n]);it('📗','해설 다시 보기',n.g,n.tg,'g','장'+(c&&n.g<n.tg?` · ${c.n}장`:''))}if(n.tm)it('🏁','실전 모의고사',n.m,1,'m','회');
-  return r.join('')||'<div class="small muted" style="padding:6px 0">오늘은 정해진 분량이 없음. 게임이나 영상으로 가볍게 놀아도 좋다멍</div>'}
+  return r.join('')||'<div class="small muted" style="padding:6px 0">'+tail('오늘은 정해진 분량이 없음. 게임이나 영상으로 가볍게 놀아도 좋다멍')+'</div>'}
 function homeToday(){if(!TBK())return '';const n=planNow(),W='일월화수목금토',t=today(),st=streak(),ds=Array.from({length:7},(_,k)=>{const d=addD(t,k-wd(t));return [W[wd(d)],REC.day[d]||0]}),mx=Math.max(1,...ds.map(x=>x[1])),left=Math.round(n.all-n.did);
   return `${mileNote()}<div class="card hm"><div class="hmt"><div><h3>${n.rest?'쉬어 가는 날':'오늘 학습량'} <span class="muted small">약 ${Math.round(n.all)}분</span></h3>
     <div class="small muted">${n.f>=1?'다 했음! 이제 쉬어도 됨':`${left}분 남음 · 25분쯤씩 끊어서`}${st>1?` · ${st}일 연속`:''}</div></div>
@@ -856,7 +993,7 @@ function homeToday(){if(!TBK())return '';const n=planNow(),W='일월화수목금
    <div class="pmd"><span class="small muted">오늘 컨디션</span>${MOOD.map(([v,l])=>`<button class="chip ${n.mood===v?'on':''}" data-mood="${v}">${l}</button>`).join('')}</div>
    ${planTasks(n)}
    <div class="hwk">${ds.map(([w,x],k)=>`<div class="${k===wd(t)?'on':''}"><small>${x||''}</small><i style="height:${x?Math.max(4,Math.round(34*x/mx)):3}px;${x?'':'background:var(--soft)'}"></i><span>${w}</span></div>`).join('')}</div>
-   ${homeProg()}<div class="btns" style="margin-top:10px"><button class="btn" data-go="prog" style="flex:1">📊 진도표</button><button class="btn" data-go="plan" style="flex:1">🗓️ 계획</button><button class="btn" data-go="kba" style="flex:1">📮 KBA 시험</button></div><button class="btn" data-go="mail" style="width:100%;margin-top:8px">✉️ 매일 알림 메일</button></div>`}
+   ${homeProg()}<div class="btns" style="margin-top:10px"><button class="btn" data-go="prog" style="flex:1">📊 진도표</button><button class="btn" data-go="plan" style="flex:1">🗓️ 계획</button><button class="btn" data-go="kba" style="flex:1">📮 KBA 시험</button></div>${!ME||isM()||(REC.mb||{}).url?'<button class="btn" data-go="mail" style="width:100%;margin-top:8px">✉️ 매일 알림 메일</button>':''}<div class="btns" style="margin-top:8px"><button class="btn" data-go="me" style="flex:1">${ME?'👤 내 계정':'🧸 캐릭터 고르기'}</button>${isM()?'<button class="btn" data-go="members" style="flex:1">👑 회원 현황'+(PEND?` <b class="pnd">${PEND}</b>`:'')+'</button>':''}</div></div>`}
 function wirePlan(stay){main.querySelectorAll('[data-mood]').forEach(b=>b.onclick=()=>{planDay().mood=+b.dataset.mood;planDay(true);stay()});
   $('#mlx')?.addEventListener('click',e=>{(REC.ml=REC.ml||{})[e.target.dataset.m]=1;saveRec();stay()});
   main.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{const k=b.dataset.pk,n=planNow(),few=(L,x)=>L.slice(0,x>0&&x<15?x:10);
@@ -901,7 +1038,7 @@ function mailPlan(){const t=today(),out=[],n=planNow(),F=forecast().days,by={};F
 function mailOf(o){const M=MT(),N=Math.max(0,gapD('2027-01-01',o.d)),pk=(L,k=1)=>L[(N*k)%L.length],w=Math.floor(N/7),[bg,ln,c1,c2]=pk(M.col),c=o.a?tbChapter(o.a).n:0,[q1,q2]=(c&&!o.rest?M.q[N%3===2?(N*7)%(c*2):(c-1)*2+N%3]:pk(M.q,23)).split('|'),left=gapD(o.d,PL().e),ex=gapD(o.d,EXAM()),W='일월화수목금토'[wd(o.d)];
   const tx=(s,c='#6b5a5e',z=14)=>`<div style="font-size:${z}px;color:${c};line-height:1.6">${s}</div>`,al=MILES().slice(0,2).filter(m=>!(REC.ml||{})[m[3]]&&o.d<=m[1]&&gapD(o.d,m[0])<=14),np=Object.keys(TBK().pages).length,R=planRefs();
   const subject=`🐾 ${+o.d.slice(5,7)}/${+o.d.slice(8)}(${W}) ${o.rest?M.rest[w%M.rest.length]:pk(M.sub)}${left>0?' · D-'+left:ex>0?' · 시험 D-'+ex:''}`;
-  return {subject,html:`<div style="max-width:560px;margin:0 auto;font-family:'Malgun Gothic',sans-serif;color:#3a2e31;background:${bg};border-radius:18px;padding:24px"><div style="font-size:20px;font-weight:bold">🐾 ${esc(pk(M.hi).replace('{n}',WHO()))}</div>${tx(`${md(o.d)} (${W}) · ${o.rest?'쉬는 날':`${o.ph+1}단계 ${PHN[o.ph][0]}`}${left>0?' · 학습 완료 목표까지 D-'+left:''}`)}${o.rest?'':tx(esc(pk(M.in)),c2,15)}<div style="background:#fff;border:1px solid ${ln};border-radius:14px;padding:6px 16px;margin:16px 0">${o.T.map(x=>`<div style="padding:10px 0;border-bottom:1px solid ${ln}"><b style="font-size:16px">${x[0]} ${esc(x[1])}</b>${tx(esc(x[2]))}</div>`).join('')}</div>${al.map(m=>`<div style="background:#fff3cd;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:15px"><b>📌 ${esc(m[2])} · ${md(m[0])}–${md(m[1])}</b></div>`).join('')}<div style="text-align:center;margin:18px 0"><a href="https://yangsolmon.github.io/aba-study/" style="background:${c1};color:#fff;text-decoration:none;font-weight:bold;padding:13px 30px;border-radius:24px;font-size:16px">${o.rest?'복습만 가볍게':pk(M.btn)}</a></div><div style="background:#fff;border:1px dashed ${c1};border-radius:14px;padding:12px 16px"><b style="font-size:15px">💡 ${esc(q1)}</b>${tx('답: '+esc(q2),'#6b5a5e',13)}</div>${tx(`📊 ${md(today())} 기준 · 읽은 쪽 ${Object.keys(REC.pr).length}/${np} · 푼 문항 ${R.filter(r=>REC.r[r]).length}/${R.length}`,'#8a777b',13)}<div style="margin-top:16px;font-size:14px;color:${c2}">🐶 ${esc(o.rest?M.rbye[w%M.rbye.length]:pk(M.bye))}</div></div>`}}
+  return {subject,html:`<div style="max-width:560px;margin:0 auto;font-family:'Malgun Gothic',sans-serif;color:#3a2e31;background:${bg};border-radius:18px;padding:24px"><div style="font-size:20px;font-weight:bold">🐾 ${esc(pk(M.hi).replace('{n}',TBK().who||WHO()))}</div>${tx(`${md(o.d)} (${W}) · ${o.rest?'쉬는 날':`${o.ph+1}단계 ${PHN[o.ph][0]}`}${left>0?' · 학습 완료 목표까지 D-'+left:''}`)}${o.rest?'':tx(esc(pk(M.in)),c2,15)}<div style="background:#fff;border:1px solid ${ln};border-radius:14px;padding:6px 16px;margin:16px 0">${o.T.map(x=>`<div style="padding:10px 0;border-bottom:1px solid ${ln}"><b style="font-size:16px">${x[0]} ${esc(x[1])}</b>${tx(esc(x[2]))}</div>`).join('')}</div>${al.map(m=>`<div style="background:#fff3cd;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:15px"><b>📌 ${esc(m[2])} · ${md(m[0])}–${md(m[1])}</b></div>`).join('')}<div style="text-align:center;margin:18px 0"><a href="https://yangsolmon.github.io/aba-study/" style="background:${c1};color:#fff;text-decoration:none;font-weight:bold;padding:13px 30px;border-radius:24px;font-size:16px">${o.rest?'복습만 가볍게':pk(M.btn)}</a></div><div style="background:#fff;border:1px dashed ${c1};border-radius:14px;padding:12px 16px"><b style="font-size:15px">💡 ${esc(q1)}</b>${tx('답: '+esc(q2),'#6b5a5e',13)}</div>${tx(`📊 ${md(today())} 기준 · 읽은 쪽 ${Object.keys(REC.pr).length}/${np} · 푼 문항 ${R.filter(r=>REC.r[r]).length}/${R.length}`,'#8a777b',13)}<div style="margin-top:16px;font-size:14px;color:${c2}">🐶 ${esc(o.rest?M.rbye[w%M.rbye.length]:pk(M.bye))}</div></div>`}}
 const mailKey=()=>{const b=MB();if(!b.key){b.key=[...crypto.getRandomValues(new Uint8Array(20))].map(x=>x.toString(16).padStart(2,'0')).join('');saveRec()}return b.key};
 const mailScript=()=>`// ABA 학습 앱 · 매일 알림 메일. 받는 사람은 아래 TO 한 곳뿐이며 다른 메일은 읽지 않음
 const KEY = '${mailKey()}';
@@ -948,7 +1085,7 @@ async function mailSync(now){const b=MB();if(!b.url||mailBusy||!MT())return null
   const r=await fetch(b.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:b.key,on:b.on,hour:b.h,now:now?1:0,mails:ms})}),j=await r.json();if(j.ok){b.sy=Date.now();b.last=j.last;saveRec()}return j}catch(e){return {ok:false,err:String(e.message||e)}}finally{mailBusy=0}}
 setInterval(()=>{if(D&&!document.hidden&&REC.mb&&REC.mb.url&&Date.now()-(REC.mb.try||0)>18e5&&Date.now()-(REC.mb.sy||0)>18e5){REC.mb.try=Date.now();mailSync()}},2e4);
 let mailDay=0;
-VIEWS.mail=()=>{if(!MT())return goto('home');setTitle('매일 알림 메일','home');const b=MB(),L=mailPlan();mailDay=Math.min(mailDay,L.length-1);if(!L.length){main.innerHTML='<div class="card">시험일이 지나 보낼 메일이 없음</div>';return}const m=mailOf(L[mailDay]),ok=!!b.url;
+VIEWS.mail=()=>{if(!MT()||(ME&&!isM()&&!(REC.mb||{}).url))return goto('home');setTitle('매일 알림 메일','home');const b=MB(),L=mailPlan();mailDay=Math.min(mailDay,L.length-1);if(!L.length){main.innerHTML='<div class="card">시험일이 지나 보낼 메일이 없음</div>';return}const m=mailOf(L[mailDay]),ok=!!b.url;
   main.innerHTML=`<div class="card hm"><h3>✉️ 매일 아침 학습 메일</h3><p class="small" style="margin:6px 0 12px;line-height:1.65">${esc(MT().to)}로 그날 할 일을 보냄. 인사말·제목·색·오늘의 질문이 날마다 바뀜. 실제로 읽은 쪽과 푼 문항에 맞춰 분량도 달라짐.</p>
     <div class="pst"><span>상태</span><b style="color:var(--${ok&&b.on?'green':'red'})">${ok?b.on?'자동으로 보내는 중':'멈춤':'연결 전 · 아래 설정을 한 번 해야 함'}</b></div>
     <label class="pst"><span>자동 발송</span><input type="checkbox" id="mbo" ${b.on?'checked':''} style="width:22px;height:22px"></label>
@@ -1040,7 +1177,7 @@ function lineChart(L,W){const p=PL(),t=today(),H=Math.round(Math.min(300,W*.62))
    ${t<=p.e?`<path d="M${X(t)} ${top}V${H-b}" stroke="var(--ink)" stroke-opacity=".35"/>`:''}
    <path d="${P(A)}L${X(last[0]).toFixed(1)} ${Y(0)}L${X(p.s)} ${Y(0)}Z" fill="var(--acc)" opacity=".12"/><path d="${P(A)}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
    <text x="${W-r}" y="${Y(100)+17}" text-anchor="end" font-size="15">🏁</text>
-   ${PIMG()?`<image href="${PIMG()}" x="${px-20}" y="${Math.max(top-8,py-32)}" width="40" height="26"/>`:''}<circle cx="${X(last[0])}" cy="${py}" r="5" fill="var(--acc)" stroke="var(--panel)" stroke-width="2"/>
+   ${PIMG()||CHS()[CH()]?`<image href="${PIMG()||CHS()[CH()].src}" x="${px-20}" y="${Math.max(top-8,py-32)}" width="40" height="26"/>`:''}<circle cx="${X(last[0])}" cy="${py}" r="5" fill="var(--acc)" stroke="var(--panel)" stroke-width="2"/>
    <g id="pgx" style="display:none"><path stroke="var(--ink)" d="M0 ${top}V${H-b}"/><circle r="4.5" fill="var(--muted)" stroke="var(--panel)" stroke-width="2"/><circle r="4.5" fill="var(--acc)" stroke="var(--panel)" stroke-width="2"/></g></svg>`}}
 // chapters on the calendar: the pale bar is the planned time, the dark part is what is done
 function chapRows(W){const p=PL(),e=phEnd(),C=cumBook(),tot=C[C.length-1][0],O=bookOrder(),t=today(),span={};O.forEach((x,i)=>{if(!x.p)return;const n=tbChapter(x.p).n,s=span[n]=span[n]||[C[i][0],0,0,0];s[1]=C[i+1][0];s[2]++;if(x.r?REC.r[x.r]:REC.pr[x.p])s[3]+=stepMin(x)});
@@ -1090,7 +1227,7 @@ VIEWS.plan=()=>{setTitle('학습 계획','home');const n=planNow(),p=PL(),e=phEn
 
 /* ================= the white puppy that studies along (own drawing) ================= */
 /* the character picture comes with the locked content (textbook.pup); outfits are placed on its tilted head, in the picture's own pixels */
-const PIMG=()=>D&&D.textbook&&D.textbook.pup;
+const PIMG=()=>CH()==='hin'&&D&&D.textbook&&D.textbook.pup;
 const HEADT='translate(422 226) rotate(11.8)';
 const FIT={hat:k=>`<g transform="translate(461 78) rotate(12) scale(${k==='straw'?6.2:5.6}) translate(-50 -26)">${k==='ribbon'?`<g transform="translate(-4 6)">${WEAR[k][3]}</g>`:WEAR[k][3]}</g>`,
  neck:k=>k==='bow'?`<g transform="translate(405 404) rotate(4) scale(4.6) translate(-50 -90)">${WEAR[k][3]}</g>`:k==='medal'?`<g transform="translate(404 384) scale(4.2) translate(-50 -84)">${WEAR[k][3]}</g>`:`<g transform="translate(400 392) rotate(6) scale(4.5) translate(-50 -86)">${WEAR[k][3]}</g>`,
@@ -1103,7 +1240,7 @@ const wearKey=s=>{const k=gameOn()&&REC.g&&REC.g.doll&&REC.g.doll.on[s];return k
 function charArt(mood,hand,medal){const on=['neck','face','hat',...(hand?['hand']:[])].map(s=>{const k=wearKey(s);return k?FIT[s](k):''}).join(''),sg={joy:'<g fill="none" stroke="#f29db0" stroke-width="13" stroke-linecap="round"><path d="M88 236l-46-10M92 292l-44 18M712 130l40-26M726 352l44 16"/></g>',sad:'<path d="M222 236q-26 42 0 52 26-10 0-52z" fill="#8fd0f0" stroke="#5aa7cf" stroke-width="5"/>',zzz:'<g fill="#9aa7c8" font-weight="800" font-family="sans-serif"><text x="690" y="120" font-size="92">z</text><text x="752" y="50" font-size="66">z</text></g>'}[mood]||'';
   const eye={joy:'M-28 12q28-46 56 0',zzz:'M-28-8q28 40 56 0'}[mood],ey=eye?`<g fill="#ececec"><circle cx="264" cy="193" r="23"/><circle cx="580" cy="259" r="23"/></g><g fill="none" stroke="#111" stroke-width="11" stroke-linecap="round"><path transform="translate(264 193) rotate(10)" d="${eye}"/><path transform="translate(580 259) rotate(10)" d="${eye}"/></g>`:'';
   return `<image href="${PIMG()}" width="900" height="588"/>${ey}${medal?`<circle cx="402" cy="408" r="40" fill="${medal}" stroke="#222" stroke-width="7"/><path d="M402 384l7 16 17 2-13 11 4 17-15-9-15 9 4-17-13-11 17-2z" fill="#fff"/>`:''}${on}${sg}`}
-function pup(mood='hi',cls='',medal=''){if(PIMG())return `<svg class="pup ${cls}" viewBox="95 -50 710 710" aria-hidden="true">${charArt(mood,false,medal)}</svg>`;
+function pup(mood='hi',cls='',medal=''){if(CHS()[CH()])return `<svg class="pup ${cls}" viewBox="${picBox(CH())}" aria-hidden="true">${picArt(CH(),mood,true,false,medal)}</svg>`;if(PIMG())return `<svg class="pup ${cls}" viewBox="95 -50 710 710" aria-hidden="true">${charArt(mood,false,medal)}</svg>`;
  const eye={hi:'<circle cx="38" cy="56" r="4.4"/><circle cx="62" cy="56" r="4.4"/><circle cx="39.6" cy="54.4" r="1.4" fill="#fff"/><circle cx="63.6" cy="54.4" r="1.4" fill="#fff"/>',
    joy:'<path d="M33 57q5-7 10 0M57 57q5-7 10 0" fill="none" stroke="#3d3230" stroke-width="3" stroke-linecap="round"/>',sad:'<circle cx="38" cy="57" r="4"/><circle cx="62" cy="57" r="4"/><path d="M32 49l9-3M68 49l-9-3" stroke="#3d3230" stroke-width="2" stroke-linecap="round"/><path d="M68 62q4 6 0 8q-4-2 0-8z" fill="#8cc8f5"/>',
    zzz:'<path d="M33 56q5 4 10 0M57 56q5 4 10 0" fill="none" stroke="#3d3230" stroke-width="2.6" stroke-linecap="round"/><text x="76" y="24" font-size="13" font-weight="700" fill="#9db4d6">z z</text>'}[mood],
@@ -1111,15 +1248,15 @@ function pup(mood='hi',cls='',medal=''){if(PIMG())return `<svg class="pup ${cls}
   return `<svg class="pup ${cls}" viewBox="0 0 100 100" aria-hidden="true"><path d="M28 30C12 24 5 42 11 58c3 8 11 8 14 1z" fill="#f1e2d3" stroke="#d9c4b0" stroke-width="2"/><path d="M72 30c16-6 23 12 17 28-3 8-11 8-14 1z" fill="#f1e2d3" stroke="#d9c4b0" stroke-width="2"/>
   <path d="M50 18c6-5 11-2 12 2 14 4 20 17 20 33 0 20-14 31-32 31S18 73 18 53c0-16 6-29 20-33 1-4 6-7 12-2z" fill="#fff" stroke="#d9cfc6" stroke-width="2"/><g fill="#3d3230">${eye}<ellipse cx="50" cy="64.5" rx="4.6" ry="3.4"/></g>${mouth}<ellipse cx="28" cy="67" rx="5.5" ry="3.6" fill="#ffc2cb"/><ellipse cx="72" cy="67" rx="5.5" ry="3.6" fill="#ffc2cb"/>
   ${wearOn('neck')||'<path d="M30 83q20 9 40 0l2 7q-22 9-44 0z" fill="#8fd6c0"/><circle cx="50" cy="92" r="4.5" fill="#ffd25e" stroke="#e0a92e" stroke-width="1.2"/>'}${wearOn('face')}${wearOn('hat')}</svg>`}
-const NICK=()=>((D&&D.textbook&&D.textbook.who)||'강아지 선생님').replace(/\s*선생님$/,'');
-const WHO=()=>(D&&D.textbook&&D.textbook.who)||'선생님';
+const NICK=()=>(ME?ME.nick:(D&&D.textbook&&D.textbook.who)||'강아지 선생님').replace(/\s*선생님$/,'');
+const WHO=()=>ME?ME.nick:(D&&D.textbook&&D.textbook.who)||'선생님';
 let PT=0;
 function pupSay(){const h=new Date().getHours(),n=D.textbook?planNow():{f:0,all:0,did:0},st=streak(),w=Object.keys(REC.r).filter(r=>REC.r[r].l===0).length;
   const hi=h<5?'늦은 밤까지 대단함! 이제 눈도 좀 붙이자멍':h<11?'좋은 아침! 오늘도 같이 공부하자멍':h<17?'좋은 오후! 한 문제만 같이 풀자멍':h<22?'좋은 저녁! 오늘 배운 것을 함께 돌아보자멍':'오늘도 수고했음! 가볍게 한 판만 하자멍';
   const L=[hi];if(n.f>=1&&n.all)L.unshift('오늘 학습량 끝! 꼬리가 저절로 흔들린다멍');else if(n.rest)L.unshift('오늘은 쉬어 가는 날! 복습 조금이면 충분하다멍');else if(n.f)L.push(`${Math.round(100*n.f)}% 했음! 남은 건 ${Math.round(n.all-n.did)}분이면 된다멍`);if(st>1)L.push(`${st}일째 이어서 공부 중! 아주 멋지다멍`);if(w)L.push(`틀린 문제 ${w}개가 기다린다멍. 같이 혼내 주자멍`);
   L.push('틀려도 괜찮다멍. 틀린 만큼 똑똑해진다멍','조금씩 매일이 한꺼번에 많이보다 세다멍. 분산 연습의 힘이다멍','잘한 행동은 바로 강화! 한 문제 풀 때마다 토큰 하나씩이다멍','머리를 쓰다듬어 주면 공부 행동이 늘어난다멍. 정적강화다멍');
-  return [L[PT%L.length],n.f>=1&&n.all?'joy':h<5?'zzz':PT%2?'joy':'hi']}
-const homePup=()=>{const [t,m]=pupSay();return `<button class="pupc" id="pupc" aria-label="강아지 쓰다듬기">${pup(m,'wag')}<span class="bub"><b>${esc(WHO())}</b>${esc(t)}</span></button>`};
+  return [tail(L[PT%L.length]),n.f>=1&&n.all?'joy':h<5?'zzz':PT%2?'joy':'hi']}
+const homePup=()=>{const [t,m]=pupSay();return `<button class="pupc" id="pupc" aria-label="캐릭터 쓰다듬기">${pup(m,'wag')}<span class="bub"><b>${esc(WHO())}</b>${esc(t)}</span></button>`};
 
 /* ================= game: a token economy over everything studied here (this device only) ================= */
 const G=()=>{const g=REC.g=REC.g||{};g.x=g.x||0;g.pg=g.pg||{};g.hi=g.hi||{};g.boss=g.boss||{};g.bd=g.bd||{};g.best=g.best||0;
@@ -1146,7 +1283,7 @@ function earn(n,note){if(!gameOn())return;const g=G(),l0=lvOf(g.x),msg=[];g.x+=n
   for(const k in BADGE)if(!g.bd[k]&&BADGE[k][3](g)){g.bd[k]=Date.now();msg.push(`${BADGE[k][2]} 배지 · ${BADGE[k][0]}`)}
   const l=lvOf(g.x);if(l>l0)msg.push(`레벨 ${l} · ${rankOf(l)[1]}`);saveRec();pop(n,note);if(msg.length)cheer(msg)}
 function cheer(msg){let e=$('#gcheer');if(!e){e=document.createElement('div');e.id='gcheer';document.body.append(e);e.onclick=()=>e.remove()}
-  for(const m of msg)e.insertAdjacentHTML('beforeend',`<div>${esc(m)}</div>`);clearTimeout(e.__t);e.__t=setTimeout(()=>e.remove(),4200)}
+  for(const m of msg)e.insertAdjacentHTML('beforeend',`<div>${esc(tail(m))}</div>`);clearTimeout(e.__t);e.__t=setTimeout(()=>e.remove(),4200)}
 const combo=ok=>{COMBO=ok?COMBO+1:0;const g=G();if(COMBO>g.best)g.best=COMBO;return COMBO>=10?5:COMBO>=5?3:COMBO>=3?1:0};
 // every answered question: a right one earns more; the same question pays in full once a day
 function gameMark(ref,ok,was){if(!gameOn())return;const g=G(),d=g.d,again=d.seen[ref];d.q++;if(ok)d.ok++;if(ok&&was&&was.l===0)d.redo++;d.seen[ref]=1;
@@ -1263,6 +1400,7 @@ const wearOn=s=>{const k=gameOn()&&REC.g&&REC.g.doll&&REC.g.doll.on[s];return k&
 function dollSVG(mood='hi',cls=''){const bg=wearOn('bg')||'#ffeef1|<circle cx="24" cy="26" r="7" fill="#ffd9e0"/><circle cx="100" cy="40" r="5" fill="#ffd9e0"/><circle cx="92" cy="14" r="3" fill="#ffd9e0"/>',[c,x]=[bg.slice(0,bg.indexOf('|')),bg.slice(bg.indexOf('|')+1)];
   const sc=SCENE[DOLL().sc]||[];
   if(PIMG())return `<svg class="doll ${cls}" viewBox="0 0 120 130" role="img" aria-label="강아지 인형"><rect width="120" height="130" rx="12" fill="${c}"/>${x}<ellipse cx="57" cy="120" rx="36" ry="4.5" fill="rgba(60,40,40,.15)"/>${sc[4]||''}<g class="dbody"><g transform="translate(-1 41) scale(.137)">${charArt(sc[2]||mood,!sc[2])}</g>${sc[5]||''}</g><g class="puff" fill="#f4f4f4" stroke="#222" stroke-width="1.1"><path d="M36 117q-12-4-8-15-9-9 2-17 0-13 13-12 8-11 18-3 13-4 17 8 12 3 8 15 8 10-3 17-1 9-12 8-9 6-17 0-10 5-18-1z"/></g></svg>`;
+  const pc=CHS()[CH()];if(pc){const z=Math.min(92/pc.w,104/pc.h);return `<svg class="doll ${cls}" viewBox="0 0 120 130" role="img" aria-label="${esc(pc.n)} 인형"><rect width="120" height="130" rx="12" fill="${c}"/>${x}<ellipse cx="60" cy="121" rx="34" ry="4.5" fill="rgba(60,40,40,.15)"/><g class="dbody"><g transform="translate(${60-pc.w*z/2} ${121-pc.h*z}) scale(${z})">${picArt(CH(),mood,true,true)}</g></g></svg>`}
   return `<svg class="doll ${cls}" viewBox="0 0 120 170" role="img" aria-label="강아지 인형"><rect width="120" height="170" rx="16" fill="${c}"/>${x}<ellipse cx="60" cy="160" rx="40" ry="6" fill="rgba(60,40,40,.13)"/>
    <g class="dbody" transform="translate(10 18)"><path d="M78 118q20-4 16-20-3-6-8-2 0 10-12 12z" fill="#fff" stroke="#d9cfc6" stroke-width="2"/><path d="M27 84q-9 52 4 56h38q13-4 4-56z" fill="#fff" stroke="#d9cfc6" stroke-width="2"/><ellipse cx="50" cy="118" rx="14" ry="17" fill="#fff6ee"/><path d="M50 101v34" stroke="#e6d5c5" stroke-width="1.4" stroke-dasharray="3 3"/>
    <ellipse cx="33" cy="139" rx="12" ry="7.5" fill="#fff" stroke="#d9cfc6" stroke-width="2"/><ellipse cx="67" cy="139" rx="12" ry="7.5" fill="#fff" stroke="#d9cfc6" stroke-width="2"/><g fill="#ffc2cb"><circle cx="33" cy="140" r="3"/><circle cx="67" cy="140" r="3"/></g>
@@ -1273,7 +1411,7 @@ function openBox(){const d=DOLL();if(d.box<1)return;d.box--;const no=Object.keys
   saveRec();route();cheer(['🎁 '+t])}
 const SHOW=()=>TBK().chapters.filter(c=>chStar(c).every(Boolean)).map(c=>c.n);
 let DSAY='',DM='hi';
-VIEWS.doll=()=>{if(!gameOn()||!TBK())return goto('game');setTitle(NICK()+' 인형 방','home');const d=DOLL(),w=purse(),have=new Set(SHOW()),say=DSAY||(d.box?'선물 상자가 왔다멍! 얼른 열어 보자멍':'공부한 만큼 예쁘게 꾸며 달라멍');
+VIEWS.doll=()=>{if(!gameOn()||!TBK())return goto('game');setTitle(NICK()+' 인형 방','home');const d=DOLL(),w=purse(),have=new Set(SHOW()),say=tail(DSAY||(d.box?'선물 상자가 왔다멍! 얼른 열어 보자멍':'공부한 만큼 예쁘게 꾸며 달라멍'));
   main.innerHTML=`<div class="card hm gcard dst"><div>${dollSVG(DM,'wagd')}</div><div class="dsd"><div class="bub" style="padding:10px 14px">${esc(say)}</div><div class="dpw">🦴 <b>${w}</b><small>쓸 수 있는 토큰</small></div><div class="small muted">친밀도 ${'💗'.repeat(Math.min(5,1+Math.floor(d.love/10)))} ${d.love}</div>
     <div class="btns" style="margin-top:8px"><button class="btn" id="dpat">✋ 쓰다듬기</button><button class="btn" id="dfeed">🍖 간식 20</button></div>${d.box?`<button class="btn pri" id="dbox" style="width:100%;margin-top:8px">🎁 선물 상자 열기 · ${d.box}개</button>`:''}</div></div>
   ${PIMG()?`<div class="sec-t">${NICK()} 재주 · 친해질수록 늘어남</div><div style="display:flex;flex-wrap:wrap;gap:6px"><button class="chip" id="dpuff">☁️ 솜사탕</button>${Object.entries(SCENE).map(([k,v])=>`<button class="chip ${d.sc===k?'on':''}" data-sc="${k}" ${d.love<v[0]?'style="opacity:.55"':''}>${d.love<v[0]?`🔒 친밀도 ${v[0]}`:v[1]}</button>`).join('')}</div>`:''}
