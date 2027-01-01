@@ -168,6 +168,7 @@ select{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);b
 .ftx.ch .bx{fill:var(--soft);stroke:var(--muted);stroke-width:1.2}.ftx.ch .bg{fill:var(--cg)}.ftx.ch .ln{stroke:var(--ink);stroke-width:1.4;fill:none}.ftx.ch .fa{fill:var(--ink)}.ftx.ch .xx{stroke:var(--s1);stroke-width:2.2;fill:none}
 .ftx.ch .lk{fill:none;stroke:#8b95a1;stroke-width:4}.ftx.ch .lb{fill:#e2b45c;stroke:#b98a35}.ftx.ch .ky{fill:none;stroke:#8b95a1;stroke-width:3.4}.ftx.ch .lf{fill:#3f9a56}.ftx.ch .pt{fill:#c98f63}.ftx.ch .p0{fill:#2f4858}.ftx.ch .p1{fill:#56798d}.ftx.ch .p2{fill:var(--soft);stroke:var(--line)}
 .ftx.ch .v0{fill:#8fb7e6;fill-opacity:.28}.ftx.ch .v1{fill:#8fb7e6;fill-opacity:.42}.ftx.ch .v2{fill:#9aa7b5;fill-opacity:.5}.ftx.ch .vb{fill:none;stroke:var(--ink);stroke-width:2.4}
+.axn{font-size:.9rem;line-height:1.6;margin:8px 2px 0;padding-top:7px;border-top:1px dashed var(--line)}.axn b{color:var(--acc);margin-right:4px}.axn .muted{font-size:.82rem}
 .ftx th,.ftx td{overflow-wrap:break-word}.ftx.wd table{font-size:.9rem}.ftx.wd th,.ftx.wd td{padding:5px 4px}.ftx.sm table{font-size:.8rem}.ftx.sm th,.ftx.sm td{padding:4px 2px}
 @media (max-width:600px){.ftx.st table,.ftx.st tbody,.ftx.st tr,.ftx.st td{display:block;width:auto}.ftx.st thead{display:none}.ftx.st table{font-size:1rem;line-height:1.6}
 .ftx.st tr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 11px;margin-bottom:8px}.ftx.st tr:last-child{margin-bottom:0}.ftx.st td{border:0;padding:3px 0;text-align:left}
@@ -494,9 +495,12 @@ function chartSVG(s,W){const fs=12.5,N=v=>String(+(+v).toPrecision(6)),T=(x,y,t,
     H=bots[n-1]+(s.xtick_labels===false?8:22);if(s.xlabel){o+=T(L+pw/2,H+12,s.xlabel,'middle','b');H+=18}lg=lg.map(a=>a[1])}
   return (lg.length?`<div class="lg">${lg.join('')}</div>`:'')+`<svg viewBox="0 0 ${W} ${Math.ceil(H+2)}" role="img" aria-label="그래프${s.xlabel?' · 가로축 '+esc(s.xlabel):''}">${o}</svg>`}
 const ftx1=s=>esc(s).replace(/&lt;(\/?)(sup|sub|b)&gt;/g,'<$1$2>').replace(/\n/g,'<br>');
+/* 그래프 아래에 가로축·세로축이 무엇인지 적음 */
+function axNote(x){let l=x.ax?x.ax.split('\n'):[];const s=x.c;if(s){const P=s.panels||[],y=[...new Set([s.ylabel,...P.map(p=>p.ylabel)].filter(Boolean))];l=['가로축: '+s.xlabel,'세로축: '+y.join(' / ')+(y.length>1?' (위 그래프부터)':'')];if(s.an)l.push('원본 그림에는 축 이름이 없어 일반적인 뜻을 적음')}
+  return l.length?`<div class="axn">${l.map((a,i)=>{const m=a.match(/^(가로축|세로축|가로 방향): (.*)$/);return m?`<div><b>${m[1]}</b> ${esc(m[2])}</div>`:`<div class="muted">${esc(a)}</div>`}).join('')}</div>`:''}
 function figText(x,cap){const c=cap?`<div class="cap">${fmt(cap)}</div>`:'';
-  if(x.g)return `<div class="ftx ch"><div class="gs">${x.g}</div>${c}</div>`;
-  if(x.c)return `<div class="ftx ch">${chartSVG(x.c,Math.round(Math.max(270,Math.min(630,(main.clientWidth||innerWidth)-32-36-22))))}${c}</div>`;
+  if(x.g)return `<div class="ftx ch"><div class="gs">${x.g}</div>${axNote(x)}${c}</div>`;
+  if(x.c)return `<div class="ftx ch">${chartSVG(x.c,Math.round(Math.max(270,Math.min(630,(main.clientWidth||innerWidth)-32-36-22))))}${axNote(x)}${c}</div>`;
   if(x.l)return `<div class="ftx">${x.ti?`<div class="ti">${ftx1(x.ti)}</div>`:''}${x.l.map(s=>`<p${/^([ㄱ-ㅎ가-하①-⑳]|\d{1,2})[.)]?\s/.test(s)&&/^(.[.)]|\d{1,2}[.)]|[①-⑳])/.test(s)?' class="hg"':''}>${ftx1(s)}</p>`).join('')}${c}</div>`;
   /* 좁은 화면에서 옆으로 넘치는 표: 가로세로를 바꾸고, 안 되면 글자를 줄임 */
   const need=(R,f)=>R[0].reduce((w,_,j)=>w+11+f*Math.max(...R.map(r=>Math.max(0,...String(r[j]??'').replace(/<[^>]+>/g,'').split(/[\s]+/).map(s=>[...s].reduce((n,ch)=>n+(ch.charCodeAt(0)>0x2000?.98:.6),0))))),0);
