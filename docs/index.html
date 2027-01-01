@@ -44,7 +44,7 @@ svg.i{width:1.25em;height:1.25em;stroke:currentColor;fill:none;stroke-width:1.8;
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 8px) 8px 8px;display:flex;align-items:center;gap:4px}
 header h2{margin:0;font-size:1.06rem;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:4px}
 .hbtn{border:0;background:none;width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--sub)}
-.hbtn:active{background:var(--soft)}
+.hbtn:active{background:var(--soft)}.hout{border:1px solid var(--line);background:none;color:var(--sub);border-radius:999px;font:inherit;font-size:.82rem;padding:7px 12px;margin-right:4px;white-space:nowrap;flex:none}.hout:active{background:var(--soft)}.hout.hidden{display:none}
 .hbtn.on{color:#d9a21b}.hbtn.on svg{fill:#d9a21b}
 main{max-width:720px;margin:0 auto;padding:16px 16px calc(env(safe-area-inset-bottom) + 96px)}
 nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:6;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
@@ -328,7 +328,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
  </div>
 </div>
 <div id="app" class="hidden">
- <header><button class="hbtn" id="back" aria-label="뒤로"></button><h2 id="title">홈</h2><button class="hbtn hidden" id="hstar" aria-label="북마크"></button></header>
+ <header><button class="hbtn" id="back" aria-label="뒤로"></button><h2 id="title">홈</h2><button class="hbtn hidden" id="hstar" aria-label="북마크"></button><button class="hout hidden" id="hout">로그아웃</button></header>
  <main id="main"></main>
  <nav class="tabs" id="tabs">
   <button data-go="home"></button><button data-go="textbook"></button><button data-go="topics"></button><button data-go="practice"></button><button data-go="strategy"></button><button data-go="stats"></button>
@@ -474,6 +474,7 @@ window.addEventListener('hashchange',()=>{ttsStop();route()});
 back.onclick=()=>history.length>1?history.back():goto('home');
 tabs.onclick=e=>{const b=e.target.closest('button');if(b)goto(b.dataset.go)};
 function setTitle(t,tab){title.textContent=t;for(const b of tabs.children)b.classList.toggle('on',b.dataset.go===tab);
+  const hp=location.hash.slice(1)||'home';hout.classList.toggle('hidden',!ME||!CLUB()||!(ROOTS.includes(hp)||hp==='me'||hp==='members'));hout.onclick=()=>{if(confirm(ME.nick+' 계정에서 로그아웃할까? 학습 기록은 그대로 남음'))logout(hout)};
   hstar.classList.add('hidden');back.style.visibility=ROOTS.includes(location.hash.slice(1)||'home')?'hidden':'visible'}
 function route(){if(!D)return;const gate=!!CLUB()&&!ME;document.body.classList.toggle('gate',gate);if(gate){document.querySelector('.qnav')?.remove();document.body.classList.remove('inquiz');clubGate();scrollTo(0,0);return}const h=decodeURIComponent(location.hash.slice(1))||'home';const [name,...args]=h.split('/');
   document.querySelector('.qnav')?.remove();document.getElementById('zoom')?.remove();document.body.classList.toggle('inquiz',name==='quiz');
@@ -949,6 +950,7 @@ VIEWS.rank=async(k='x')=>{const KS={x:['이번 주','점'],st:['연속','일'],p
   <p class="small muted" style="line-height:1.7">점수는 문제를 풀고 교과서를 읽으면 쌓이고, 일요일마다 새로 시작함. 미니게임 점수는 하루 60점까지만 들어감. 다른 회원에게는 닉네임·캐릭터·이 네 가지 수와 지금 온라인인지만 보임. <button class="lnk" data-go="me">나를 보이지 않게 하려면 내 계정</button></p>`;
   main.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goto(b.dataset.go))};
 /* --- my account --- */
+async function logout(b){b.disabled=true;try{const ok=await clubPush();if(!ok&&SY().d&&!confirm('아직 올리지 못한 기록이 있음. 기록은 이 기기에 남고 다음 로그인 때 올라감. 로그아웃할까?'))return;const k=rk(),sk=syKey();await api({do:'out'});if(!SY().d&&!REC.mb){localStorage.removeItem(k);localStorage.removeItem(sk)}clubOut('로그아웃했음')}finally{b.disabled=false}}
 VIEWS.me=()=>{setTitle(ME?'내 계정':'캐릭터 고르기','home');const s=ME&&SY(),inp=(i,p,a)=>`<input id="${i}" class="gsel" type="password" placeholder="${p}" autocomplete="${a}" maxlength="64" style="width:100%;box-sizing:border-box;margin-bottom:8px">`;
   main.innerHTML=`<div class="card hm" style="display:flex;align-items:center;gap:14px"><div style="font-size:5rem;line-height:1">${face(CH())}</div><div><h3 style="margin:0">${esc(WHO())}</h3><div class="small muted">${ME?`${REC.nm==='ch'?esc(ME.nick)+' · ':''}${ME.role==='master'?'👑 마스터':'회원'}<br>${s.d?'올릴 기록이 있음':'기록이 모두 저장됨'}`:'이 기기에서 쓰는 캐릭터'}</div></div></div>
   <div class="card hm"><h3>캐릭터</h3>${pickCh(CH(),'data-cc')}</div>
@@ -964,7 +966,7 @@ VIEWS.me=()=>{setTitle(ME?'내 계정':'캐릭터 고르기','home');const s=ME&
   const prof=async c=>{if(!ME){REC.ch=c;saveRec();return route()}const j=await api({do:'prof',ch:c});if(!j.ok)return toast(cerr(j));meSet({...ME,...j.me});toast('바꿨음');route()};
   main.querySelectorAll('[data-cc]').forEach(b=>b.onclick=()=>prof(b.dataset.cc));if(!ME)return;
   msy.onclick=async()=>{msy.disabled=true;if(!SY().d)await clubPull();toast(await clubPush()?'저장했음':'저장하지 못했음. 잠시 뒤 다시 할 것');route()};$('#mms')?.addEventListener('click',()=>goto('members'));
-  mlo.onclick=async()=>{mlo.disabled=true;const ok=await clubPush();if(!ok&&SY().d&&!confirm('아직 올리지 못한 기록이 있음. 기록은 이 기기에 남고 다음 로그인 때 올라감. 로그아웃할까?')){mlo.disabled=false;return}const k=rk(),sk=syKey();await api({do:'out'});if(!SY().d&&!REC.mb){localStorage.removeItem(k);localStorage.removeItem(sk)}clubOut('로그아웃했음')};
+  mlo.onclick=()=>logout(mlo);
   if($('#msf'))$('#msf').onsubmit=async e=>{e.preventDefault();const n=$('#ms-n').value.trim().replace(/ +/g,' '),p=$('#ms-1').value;if(!NKR.test(n))return toast('닉네임은 한글·영어·숫자 12자까지');if(p.length<8||p!==$('#ms-2').value)return toast('마스터 비밀번호를 8자 이상으로 두 번 같게 넣을 것');
     if(!confirm(`새 마스터 계정 '${n}'을 만들고 ${ME.nick}을 일반 회원으로 바꿀까?`))return;const b=$('#msg');b.disabled=true;const id=await nid(n),j=await api({do:'split',who:id,nick:n,ch:ME.ch,next:await proof(id,p),proof:await proof(ME.id,$('#ms-0').value)});
     if(!j.ok){if(b.isConnected)b.disabled=false;return toast(j.err==='bad'?'지금 비밀번호가 맞지 않음':cerr(j))}

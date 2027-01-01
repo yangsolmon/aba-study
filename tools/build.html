@@ -55,11 +55,19 @@ f.onsubmit=async e=>{e.preventDefault();msg.className='';
  if(p1.value!==p2.value){msg.className='bad';msg.textContent='두 비밀번호가 다릅니다.';return}
  if(p1.value.length<8){msg.className='bad';msg.textContent='8자 이상으로 정하세요.';return}
  b.disabled=true;msg.textContent='열쇠를 만드는 중… (몇 초 걸립니다)';
- const salt=crypto.getRandomValues(new Uint8Array(16));
+ let salt=crypto.getRandomValues(new Uint8Array(16)),same=false;
  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(p1.value),'PBKDF2',false,['deriveKey']);
- const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:ITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt']);
+ const derive=(salt,use)=>crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:ITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,[use]);
+ // the same password as before keeps the old salt: only what changed is encrypted, the recordings already published stay valid
+ let c=null;try{const r=await fetch('/docs/core.json',{cache:'no-store'});if(r.ok)c=await r.json()}catch(e){}
+ if(c){const u=x=>Uint8Array.from(atob(x),q=>q.charCodeAt(0)),old=u(c.salt),k=await derive(old,'decrypt');
+  try{await crypto.subtle.decrypt({name:'AES-GCM',iv:u(c.iv)},k,u(c.ct));same=true;salt=old}catch(e){}
+  if(!same&&f.dataset.sure!==p1.value.length+''){f.dataset.sure=p1.value.length;p1.value='';p2.value='';m.value=0;b.disabled=false;msg.className='bad';
+   msg.textContent='지금 앱의 비밀번호와 다릅니다. 잘못 넣었다면 지금 비밀번호를 다시 넣으세요.\n정말 새 비밀번호로 바꾸려면 새 비밀번호를 한 번 더 넣고 누르세요(전체를 다시 암호화하고, 모든 회원이 새 비밀번호를 써야 합니다).';return}}
+ delete f.dataset.sure;
+ const key=await derive(salt,'encrypt');
  p1.value='';p2.value='';m.value=0;
- const ok=await build(key,salt,false);
+ const ok=await build(key,salt,same);
  if(ok&&auto.checked){KEEP={key,salt};f.hidden=true;forget.hidden=false;st.textContent=WAIT(now());await keyPut(KEEP).catch(e=>{st.textContent+=' (열쇠를 보관하지 못해 이 탭을 닫으면 꺼집니다: '+e.message+')'})}
  else if(ok)await keyDel().catch(()=>{});
  b.disabled=false};
