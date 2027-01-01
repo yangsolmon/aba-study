@@ -80,6 +80,12 @@ nav.tabs button.on svg{stroke-width:2.2}
 .dsh{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}.dsh div{text-align:center;border-radius:12px;background:var(--panel);border:1px solid var(--line);padding:8px 2px;opacity:.5}.dsh .on{opacity:1;border-color:#f29db0}.dsh .pup{font-size:2.4rem}.dsh span{display:block;font-size:1.5rem;line-height:2.4rem;filter:grayscale(1)}.dsh small{display:block;font-size:.68rem;color:var(--muted)}
 .puff{opacity:0;transform-box:fill-box;transform-origin:50% 100%;transform:scale(.5);transition:.3s}.puffed .puff{opacity:1;transform:scale(1)}.dbody{transition:opacity .2s}.puffed .dbody{opacity:0}
 @media (prefers-reduced-motion:reduce){.wagd .dbody{animation:none}}
+.axt{font-size:11.5px;fill:var(--muted)}.ggb{position:relative;height:10px;border-radius:6px;background:var(--soft);margin:6px 0}.ggb i{display:block;height:100%;border-radius:6px;background:var(--acc)}.ggb u{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 1.5px var(--panel)}.ggb.big{height:16px;margin:12px 0 8px}
+.hpg{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-top:1px solid var(--line);margin-top:12px;padding:12px 0 0;cursor:pointer}.hpg b{font-size:.92rem}.hpg small{font-size:.76rem}
+.pgb{font-size:2.4rem;font-weight:800;line-height:1.15}.pgs{font-weight:700;font-size:.92rem;color:var(--green)}.pgs.late{color:var(--amber)}.pgi{padding:10px 0;border-top:1px solid var(--line)}.pgi:first-child{border:0;padding-top:0}
+.pgk{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--sub);margin-bottom:8px}.pgk span{display:inline-flex;align-items:center;gap:6px}.pgk i{display:inline-block;width:20px}.pgk .sq{width:14px;height:10px;border-radius:3px;background:var(--acc)}.pgk .st{width:14px;height:14px;border-radius:4px}
+.pgt{width:100%;margin-top:6px;border-collapse:collapse}.pgt th,.pgt td{padding:4px 6px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.pgt th:first-child,.pgt td:first-child{text-align:left}
+.stb{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}.stm{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:4px}.stm small{text-align:center;font-size:.62rem;color:var(--muted)}.stm i{aspect-ratio:1;border-radius:6px;background:var(--soft);font-style:normal;font-size:.68rem;color:var(--muted);display:grid;place-items:center}.stm .no{background:none}.stm .out{background:none;opacity:.4}.rs{background:none!important;border:1px dashed var(--line)}.s1{background:color-mix(in srgb,var(--acc) 22%,var(--panel))!important;color:var(--ink)!important}.s2{background:color-mix(in srgb,var(--acc) 48%,var(--panel))!important;color:var(--ink)!important}.s3{background:#ffd9e0!important;font-size:.8rem!important}.stm .td{outline:2px solid var(--ink)}
 #gpop{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 64px);transform:translate(-50%,-8px);z-index:60;background:#3a2c07;color:#ffd873;border:1px solid #e0a92e;border-radius:999px;padding:6px 16px;font-weight:800;opacity:0;pointer-events:none;white-space:nowrap}#gpop small{font-weight:600}#gpop.on{animation:gpop 1.5s ease-out}
 @keyframes gpop{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}15%{opacity:1;transform:translate(-50%,0) scale(1.06)}75%{opacity:1;transform:translate(-50%,-4px)}100%{opacity:0;transform:translate(-50%,-22px)}}
 #gcheer{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 88px);transform:translateX(-50%);z-index:60;width:max-content;max-width:calc(100vw - 32px);cursor:pointer}#gcheer div{background:#e0a92e;color:#2b2002;font-weight:800;font-size:.9rem;border-radius:12px;padding:9px 16px;margin-top:6px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3)}
@@ -779,7 +785,7 @@ VIEWS.stats=()=>{setTitle('학습 기록','stats');
   main.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>{REC.fs=+b.dataset.fs;saveRec();applyFs();route()});
   lk.onclick=()=>lockNow(false);fg.onclick=()=>{idbDel();toast('다음부터 비밀번호를 입력합니다')};
   hn.onclick=()=>{delete REC.hint;saveRec();goto('home')};
-  rs.onclick=()=>{if(confirm('풀이 기록·북마크·O/X 기록·게임 토큰을 모두 지웁니다. 되돌릴 수 없습니다.')){REC={r:{},bm:{},ox:{},day:{},tbr:{},pr:{},gd:{},mk:[],dl:{},fs:REC.fs,exd:REC.exd,pl:{...PL(),s:today()},ml:REC.ml,gOff:REC.gOff};saveRec();route()}};
+  rs.onclick=()=>{if(confirm('풀이 기록·북마크·O/X 기록·게임 토큰을 모두 지웁니다. 되돌릴 수 없습니다.')){REC={r:{},bm:{},ox:{},day:{},tbr:{},pr:{},gd:{},mk:[],dl:{},dn:{},fs:REC.fs,exd:REC.exd,pl:{...PL(),s:today()},ml:REC.ml,gOff:REC.gOff};saveRec();route()}};
   wireRefs(main)};
 
 /* ================= study plan: everything once by phase 1, then spaced review, done by the goal date ================= */
@@ -796,7 +802,7 @@ const studyDays=(a,b)=>{let n=0;for(let d=a;d<=b;d=addD(d,1))if(!isRest(d))n++;r
 // spaced review of one question: box 1 = missed (again tomorrow), 2 = right once (again in 12 days), 3 = learnt for good
 const boxOf=r=>r.b??(r.l?2:1),nextOf=r=>r.n??dayOf(r.t+(r.l?12:1)*DAY);
 const isDue=(r,d)=>nextOf(r)<=d&&(boxOf(r)<3||phaseOf(d)>=2);
-function srs(r,ok,fresh,due){const t=today();if(fresh)r.f=t;if(!ok)r.b=1;else if(fresh)r.b=2;else if(due)r.b=Math.min(3,boxOf(r)+1);else{r.b=boxOf(r);r.n=nextOf(r);return}r.n=addD(t,IVL[r.b])}
+function srs(r,ok,fresh,due){const t=today();if(fresh)r.f=t;if(!ok)r.b=1;else if(fresh)r.b=2;else if(due)r.b=Math.min(3,boxOf(r)+1);else{r.b=boxOf(r);r.n=nextOf(r);return}if(r.b>=3)r.m=r.m||t;else delete r.m;r.n=addD(t,IVL[r.b])}
 const planRefs=()=>[...bankRefs(),...mockRefs()];
 let BKO=null;
 function bookOrder(){if(BKO)return BKO;const T=TBK(),by={},rest=[];for(const r of planRefs()){const p=(T.ref_pages[r]||[])[0];p&&T.pages[p]?(by[p]=by[p]||[]).push(r):rest.push(r)}
@@ -822,7 +828,7 @@ function planNow(){const t=today(),d=planDay(),p=Object.values(REC.pr).filter(x=
 const newRefs=()=>bookOrder().filter(x=>x.r&&!REC.r[x.r]).map(x=>x.r);
 const nextPage=()=>{const x=bookOrder().find(x=>!x.r&&!REC.pr[x.p]);return x?x.p:0};
 // after each bit of work: three bundles a day, a rest after each
-function planTick(){if(!TBK())return;const n=planNow(),k=n.all?Math.min(3,Math.floor(n.f*3+.001)):0;REC.dl[today()]=1;
+function planTick(){if(!TBK())return;const n=planNow(),k=n.all?Math.min(3,Math.floor(n.f*3+.001)):0;REC.dl[today()]=1;(REC.dn=REC.dn||{})[today()]=Math.max(REC.dn[today()]||0,+n.f.toFixed(2));saveRec();
   if(k>n.ch){REC.pd.ch=k;saveRec();if(k<3)cheer([`🦴 ${k}번째 묶음 끝! 5분 쉬고 오자멍`]),earn(10,'묶음');else if(!n.ok){REC.pd.ok=1;saveRec();if(gameOn())DOLL().box++;cheer(['🎉 오늘 학습량 완료! 남은 시간은 푹 쉬어도 된다멍',...(gameOn()?['🎁 인형 방에 선물 상자가 왔다멍']:[])]);earn(50,'오늘 완료')}}}
 let rdT=0;
 function planPage(p){clearTimeout(rdT);rdT=setTimeout(()=>{if(location.hash!=='#tb/'+p||document.hidden||REC.pr[p])return;REC.pr[p]=today();saveRec();planTick()},15000)}
@@ -846,7 +852,7 @@ function homeToday(){if(!TBK())return '';const n=planNow(),W='일월화수목금
    <div class="pmd"><span class="small muted">오늘 컨디션</span>${MOOD.map(([v,l])=>`<button class="chip ${n.mood===v?'on':''}" data-mood="${v}">${l}</button>`).join('')}</div>
    ${planTasks(n)}
    <div class="hwk">${ds.map(([w,x],k)=>`<div class="${k===6?'on':''}"><small>${x||''}</small><i style="height:${x?Math.max(4,Math.round(34*x/mx)):3}px;${x?'':'background:var(--soft)'}"></i><span>${w}</span></div>`).join('')}</div>
-   <button class="btn" data-go="plan" style="width:100%;margin-top:12px">🗓️ 4월까지 전체 계획 보기</button></div>`}
+   ${homeProg()}<div class="btns" style="margin-top:10px"><button class="btn" data-go="prog" style="flex:1">📊 진도표</button><button class="btn" data-go="plan" style="flex:1">🗓️ 전체 계획</button></div></div>`}
 function wirePlan(stay){main.querySelectorAll('[data-mood]').forEach(b=>b.onclick=()=>{planDay().mood=+b.dataset.mood;planDay(true);stay()});
   $('#mlx')?.addEventListener('click',e=>{(REC.ml=REC.ml||{})[e.target.dataset.m]=1;saveRec();stay()});
   main.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{const k=b.dataset.pk,n=planNow(),few=(L,x)=>L.slice(0,x>0&&x<15?x:10);
@@ -858,10 +864,76 @@ function wirePlan(stay){main.querySelectorAll('[data-mood]').forEach(b=>b.onclic
 function forecast(){const t=today(),e=phEnd(),n=planNow(),L=bookOrder().filter(x=>openStep(x,t)).slice(n.tp+n.tq),days=[],fin={};let i=0;const tot=L.reduce((a,x)=>a+stepMin(x),0);
   for(const c of TBK().chapters)fin[c.n]=null;const q=L.length?newQuota(tot,addD(t,1)):0;let d=t,acc=0,used=0;
   while(i<L.length&&days.length<400){d=addD(d,1);const o={d,a:0,b:0,q:0,rest:isRest(d)};if(!o.rest){acc+=q;while(i<L.length&&used<acc-.001){const x=L[i++];used+=stepMin(x);if(x.r)o.q++;else{o.a=o.a||x.p;o.b=x.p}if(x.p)fin[tbChapter(x.p).n]=d}}days.push(o)}return {days,fin}}
+/* ================= progress chart: where the plan says to be, and where the work is ================= */
+// overall = pages read 30 + questions tried 30 + questions learnt for good 30 + guides read again 10
+const MASC=[[0,0],[.07,0],[.13,.03],[.2,.075],[.27,.135],[.33,.19],[.4,.22],[.47,.3],[.53,.36],[.6,.43],[.65,.47],[.73,.71],[.8,.85],[.87,.95],[1,1]];   // from a trial run of the whole plan
+const mixP=(r,q,m,g)=>100*(.3*r+.3*q+.3*m+.1*g);
+let CUM=null;
+function cumBook(){if(CUM)return CUM;const o=[[0,0,0]];let m=0,p=0,q=0;for(const x of bookOrder()){m+=stepMin(x);x.r?q++:p++;o.push([m,p,q])}return CUM=o}
+function goalAt(d){const p=PL(),e=phEnd(),C=cumBook(),tot=C[C.length-1];if(d<p.s)return {r:0,q:0,m:0,g:0,all:0};
+  const f=d>=e[0]?1:studyDays(p.s,d)*(isRest(p.s)&&d===p.s?0:1)/studyDays(p.s,e[0]),M=f*tot[0];let a=0,b=C.length-1;while(a<b){const k=(a+b+1)>>1;C[k][0]<=M+.001?a=k:b=k-1}
+  const x=Math.min(1,(gapD(p.s,d)+1)/(gapD(p.s,p.e)+1));let m=1;for(let i=1;i<MASC.length;i++)if(x<=MASC[i][0]){const [u,v]=MASC[i-1],[w,z]=MASC[i];m=v+(z-v)*(x-u)/(w-u);break}
+  const g=d<=e[0]?0:d>=e[1]?1:studyDays(addD(e[0],1),d)/studyDays(addD(e[0],1),e[1]),o={r:C[a][1]/tot[1],q:C[a][2]/tot[2],m,g};o.all=mixP(o.r,o.q,o.m,o.g);return o}
+// every finished thing with its day, so the line can be drawn back to the start
+function doneLog(){const s=PL().s,T=TBK(),R=planRefs(),L={r:[],q:[],m:[],g:[]},c=d=>d<s?s:d;for(const p in REC.pr)if(T.pages[p])L.r.push(c(REC.pr[p]));
+  for(const k of R){const r=REC.r[k];if(!r)continue;L.q.push(c(r.f||s));if(boxOf(r)>=3)L.m.push(c(r.m||dayOf(r.t)))}for(const n in REC.gd)L.g.push(c(REC.gd[n]));for(const k in L)L[k].sort();L.n={r:Object.keys(T.pages).length,q:R.length,m:R.length,g:T.chapters.length};return L}
+const upTo=(a,d)=>{let n=0;while(n<a.length&&a[n]<=d)n++;return n};
+const nowAt=(L,d)=>{const v=k=>upTo(L[k],d)/L.n[k];return {r:v('r'),q:v('q'),m:v('m'),g:v('g'),all:mixP(v('r'),v('q'),v('m'),v('g'))}};
+function standing(L=doneLog()){const t=today(),y=addD(t,-1),now=nowAt(L,t),g=goalAt(t),p=PL();let d=p.s,k=0;
+  if(now.all>=g.all-.001){let n=0;d=t;while(d<p.e&&goalAt(addD(d,1)).all<=now.all){d=addD(d,1);if(!isRest(d))n++}k=n}
+  else{d=t;let n=0;while(d>=p.s&&goalAt(addD(d,-1)).all>now.all+.001){d=addD(d,-1);if(!isRest(d))n--}k=n}
+  const st=now.all>=99.9?['🏆','목표 달성!','ok']:k>=1?['🚀',`계획보다 ${k}일 앞섬`,'ok']:now.all>=g.all-.001?['✅','오늘 목표까지 끝냄','ok']:k>=-1&&k<=0?['🙂','계획대로 가는 중','ok']:['🐢',`${-k}일치 남음 · 남은 날에 나누어 들어감`,'late'];return {now,goal:g,k,st}}
+// one bar with a mark where the plan says to be today
+const gauge=(v,g,big)=>`<div class="ggb ${big?'big':''}"><i style="width:${Math.min(100,v)}%"></i>${g>0?`<u style="left:${Math.min(99.5,g)}%"></u>`:''}</div>`;
+const pc=x=>x>=10||x<.05?Math.round(x)+'%':x.toFixed(1)+'%';
+function homeProg(){const s=standing();return `<button class="hpg" data-go="prog" aria-label="진도표 보기"><span class="row" style="justify-content:space-between"><b>📊 전체 진도 ${pc(s.now.all)}</b><small>${s.st[0]} ${s.st[1]}</small></span>${gauge(s.now.all,s.goal.all)}<small class="muted">세로선이 오늘의 목표 ${pc(s.goal.all)} · 눌러서 진도표 보기</small></button>`}
+function lineChart(L,W){const p=PL(),t=today(),H=Math.round(Math.min(300,W*.62)),l=34,r=14,top=26,b=26,N=gapD(p.s,p.e),X=d=>l+(W-l-r)*Math.max(0,Math.min(N,gapD(p.s,d)))/Math.max(1,N),Y=v=>H-b-(H-b-top)*v/100;
+  const G=[],A=[];for(let d=p.s;d<=p.e;d=addD(d,1)){G.push([d,goalAt(d).all]);if(d<=t)A.push([d,nowAt(L,d).all])}
+  const P=a=>a.map(([d,v],i)=>(i?'L':'M')+X(d).toFixed(1)+' '+Y(v).toFixed(1)).join(''),e=phEnd(),last=A[A.length-1]||[p.s,0],ms=[];for(let d=p.s.slice(0,8)+'01';d<=p.e;){if(d>=p.s)ms.push(d);const q=new Date(d+'T12:00');q.setMonth(q.getMonth()+1);d=dayOf(q.getTime())}
+  const px=Math.max(l+18,Math.min(W-r-20,X(last[0]))),py=Y(last[1]);
+  return {G,A,X,Y,H,l,r,N,svg:`<svg id="pgl" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="전체 진도: 목표 ${pc(goalAt(t).all)}, 현재 ${pc(last[1])}" style="display:block;touch-action:pan-y">
+   ${[0,50,100].map(v=>`<path d="M${l} ${Y(v)}H${W-r}" stroke="var(--line)"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end" class="axt">${v}%</text>`).join('')}
+   ${[p.s,...e.slice(0,2)].map((d,i)=>`${i?`<path d="M${X(d)} ${top}V${H-b}" stroke="var(--line)" stroke-dasharray="2 4"/>`:''}`).join('')}${[[p.s,e[0]],[e[0],e[1]],[e[1],e[2]]].map(([a,c],i)=>`<text x="${(X(a)+X(c))/2}" y="14" text-anchor="middle" class="axt">${W<420&&i===2?'실전':PHN[i][0]}</text>`).join('')}
+   ${ms.map(d=>`<text x="${X(d)}" y="${H-7}" class="axt" text-anchor="${X(d)<l+12?'start':'middle'}">${+d.slice(5,7)}월</text>`).join('')}<text x="${W-r}" y="${H-7}" class="axt" text-anchor="end">${+p.e.slice(5,7)}/${+p.e.slice(8)}</text>
+   <path d="${P(G)}" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 5" stroke-linejoin="round"/>
+   ${t<=p.e?`<path d="M${X(t)} ${top}V${H-b}" stroke="var(--ink)" stroke-opacity=".35"/>`:''}
+   <path d="${P(A)}L${X(last[0]).toFixed(1)} ${Y(0)}L${X(p.s)} ${Y(0)}Z" fill="var(--acc)" opacity=".12"/><path d="${P(A)}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+   <text x="${W-r}" y="${Y(100)+17}" text-anchor="end" font-size="15">🏁</text>
+   ${PIMG()?`<image href="${PIMG()}" x="${px-20}" y="${Math.max(top-8,py-32)}" width="40" height="26"/>`:''}<circle cx="${X(last[0])}" cy="${py}" r="5" fill="var(--acc)" stroke="var(--panel)" stroke-width="2"/>
+   <g id="pgx" style="display:none"><path stroke="var(--ink)" d="M0 ${top}V${H-b}"/><circle r="4.5" fill="var(--muted)" stroke="var(--panel)" stroke-width="2"/><circle r="4.5" fill="var(--acc)" stroke="var(--panel)" stroke-width="2"/></g></svg>`}}
+// chapters on the calendar: the pale bar is the planned time, the dark part is what is done
+function chapRows(W){const p=PL(),e=phEnd(),C=cumBook(),tot=C[C.length-1][0],O=bookOrder(),t=today(),span={};O.forEach((x,i)=>{if(!x.p)return;const n=tbChapter(x.p).n,s=span[n]=span[n]||[C[i][0],0,0,0];s[1]=C[i+1][0];s[2]++;if(x.r?REC.r[x.r]:REC.pr[x.p])s[3]+=stepMin(x)});
+  const days=[];for(let d=p.s;d<=e[0];d=addD(d,1))if(!isRest(d))days.push(d);if(!days.length)days.push(p.s);const at=m=>days[Math.max(0,Math.min(days.length-1,Math.ceil(m/tot*days.length)-1))],as=m=>days[Math.min(days.length-1,Math.floor(m/tot*days.length+.0001))];
+  return TBK().chapters.map(c=>{const s=span[c.n]||[0,1,0,0],a=as(s[0]),z=at(s[1]),f=Math.min(1,s[3]/Math.max(1,s[1]-s[0]));return {c,a,z,f,st:f>=.999?'done':t>z?'late':t>=a?'now':'wait'}})}
+const CST={done:['✅','끝냄'],now:['✏️','지금 할 차례'],late:['🐢','조금 밀림'],wait:['','아직 차례 전']};
+function ganttChart(R,W){const p=PL(),e=phEnd(),t=today(),l=46,r=42,h=22,top=22,H=top+R.length*h+6,N=Math.max(1,gapD(p.s,e[0])+1),X=d=>l+(W-l-r)*Math.max(0,Math.min(N,gapD(p.s,d)))/N,ms=[];for(let d=p.s.slice(0,8)+'01';d<=e[0];){if(d>=p.s)ms.push(d);const q=new Date(d+'T12:00');q.setMonth(q.getMonth()+1);d=dayOf(q.getTime())}
+  return `<svg id="pgg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="장별 일정과 진도">${ms.map(d=>`<path d="M${X(d)} ${top-4}V${H}" stroke="var(--line)"/><text x="${X(d)+3}" y="13" class="axt">${+d.slice(5,7)}월</text>`).join('')}
+   ${R.map((x,i)=>{const y=top+i*h,x0=X(x.a),w=Math.max(9,X(addD(x.z,1))-x0);return `<g data-pc="${i}" style="cursor:pointer"><rect x="0" y="${y}" width="${W}" height="${h}" fill="${x.st==='now'?'var(--accbg)':'transparent'}"/><text x="4" y="${y+15}" class="axt" style="fill:var(--ink);${x.st==='now'?'font-weight:800':''}">${x.c.n}장</text><rect x="${x0}" y="${y+6}" width="${w}" height="10" rx="4" fill="var(--acc)" opacity=".24"/>${x.f>0?`<rect x="${x0}" y="${y+6}" width="${Math.max(4,w*x.f)}" height="10" rx="4" fill="var(--acc)"/>`:''}<text x="${W-3}" y="${y+15}" text-anchor="end" class="axt">${CST[x.st][0]||''} ${x.f>0&&x.f<.999?Math.round(100*x.f)+'%':''}</text></g>`}).join('')}
+   ${t<=e[0]?`<path d="M${X(t)+(W-l-r)/N/2} ${top-4}V${H}" stroke="var(--ink)" stroke-width="1.5" stroke-opacity=".55" pointer-events="none"/>`:''}</svg>`}
+// stamp board: one small square a day
+function stampBoard(){const p=PL(),t=today(),out=[];let m=p.s.slice(0,7);while(m<=p.e.slice(0,7)){const first=m+'-01',n=new Date(+m.slice(0,4),+m.slice(5),0).getDate(),c=[];for(let i=0;i<wd(first);i++)c.push('<i class="no"></i>');
+   for(let k=1;k<=n;k++){const d=m+'-'+String(k).padStart(2,'0'),f=(REC.dn||{})[d]||0,some=f>0||REC.day[d]||REC.dl[d],on=d>=p.s&&d<=p.e;c.push(`<i class="${!on?'out':f>=1?'s3':f>=.5?'s2':some&&d<=t?'s1':isRest(d)?'rs':''} ${d===t?'td':''}" title="${md(d)} · ${f>=1?'다 함':some&&d<=t?Math.round(f*100)+'%':isRest(d)?'쉬는 날':d<t?'쉼':'예정'}">${f>=1?'🐾':k}</i>`)}
+   out.push(`<div><b class="small">${+m.slice(5)}월</b><div class="stm">${[...'일월화수목금토'].map(w=>`<small>${w}</small>`).join('')}${c.join('')}</div></div>`);const q=new Date(first+'T12:00');q.setMonth(q.getMonth()+1);m=dayOf(q.getTime()).slice(0,7)}return `<div class="stb">${out.join('')}</div>`}
+VIEWS.prog=()=>{if(!TBK())return goto('home');setTitle('진도표','home');planNow();const L=doneLog(),s=standing(L),t=today(),p=PL(),W=Math.max(280,Math.min(760,main.clientWidth-62)),LC=lineChart(L,W),R=chapRows(W),cnt=k=>R.filter(x=>x.st===k).length,full=Object.entries(REC.dn||{}).filter(([d,f])=>f>=1&&d>=p.s).length;
+  const it=(ic,nm,k,u)=>{const have=L[k].length,want=Math.round(s.goal[k]*L.n[k]),df=have-want;return `<div class="pgi"><div class="row" style="justify-content:space-between"><b>${ic} ${nm}</b><span class="small"><b>${have}</b><span class="muted"> / ${L.n[k]}${u}</span></span></div>${gauge(100*have/L.n[k],100*s.goal[k])}<small class="muted">${have>=L.n[k]?'모두 끝냄':!want?'아직 차례 전':`오늘 목표 ${want}${u} · ${df>=0?df?`${df}${u} 앞섬`:'딱 맞음':`${-df}${u} 남음`}`}</small></div>`};
+  const wk=[];for(let d=p.s;d<=p.e;d=addD(d,7))wk.push(d);if(wk[wk.length-1]!==p.e)wk.push(p.e);
+  main.innerHTML=`<div class="card hm"><div class="hmt"><div><small class="muted">전체 진도</small><div class="pgb">${pc(s.now.all)}</div><div class="pgs ${s.st[2]}">${s.st[0]} ${s.st[1]}</div></div><button class="hdd" data-go="plan"><b>${dday(p.e)}</b><span>${md(p.e)} 완료</span></button></div>
+    ${gauge(s.now.all,s.goal.all,1)}<div class="small muted">세로선이 오늘까지의 목표 <b style="color:var(--ink)">${pc(s.goal.all)}</b></div></div>
+  <div class="sec-t">목표선과 현재</div><div class="card hm"><div class="pgk small"><span><i style="border-top:2px dashed var(--muted)"></i>목표</span><span><i style="border-top:3px solid var(--acc)"></i>현재</span></div>${LC.svg}<div class="small" id="pgr" style="min-height:1.5em;text-align:center">그래프를 짚으면 그날의 목표가 보임</div>
+    <details class="small"><summary style="cursor:pointer;color:var(--muted)">표로 보기</summary><table class="pgt"><tr><th>날짜</th><th>목표</th><th>현재</th></tr>${wk.map(d=>`<tr><td>${md(d)}</td><td>${pc(goalAt(d).all)}</td><td>${d<=t?pc(nowAt(L,d).all):'–'}</td></tr>`).join('')}</table></details></div>
+  <div class="sec-t">항목별 진도</div><div class="card hm">${it('📖','교과서 읽기','r','쪽')}${it('✏️','문항 한 번 풀기','q','문항')}${it('🧠','완전히 익히기','m','문항')}${it('📗','해설 다시 보기','g','장')}</div>
+  <div class="sec-t">장별 진도 · 끝낸 장 ${cnt('done')} / ${R.length}</div><div class="card hm"><div class="pgk small"><span><i class="sq" style="opacity:.24"></i>계획한 기간</span><span><i class="sq"></i>끝낸 만큼</span><span><i style="border-left:2px solid var(--ink);width:0;height:12px"></i>오늘</span></div>${ganttChart(R,W)}<div class="small" id="pgc" style="min-height:2.8em;margin-top:6px">장을 누르면 자세히 보임</div></div>
+  <div class="sec-t">공부한 날 도장판 · 다 한 날 ${full}일</div><div class="card hm">${stampBoard()}<div class="pgk small" style="margin-top:10px"><span><i class="st s1"></i>조금</span><span><i class="st s2"></i>절반 이상</span><span>🐾 다 함</span><span><i class="st rs"></i>쉬는 날</span></div></div>
+  <div class="small muted" style="margin:12px 4px">전체 진도는 읽기 30, 문항 풀기 30, 완전히 익히기 30, 해설 다시 보기 10의 비율로 더한 값</div>`;
+  const g=$('#pgl'),x=$('#pgx'),mv=ev=>{const b=g.getBoundingClientRect(),vx=(ev.clientX-b.left)*W/b.width,i=Math.max(0,Math.min(LC.N,Math.round((vx-LC.l)/(W-LC.l-LC.r)*LC.N))),[d,v]=LC.G[i],a=LC.A[i];x.style.display='';x.children[0].setAttribute('transform',`translate(${LC.X(d)} 0)`);x.children[1].setAttribute('transform',`translate(${LC.X(d)} ${LC.Y(v)})`);x.children[2].style.display=a?'':'none';if(a)x.children[2].setAttribute('transform',`translate(${LC.X(d)} ${LC.Y(a[1])})`);$('#pgr').innerHTML=`<b>${md(d)}</b> · 목표 ${pc(v)}${a?` · 현재 ${pc(a[1])}`:''}`};
+  g.onpointermove=mv;g.onpointerdown=mv;g.onpointerleave=()=>x.style.display='none';
+  const sh=i=>{const r=R[i];$('#pgc').innerHTML=`<b>${r.c.n}장 ${esc(r.c.title)}</b><br><span class="muted">${md(r.a)}–${md(r.z)} 계획 · ${Math.round(100*r.f)}% 끝냄 · ${CST[r.st][1]}</span> <button class="chip" id="pgo" style="margin:0 0 0 4px;min-height:28px;padding:2px 10px">열기</button>`;pgo.onclick=()=>goto('tb/'+(Object.keys(TBK().pages).map(Number).find(q=>q>=r.c.start&&q<=r.c.end&&!REC.pr[q])||r.c.start))};
+  main.querySelectorAll('[data-pc]').forEach(b=>{b.onclick=()=>sh(+b.dataset.pc);b.onpointerenter=ev=>ev.pointerType==='mouse'&&sh(+b.dataset.pc)});const cur=R.findIndex(x=>x.st==='late'||x.st==='now');if(cur>=0)sh(cur)};
+
 VIEWS.plan=()=>{setTitle('학습 계획','home');const n=planNow(),p=PL(),e=phEnd(),t=today(),F=forecast(),R=planRefs(),done=R.filter(r=>REC.r[r]).length,mas=R.filter(r=>REC.r[r]&&boxOf(REC.r[r])>=3).length,pg=Object.keys(REC.pr).length,np=Object.keys(TBK().pages).length,gd=Object.keys(REC.gd).length;
   const S=[p.s,addD(e[0],1),addD(e[1],1),addD(e[2],1)],E=[...e,EXAM()],pr=(l,a,b)=>`<div style="margin-top:10px"><div class="small row" style="justify-content:space-between"><span>${l}</span><span class="muted"><b style="color:var(--ink)">${a}</b> / ${b}</span></div>${bar(a,b)}</div>`;
   main.innerHTML=`<div class="card hm"><div class="hmt"><div><h3>${md(p.e)}까지 끝내기</h3><div class="small muted">지금은 ${n.ph+1}단계 · ${PHN[n.ph][0]}</div></div><div class="hdd"><b>${dday(p.e)}</b><span>완료 목표</span></div></div>
-   ${pr('교과서 읽은 쪽',pg,np)}${pr('한 번 이상 푼 문항',done,R.length)}${pr('완전히 익힌 문항',mas,R.length)}${pr('해설 다시 본 장',gd,31)}</div>
+   <button class="btn" data-go="prog" style="width:100%;margin-top:10px">📊 그래프로 진도 보기</button>${pr('교과서 읽은 쪽',pg,np)}${pr('한 번 이상 푼 문항',done,R.length)}${pr('완전히 익힌 문항',mas,R.length)}${pr('해설 다시 본 장',gd,31)}</div>
   <div class="sec-t">네 단계로 나누기</div><div class="list">${PHN.map((x,k)=>`<div class="it" style="cursor:default;${k===n.ph?'outline:2px solid var(--acc)':''}"><span class="n">${x[2]}</span><span class="x"><b>${k+1}단계 ${x[0]}</b><div class="s">${md(S[k])}–${md(E[k])} · ${x[1]}</div></span></div>`).join('')}</div>
   <div class="sec-t">기억할 날짜</div><div class="list">${MILES().map(m=>`<div class="it" style="cursor:default"><span class="n">${(REC.ml||{})[m[3]]?'✅':'📮'}</span><span class="x"><b>${m[2]}</b><div class="s">${md(m[0])}${m[1]!==m[0]?'–'+md(m[1]):''}</div></span><span class="small muted">${dday(m[0])}</span></div>`).join('')}</div>
   ${F.days.length?`<div class="sec-t">앞으로 7일 · 복습은 그날 정해짐</div><div class="card hm small">${F.days.slice(0,7).map(o=>`<div class="row" style="justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line)"><span>${md(o.d)} (${'일월화수목금토'[wd(o.d)]})</span><span class="muted">${o.rest?'🛋️ 쉬어 가는 날':`${o.a?`p.${o.a}–${o.b}`:'읽기 없음'} · 새 문항 ${o.q}`}</span></div>`).join('')}</div>`:''}
