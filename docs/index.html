@@ -86,6 +86,7 @@ nav.tabs button.on svg{stroke-width:2.2}
 .pgk{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--sub);margin-bottom:8px}.pgk span{display:inline-flex;align-items:center;gap:6px}.pgk i{display:inline-block;width:20px}.pgk .sq{width:14px;height:10px;border-radius:3px;background:var(--acc)}.pgk .st{width:14px;height:14px;border-radius:4px}
 .pgt{width:100%;margin-top:6px;border-collapse:collapse}.pgt th,.pgt td{padding:4px 6px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.pgt th:first-child,.pgt td:first-child{text-align:left}
 .stb{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}.stm{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:4px}.stm small{text-align:center;font-size:.62rem;color:var(--muted)}.stm i{aspect-ratio:1;border-radius:6px;background:var(--soft);font-style:normal;font-size:.68rem;color:var(--muted);display:grid;place-items:center}.stm .no{background:none}.stm .out{background:none;opacity:.4}.rs{background:none!important;border:1px dashed var(--line)}.s1{background:color-mix(in srgb,var(--acc) 22%,var(--panel))!important;color:var(--ink)!important}.s2{background:color-mix(in srgb,var(--acc) 48%,var(--panel))!important;color:var(--ink)!important}.s3{background:#ffd9e0!important;font-size:.8rem!important}.stm .td{outline:2px solid var(--ink)}
+.nwr{display:flex;gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);font:inherit;font-size:.92rem;color:var(--ink);padding:9px 0;cursor:pointer;line-height:1.45}.nwc{margin-bottom:12px}.nwc h3{margin:6px 0;font-size:1.05rem;line-height:1.4}.nwc p{margin:0 0 8px;font-size:.93rem;line-height:1.65;color:var(--sub)}.nww{background:#fff3f5;color:#5a3d42;border-radius:12px;padding:8px 12px;font-size:.86rem;line-height:1.5;margin-bottom:6px}@media(prefers-color-scheme:dark){.nww{background:#3a2a30;color:#ffe3e8}}
 #gpop{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 64px);transform:translate(-50%,-8px);z-index:60;background:#3a2c07;color:#ffd873;border:1px solid #e0a92e;border-radius:999px;padding:6px 16px;font-weight:800;opacity:0;pointer-events:none;white-space:nowrap}#gpop small{font-weight:600}#gpop.on{animation:gpop 1.5s ease-out}
 @keyframes gpop{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}15%{opacity:1;transform:translate(-50%,0) scale(1.06)}75%{opacity:1;transform:translate(-50%,-4px)}100%{opacity:0;transform:translate(-50%,-22px)}}
 #gcheer{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 88px);transform:translateX(-50%);z-index:60;width:max-content;max-width:calc(100vw - 32px);cursor:pointer}#gcheer div{background:#e0a92e;color:#2b2002;font-weight:800;font-size:.9rem;border-radius:12px;padding:9px 16px;margin-top:6px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3)}
@@ -490,7 +491,7 @@ VIEWS.home=()=>{setTitle(D.textbook&&D.textbook.who?`🐾 ${WHO()}의 ABA 학습
   <div class="stats"><div class="stat"><b>${td}</b><span>오늘 푼 문항</span></div>
    <div class="stat"><b>${a.done}</b><span>전체 ${a.n} 중</span></div>
    <div class="stat"><b>${a.done?a.pct+'%':'-'}</b><span>정답률</span></div></div>
-  ${homeToday()}
+  ${homeToday()}<div id="hnews"></div>
   ${homeGame()}
   <label class="search">${svg('search')}<input id="sq" placeholder="문제·해설·요약 검색 (예: 부적강화)" enterkeyhint="search"></label>
   ${REC.hint?'':`<div class="hint" style="margin-top:14px"><button class="x" id="hx">닫기</button><h3>처음이라면 이렇게</h3><ol>
@@ -529,7 +530,7 @@ VIEWS.home=()=>{setTitle(D.textbook&&D.textbook.who?`🐾 ${WHO()}의 ABA 학습
     if(k==='bm')startQuiz('북마크',bm)});
   pupc.onclick=()=>{PT++;const t=document.createElement('template');t.innerHTML=homePup();pupc.innerHTML=t.content.firstChild.innerHTML};
   wireMis();const stay=()=>{const y=scrollY;route();scrollTo(0,y)};
-  wirePlan(stay);
+  wirePlan(stay);homeNews();
   main.querySelectorAll('[data-hc]').forEach(b=>b.onclick=()=>{REC.hc={n:+b.dataset.hc,at:REC.tbLast||0};saveRec();stay()});
   main.querySelector('[data-hq]')?.addEventListener('click',()=>{const n=+main.querySelector('[data-hc]').dataset.hc+1,c=TBK().chapters.find(x=>x.n===n);startQuiz(`${n}장 ${c.title} · 출제 문항`,tbChRefs(c))});
   $('#hshow')?.addEventListener('click',()=>{hans.hidden=!hans.hidden;hshow.textContent=hans.hidden?'답 보기':'답 가리기'});
@@ -864,6 +865,20 @@ function wirePlan(stay){main.querySelectorAll('[data-mood]').forEach(b=>b.onclic
 function forecast(){const t=today(),e=phEnd(),n=planNow(),L=bookOrder().filter(x=>openStep(x,t)).slice(n.tp+n.tq),days=[],fin={};let i=0;const tot=L.reduce((a,x)=>a+stepMin(x),0);
   for(const c of TBK().chapters)fin[c.n]=null;const q=L.length?newQuota(tot,addD(t,1)):0;let d=t,acc=0,used=0;
   while(i<L.length&&days.length<400){d=addD(d,1);const o={d,a:0,b:0,q:0,rest:isRest(d)};if(!o.rest){acc+=q;while(i<L.length&&used<acc-.001){const x=L[i++];used+=stepMin(x);if(x.r)o.q++;else{o.a=o.a||x.p;o.b=x.p}if(x.p)fin[tbChapter(x.p).n]=d}}days.push(o)}return {days,fin}}
+/* ================= ABA news of the day (docs/news.json: our own short summaries with links) ================= */
+let NEWS=null,NF='';
+async function newsLoad(){if(NEWS)return NEWS;try{const r=await fetch('news.json',{cache:'no-cache'});if(!r.ok)throw 0;NEWS=await r.json()}catch(e){return {days:[]}}return NEWS}
+const NK={exam:['📝','시험·자격'],paper:['🔬','논문'],news:['🌍','해외 소식'],korea:['🇰🇷','국내 소식']};
+async function homeNews(){const el=$('#hnews');if(!el)return;const N=await newsLoad(),d=N.days[0];if(!d||!el.isConnected)return;const seen=(REC.nw||'')>=d.d,pick=[...d.items.filter(x=>x.k==='exam').slice(0,1),...d.items.filter(x=>x.k!=='exam')].slice(0,3);
+  el.innerHTML=`<div class="sec-t">ABA 새 소식 · ${md(d.d)}${seen?'':' <b style="color:var(--red)">새 글</b>'}</div><div class="card hm">${pick.map(x=>`<button class="nwr" data-go="news">${(NK[x.k]||NK.news)[0]} <span>${esc(x.t)}</span></button>`).join('')}<button class="btn" data-go="news" style="width:100%;margin-top:10px">📰 소식 ${d.items.length}건 모두 보기</button></div>`;el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goto(b.dataset.go))}
+VIEWS.news=async day=>{setTitle('ABA 새 소식','home');main.innerHTML='<div class="small muted" style="padding:20px">소식을 불러오는 중</div>';const N=await newsLoad();if(!location.hash.startsWith('#news'))return;if(!N.days.length){main.innerHTML='<div class="card hm">소식을 불러오지 못함. 인터넷 연결을 확인하고 다시 열 것</div>';return}
+  let i=Math.max(0,N.days.findIndex(d=>d.d===day));const d=N.days[i],its=d.items.filter(x=>!NF||x.k===NF),T=TBK();if(!i&&(REC.nw||'')<d.d){REC.nw=d.d;saveRec()}
+  main.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:10px"><button class="btn" id="nwp" ${i<N.days.length-1?'':'disabled'} aria-label="이전 날">‹</button><div style="text-align:center"><b>${md(d.d)} (${'일월화수목금토'[wd(d.d)]})</b><div class="small muted">소식 ${d.items.length}건</div></div><button class="btn" id="nwn" ${i?'':'disabled'} aria-label="다음 날">›</button></div>
+   <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px"><button class="chip ${NF?'':'on'}" data-nf="">전체</button>${Object.entries(NK).filter(([k])=>N.days.some(d=>d.items.some(x=>x.k===k))).map(([k,v])=>`<button class="chip ${NF===k?'on':''}" data-nf="${k}">${v[0]} ${v[1]}</button>`).join('')}</div>
+   ${its.length?its.map(x=>{const k=NK[x.k]||NK.news,u=/^https:\/\//.test(x.u)?x.u:'';return `<div class="card hm nwc"><div class="small muted">${k[0]} ${k[1]} · ${esc(x.src)} · ${x.pd<d.d.slice(0,4)?x.pd.slice(0,4)+'년 ':''}${md(x.pd)}</div><h3>${esc(x.t)}</h3><p>${esc(x.s)}</p>${x.w?`<div class="nww">🐾 <b>공부와 연결</b> ${esc(x.w)}</div>`:''}${x.part?'<div class="small muted">원문 전체가 아니라 공개된 일부만 확인한 소식</div>':''}<div class="btns" style="margin-top:10px">${T?(x.ch||[]).map(n=>T.chapters.find(c=>c.n===n)).filter(Boolean).map(c=>`<button class="chip" data-go="tbeasy/${c.n}">📗 ${c.n}장 ${esc(c.title)}</button>`).join(''):''}${u?`<a class="chip" href="${esc(u)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">원문 보기 ↗</a>`:''}</div></div>`}).join(''):'<div class="card hm small muted">이날은 이 갈래의 소식이 없음</div>'}
+   <div class="small muted" style="margin:12px 4px">직접 읽고 짧게 간추린 내용이며, 중요한 날짜와 수치는 원문에서 확인할 것. 논문은 PubMed에서 찾음</div>`;
+  const go=j=>goto('news/'+N.days[j].d);nwp.onclick=()=>go(i+1);nwn.onclick=()=>go(i-1);main.querySelectorAll('[data-nf]').forEach(b=>b.onclick=()=>{NF=b.dataset.nf;VIEWS.news(d.d)});main.querySelectorAll('.nwc [data-go]').forEach(b=>b.onclick=()=>goto(b.dataset.go))};
+
 /* ================= progress chart: where the plan says to be, and where the work is ================= */
 // overall = pages read 30 + questions tried 30 + questions learnt for good 30 + guides read again 10
 const MASC=[[0,0],[.07,0],[.13,.03],[.2,.075],[.27,.135],[.33,.19],[.4,.22],[.47,.3],[.53,.36],[.6,.43],[.65,.47],[.73,.71],[.8,.85],[.87,.95],[1,1]];   // from a trial run of the whole plan
