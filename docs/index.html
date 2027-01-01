@@ -363,7 +363,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .pod{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end;text-align:center}.pod>div{min-width:0}.pod>div>span{display:block;font-size:4rem;line-height:1}.pod .pd1>span{font-size:5.4rem}.pod b,.pod small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pod em{display:block;font-style:normal;font-size:1.5rem;border-radius:16px 16px 0 0;background:var(--soft);padding-top:6px;min-height:46px;margin-top:6px}.pod .pd1 em{min-height:78px;background:#ffe08a}.pod .pd2 em{min-height:60px}.pod .pme b{color:var(--brand)}
 .rkt{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}.rkt .btn{padding:8px 2px;font-size:.8rem;white-space:nowrap}.rkr{display:flex;align-items:center;gap:12px;padding:7px 8px;border-radius:16px}.rkr>b{width:24px;text-align:center}.rkr>span{font-size:2.4rem;line-height:1}.rkr>div{flex:1}.rkr.me{background:var(--soft);font-weight:700}
 @media (prefers-reduced-motion:reduce){nav.tabs button.on svg,.tile:hover .ic,#yay{animation:none}}
-</style>
+.pnm{flex-basis:100%;display:block;font-size:.86rem}.pnm>span{display:flex;align-items:center;gap:6px;margin-bottom:4px}.pnm input{flex:1;min-width:0;font:inherit;font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit}.pnm i{font-style:normal;opacity:.7}</style>
 </head>
 <body>
 <div id="lock">
@@ -3031,18 +3031,32 @@ async function pdfGet(x,onp){if(PDFU[x.id])return PDFU[x.id];const out=[];let n=
     const rd=r.body.getReader(),ps=[];for(;;){const {done,value}=await rd.read();if(done)break;ps.push(value);n+=value.length;onp(Math.min(1,n/x.b))}
     const e=new Uint8Array(await new Blob(ps).arrayBuffer());out.push(new Blob([PLAIN?e:await crypto.subtle.decrypt({name:'AES-GCM',iv:e.subarray(0,12)},KEY,e.subarray(12))]))}
   const f=new File(out,x.f,{type:'application/pdf'});if(f.size!==x.b||await f.slice(0,5).text()!=='%PDF-')throw new Error('broken');return PDFU[x.id]={f,u:URL.createObjectURL(f)}}
-const pdfSave=o=>{const a=document.createElement('a');a.href=o.u;a.download=o.f.name;document.body.append(a);a.click();a.remove()};
+const pdfSave=f=>{const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)};
+const pdfName=(v,d)=>{v=v.replace(/[\\/:*?"<>|\x00-\x1f]/g,' ').replace(/\s+/g,' ').trim().replace(/(\.pdf)+$/i,'').replace(/^[. ]+|[. ]+$/g,'').slice(0,80);return (v||d.replace(/\.pdf$/i,''))+'.pdf'};
 VIEWS.pdf=()=>{const L=TBK().pdf;if(!L)return goto('textbook');setTitle('PDF 받기','textbook');
   const andr=/Android/.test(navigator.userAgent),ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   main.innerHTML=`<p class="intro">A4 크기 PDF다. 받아 두면 인터넷 없이 보고, 쪽을 골라 인쇄할 수 있다.</p>${/KAKAOTALK|NAVER\(|FBAN|FBAV|Instagram|; wv\)/i.test(navigator.userAgent)?'<p class="card small">지금은 다른 앱 안의 브라우저라 PDF가 제대로 저장되지 않을 수 있다. 크롬이나 사파리에서 이 주소를 열고 받는다.</p>':''}${L.map((x,i)=>`${x.g&&x.g!==(L[i-1]||{}).g?`<div class="sec-t">${esc(x.g)}</div>`:''}<div class="card pdfc" style="border-left:6px solid ${x.c}"><h3>${esc(x.t)}</h3><p class="small muted" style="margin:4px 0 10px">${esc(x.s)}<br>${x.p}쪽 · ${(x.b/1048576).toFixed(1)}MB</p><div class="btns" data-i="${i}"><button class="btn pri pg">받기</button></div></div>`).join('')}
    <p class="small muted">받은 PDF에는 비밀번호가 없다. 교과서와 문제집을 담은 개인 공부 자료이니 다른 사람에게 보내거나 인터넷에 올리지 않는다.</p>`;
   main.querySelectorAll('.pg').forEach(b=>b.onclick=async()=>{const w=b.parentElement,x=L[w.dataset.i];b.disabled=true;
     try{const o=await pdfGet(x,p=>{b.textContent=`받는 중 ${Math.round(p*100)}%`});if(!w.isConnected)return;
-      const sh=navigator.canShare&&navigator.canShare({files:[o.f]});
-      w.innerHTML=`<button class="btn pri sv">${ios&&sh?'파일에 저장·보내기':'다시 저장'}</button>${andr?(sh&&o.f.size<5e7?'<button class="btn op">PDF 앱으로 보내기</button>':''):`<a class="btn" href="${o.u}" target="_blank" rel="noopener">열어 보기</a>`}`;
-      const op=w.querySelector('.op');if(op)op.onclick=()=>navigator.share({files:[o.f]}).catch(e=>{if(e.name!=='AbortError')toast('보내지 못했다. 내 파일의 내려받기 폴더에서 열면 된다')});
-      w.querySelector('.sv').onclick=()=>ios&&sh?navigator.share({files:[o.f]}).catch(()=>{}):pdfSave(o);
-      if(ios&&sh)toast('준비됐다. 파일에 저장을 누르면 된다');else{pdfSave(o);toast('저장했다. 내려받기 폴더에서 열면 된다')}
+      const sh=navigator.canShare&&navigator.canShare({files:[o.f]}),pick=!!window.showSaveFilePicker;
+      w.innerHTML=`<label class="pnm"><span>파일 이름</span><span><input type="text" maxlength="80" autocomplete="off" spellcheck="false"><i>.pdf</i></span></label>
+       ${ios&&sh?'<button class="btn pri shr">저장 위치 고르기</button>':pick?'<button class="btn pri loc">저장 위치 고르기</button><button class="btn sv">내려받기 폴더에 저장</button>':'<button class="btn pri sv">이 이름으로 저장</button>'}
+       ${andr?(sh&&o.f.size<5e7?'<button class="btn shr">PDF 앱으로 보내기</button>':''):`<a class="btn" href="${o.u}" target="_blank" rel="noopener">열어 보기</a>`}
+       <p class="small muted" style="flex-basis:100%;margin:4px 0 0">${ios&&sh?'누른 뒤 파일에 저장을 고르면 폴더를 정할 수 있다.':pick?'누르면 저장 창이 열린다. 폴더를 고르고 이름도 다시 고칠 수 있다.':'이 브라우저는 저장 위치를 고르는 창을 지원하지 않아 정해진 내려받기 폴더에 저장된다. 크롬 최신판에서는 고를 수 있다.'}</p>`;
+      const q=c=>w.querySelector(c),inp=q('input');inp.value=x.f.replace(/\.pdf$/i,'');
+      const named=()=>{const n=pdfName(inp.value,x.f);inp.value=n.slice(0,-4);return new File([o.f],n,{type:'application/pdf'})};
+      const save=()=>{const f=named();pdfSave(f);toast(`내려받기 폴더에 저장했다: ${f.name}`)};
+      if(q('.sv'))q('.sv').onclick=save;
+      if(q('.shr'))q('.shr').onclick=()=>navigator.share({files:[named()]}).catch(e=>{if(e.name!=='AbortError')toast('보내지 못했다. 저장 단추를 쓰면 된다')});
+      if(q('.loc'))q('.loc').onclick=async()=>{const f=named(),lb=q('.loc');let h;
+        try{h=await showSaveFilePicker({suggestedName:f.name,types:[{description:'PDF',accept:{'application/pdf':['.pdf']}}]})}
+        catch(e){if(e.name!=='AbortError')save();return}
+        lb.disabled=true;lb.textContent='저장하는 중';
+        try{const s=await h.createWritable();await s.write(f);await s.close();toast(`저장했다: ${h.name}`)}
+        catch(e){toast('그 위치에 저장하지 못했다. 다른 폴더를 고르거나 내려받기 폴더에 저장한다')}
+        lb.disabled=false;lb.textContent='저장 위치 고르기'};
+      toast('받았다. 이름을 확인하고 저장하면 된다')
     }catch(e){b.disabled=false;b.textContent='다시 받기';toast('받지 못했다. 인터넷 연결을 확인한 뒤 다시 누르면 된다')}})};
 VIEWS.tbnotes=id=>{const n=TBK().notes.find(x=>x.id===id);if(!n)return goto('textbook');
   setTitle(`요약 노트 · ${n.chapters.map(c=>c+'장').join('·')}`,'textbook');
