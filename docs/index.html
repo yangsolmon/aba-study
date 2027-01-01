@@ -848,14 +848,14 @@ function planTasks(n){const np=nextPage(),r=[],it=(ic,t,a,b,k,x='')=>r.push(`<di
   if(n.ph>=2&&!n.rest){const k=Object.keys(REC.ivd||{}).includes(today())?REC.ivd[today()]:0;r.push(`<div class="ptk ${k>=3?'done':''}"><span>${k>=3?'✅':'🎤'}</span><div><b>면접 말하기</b><small>${Math.min(k,3)} / 3문제</small></div><button class="btn ${k>=3?'':'pri'}" data-go="iv">${k>=3?'더 하기':'시작'}</button></div>`)}
   if(n.tg){const c=TBK().chapters.find(c=>!REC.gd[c.n]);it('📗','해설 다시 보기',n.g,n.tg,'g','장'+(c&&n.g<n.tg?` · ${c.n}장`:''))}if(n.tm)it('🏁','실전 모의고사',n.m,1,'m','회');
   return r.join('')||'<div class="small muted" style="padding:6px 0">오늘은 정해진 분량이 없음. 게임이나 영상으로 가볍게 놀아도 좋다멍</div>'}
-function homeToday(){if(!TBK())return '';const n=planNow(),W='일월화수목금토',t=today(),st=streak(),ds=Array.from({length:7},(_,k)=>{const d=addD(t,k-6);return [W[wd(d)],REC.day[d]||0]}),mx=Math.max(1,...ds.map(x=>x[1])),left=Math.round(n.all-n.did);
+function homeToday(){if(!TBK())return '';const n=planNow(),W='일월화수목금토',t=today(),st=streak(),ds=Array.from({length:7},(_,k)=>{const d=addD(t,k-wd(t));return [W[wd(d)],REC.day[d]||0]}),mx=Math.max(1,...ds.map(x=>x[1])),left=Math.round(n.all-n.did);
   return `${mileNote()}<div class="card hm"><div class="hmt"><div><h3>${n.rest?'쉬어 가는 날':'오늘 학습량'} <span class="muted small">약 ${Math.round(n.all)}분</span></h3>
     <div class="small muted">${n.f>=1?'다 했음! 이제 쉬어도 됨':`${left}분 남음 · 25분쯤씩 끊어서`}${st>1?` · ${st}일 연속`:''}</div></div>
    <button class="hdd" data-go="plan"><b>${dday(PL().e)}</b><span>${md(PL().e)} 완료</span></button></div>
    <div class="p3">${[0,1,2].map(k=>`<i><em style="width:${Math.round(100*Math.max(0,Math.min(1,n.f*3-k)))}%"></em></i>`).join('')}</div>
    <div class="pmd"><span class="small muted">오늘 컨디션</span>${MOOD.map(([v,l])=>`<button class="chip ${n.mood===v?'on':''}" data-mood="${v}">${l}</button>`).join('')}</div>
    ${planTasks(n)}
-   <div class="hwk">${ds.map(([w,x],k)=>`<div class="${k===6?'on':''}"><small>${x||''}</small><i style="height:${x?Math.max(4,Math.round(34*x/mx)):3}px;${x?'':'background:var(--soft)'}"></i><span>${w}</span></div>`).join('')}</div>
+   <div class="hwk">${ds.map(([w,x],k)=>`<div class="${k===wd(t)?'on':''}"><small>${x||''}</small><i style="height:${x?Math.max(4,Math.round(34*x/mx)):3}px;${x?'':'background:var(--soft)'}"></i><span>${w}</span></div>`).join('')}</div>
    ${homeProg()}<div class="btns" style="margin-top:10px"><button class="btn" data-go="prog" style="flex:1">📊 진도표</button><button class="btn" data-go="plan" style="flex:1">🗓️ 계획</button><button class="btn" data-go="kba" style="flex:1">📮 KBA 시험</button></div></div>`}
 function wirePlan(stay){main.querySelectorAll('[data-mood]').forEach(b=>b.onclick=()=>{planDay().mood=+b.dataset.mood;planDay(true);stay()});
   $('#mlx')?.addEventListener('click',e=>{(REC.ml=REC.ml||{})[e.target.dataset.m]=1;saveRec();stay()});
