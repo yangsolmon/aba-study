@@ -2843,7 +2843,8 @@ function ytPlay(n,kind,at,hit,seg){kind=kind||'lec';at=at||0;const VID={pod:PODV
   }).catch(plain)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-yt],[data-pod],[data-drd]');if(b){e.preventDefault();b.dataset.pod?ytPlay(+b.dataset.pod,'pod'):b.dataset.drd?ytPlay(+b.dataset.drd,'drd'):ytPlay(+b.dataset.yt,'lec')}});
 // read-aloud for the guides (browser speech, Korean voice; nothing leaves the phone)
-const TTS={q:[],i:0,on:false,paused:false,rate:+(localStorage.ttsRate||1),tm:0};
+const RATES=Array.from({length:11},(_,i)=>(10+2*i)/10);   // 1x to 3x in steps of 0.2; an older saved speed moves to the nearest step
+const TTS={q:[],i:0,on:false,paused:false,rate:RATES.reduce((a,b)=>{const r=+localStorage.ttsRate||1;return Math.abs(b-r)<Math.abs(a-r)?b:a}),tm:0};
 // most natural Korean voice first; the old built-in ones last
 const ttsRank=v=>/natural|neural/i.test(v.name)?(/sun-?hi/i.test(v.name)?0:1):/premium|프리미엄/i.test(v.name)?2:/enhanced|고품질|향상/i.test(v.name)?3:/google/i.test(v.name)?4:/yuna|유나|siri/i.test(v.name)?5:/heami/i.test(v.name)?9:7;
 const ttsVoices=()=>speechSynthesis.getVoices().filter(v=>/^ko/i.test(v.lang)).sort((a,b)=>ttsRank(a)-ttsRank(b));
@@ -2890,6 +2891,7 @@ function audEl(){if(AUD.a)return AUD.a;const a=AUD.a=new Audio();a.preload='auto
   a.ontimeupdate=()=>{if(!TTS.on||!AUD.on||a.seeking)return;const q=TTS.q,t=a.currentTime+.06;let k=-1;for(let i=0;i<q.length;i++){if(q[i].p===AUD.part&&q[i].t0<=t)k=i;else if(q[i].p>AUD.part)break}
     if(k<0)return;const it=q[k],nx=q[k+1];   // pieces left out (page view): jump over them
     if(t>it.t1-.1&&it.t1<a.duration-.4&&!(nx&&nx.p===it.p&&Math.abs(nx.t0-it.t1)<.05))return nx?audGo(k+1):ttsEnd();
+    clearTimeout(AUD.tm);const left=(it.t1-.1-t)/a.playbackRate;if(left>0&&left<.35&&!a.paused)AUD.tm=setTimeout(()=>a.ontimeupdate(),left*1000+15);   // at high speed the next tick would come too late
     if(k!==TTS.i){TTS.i=k;ttsMark()}};
   a.onended=()=>{if(!TTS.on||!AUD.on)return;const k=TTS.q.findIndex(x=>x.p>AUD.part);k<0?ttsEnd():audGo(k)};
   return a}
@@ -2910,7 +2912,7 @@ function ttsNext(){clearTimeout(TTS.tm);if(!TTS.on)return;if(TTS.i>=TTS.q.length
   const u=new SpeechSynthesisUtterance(TTS.q[TTS.i].t);u.lang='ko-KR';const v=ttsVoice();if(v)u.voice=v;
   // brighter, livelier delivery: headings and questions a little higher, a short breath between paragraphs
   const it=TTS.q[TTS.i],hd=/^H[2-4]$|^SUMMARY$/.test(it.el.tagName),ask=/\?\s*$/.test(it.t),nat=v&&ttsRank(v)<4;
-  u.pitch=(nat?1.03:1.12)+(hd||ask?.06:0);u.rate=Math.min(2,TTS.rate*(nat?1.03:1.08)*(hd?.96:1));
+  u.pitch=(nat?1.03:1.12)+(hd||ask?.06:0);u.rate=Math.min(3.2,TTS.rate*(nat?1.03:1.08)*(hd?.96:1));
   const gap=()=>{const nx=TTS.q[TTS.i+1];return !nx||nx.el===it.el?40:hd?380:220};
   u.onend=()=>{if(!TTS.on||TTS.paused)return;const g=gap();TTS.i++;clearTimeout(TTS.tm);TTS.tm=setTimeout(()=>{if(TTS.on&&!TTS.paused&&!speechSynthesis.speaking)ttsNext()},g)};u.onerror=e=>{if(e.error==='interrupted'||e.error==='canceled')return;TTS.i++;ttsNext()};
   ttsMark();speechSynthesis.speak(u)}
@@ -2921,7 +2923,7 @@ function ttsStop(){ttsHush();window.__bodyAuto=0;TTS.on=false;TTS.paused=false;A
 const recOf=(kind,n)=>((((TBK()||{}).aud||{})[kind]||{})[n]||null);
 function ttsBar(rec){if(!rec&&!('speechSynthesis' in window))return '';
   return `<div class="ttsbar"><button class="btn pri" id="ttsp">▶ 듣기</button><button class="btn" id="ttss">■ 정지</button><button class="btn" id="ttsb" aria-label="앞 문단">⏮</button><button class="btn" id="ttsf" aria-label="다음 문단">⏭</button>
-   <select id="ttsr" aria-label="읽기 속도">${[0.8,1,1.2,1.4,1.7].map(r=>`<option value="${r}" ${r==TTS.rate?'selected':''}>${r}배</option>`).join('')}</select>
+   <select id="ttsr" aria-label="읽기 속도">${RATES.map(r=>`<option value="${r}" ${r==TTS.rate?'selected':''}>${r}배</option>`).join('')}</select>
    <select id="ttsv" aria-label="목소리" hidden></select>
    <span class="small muted">듣는 중에 문단을 누르면 거기서부터 읽음</span></div>`}
 function ttsWire(root,rec,title){const sp='speechSynthesis' in window;TTS.root=root;TTS.onEnd=null;TTS.nextId=null;TTS.title=title;const rq=recQueue(root,rec);TTS.rec=rq?{q:rq,parts:rec}:null;AUD.part=-1;AUD.on=false;
