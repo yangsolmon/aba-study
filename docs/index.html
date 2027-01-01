@@ -3049,13 +3049,24 @@ VIEWS.pdf=()=>{const L=TBK().pdf;if(!L)return goto('textbook');setTitle('PDF 받
       const save=()=>{const f=named();pdfSave(f);toast(`내려받기 폴더에 저장했다: ${f.name}`)};
       if(q('.sv'))q('.sv').onclick=save;
       if(q('.shr'))q('.shr').onclick=()=>navigator.share({files:[named()]}).catch(e=>{if(e.name!=='AbortError')toast('보내지 못했다. 저장 단추를 쓰면 된다')});
-      if(q('.loc'))q('.loc').onclick=async()=>{const f=named(),lb=q('.loc');let h;
-        try{h=await showSaveFilePicker({suggestedName:f.name,types:[{description:'PDF',accept:{'application/pdf':['.pdf']}}]})}
-        catch(e){if(e.name!=='AbortError')save();return}
-        lb.disabled=true;lb.textContent='저장하는 중';
-        try{const s=await h.createWritable();await s.write(f);await s.close();toast(`저장했다: ${h.name}`)}
-        catch(e){toast('그 위치에 저장하지 못했다. 다른 폴더를 고르거나 내려받기 폴더에 저장한다')}
-        lb.disabled=false;lb.textContent='저장 위치 고르기'};
+      const say=t=>{let m=q('.pst');if(!m){m=document.createElement('p');m.className='small pst';m.setAttribute('role','status');m.style.cssText='flex-basis:100%;margin:4px 0 0;font-weight:700';w.append(m)}m.textContent=t};
+      /* some Android browsers have the picker but never show it: an instant refusal or no window at all counts as failure, not as a cancel */
+      const ask=async o=>{let left=false,t;const go=()=>{left=true},t0=performance.now();document.addEventListener('visibilitychange',go);addEventListener('blur',go);
+        const p=showSaveFilePicker(o);p.catch(()=>{});
+        try{return await Promise.race([p,new Promise((_,no)=>{t=setTimeout(()=>{if(!left)no(new DOMException('','NoWindow'))},5000)})])}
+        catch(e){throw {name:e.name,cancel:e.name==='AbortError'&&(left||performance.now()-t0>900)}}
+        finally{clearTimeout(t);document.removeEventListener('visibilitychange',go);removeEventListener('blur',go)}};
+      if(q('.loc'))q('.loc').onclick=async()=>{const f=named(),lb=q('.loc');let h;lb.disabled=true;lb.textContent='저장 창 여는 중';
+        const back=()=>{lb.disabled=false;lb.textContent='저장 위치 고르기'};
+        const inst=(why)=>{pdfSave(f);lb.remove();const hint=q('p.muted');if(hint)hint.remove();say(`${why.startsWith('write')?'고른 위치에 저장하지 못해':'이 브라우저에서는 저장 창이 열리지 않아'} 내려받기 폴더에 저장했다: ${f.name}. 다른 곳에 두려면 ${q('.shr')?'PDF 앱으로 보내기에서 드라이브나 내 파일을 고르거나, ':''}내 파일 앱에서 옮기면 된다. (${why})`)};
+        try{h=await ask({suggestedName:f.name,types:[{description:'PDF',accept:{'application/pdf':['.pdf']}}]})}
+        catch(e){if(e.cancel){back();say('저장을 취소했다.');return}
+          if(e.name==='NoWindow'){inst(e.name);return}
+          try{h=await ask({suggestedName:f.name})}catch(e2){if(e2.cancel){back();say('저장을 취소했다.')}else inst(e.name+'/'+e2.name);return}}
+        lb.textContent='저장하는 중';
+        try{const s=await h.createWritable();await s.write(f);await s.close();
+          const n=(await h.getFile()).size;if(n!==f.size)throw new DOMException('','Size'+n);say(`저장했다: ${h.name}`);back()}
+        catch(e){inst('write '+e.name)}};
       toast('받았다. 이름을 확인하고 저장하면 된다')
     }catch(e){b.disabled=false;b.textContent='다시 받기';toast('받지 못했다. 인터넷 연결을 확인한 뒤 다시 누르면 된다')}})};
 VIEWS.tbnotes=id=>{const n=TBK().notes.find(x=>x.id===id);if(!n)return goto('textbook');
