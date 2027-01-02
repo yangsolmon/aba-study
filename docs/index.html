@@ -4008,9 +4008,8 @@ function ttsFill(){const s=$('#ttsv');if(!s)return;const sp='speechSynthesis' in
   s.innerHTML=(r?`<option value="rec" ${on?'selected':''}>녹음 목소리</option>`:'')+v.map((x,i)=>`<option value="${i}" ${!on&&x===c?'selected':''}>${r?'기기: ':''}${esc(x.name.replace(/^Microsoft /,'').replace(/ - Korean.*$/,'').replace(/ Online \(Natural\)/,' (자연스러움)'))}</option>`).join('')}
 function ttsQueue(root){const out=[];
   if(root.__blocks){for(const b of root.__blocks)for(const t of b.q)out.push({el:b.el,t});return out}
-  root.querySelectorAll('h2,h3,h4,p,li,tr,summary,details>p,details>div').forEach(el=>{
-    if(el.closest('.ez-toc,.dia,[hidden]'))return;if(el.tagName==='LI'&&el.querySelector('p,li'))return;if(el.tagName==='P'&&el.closest('li'))return;
-    const c=el.cloneNode(true);c.querySelectorAll('.ez-pg,.ez-no').forEach(x=>x.remove());
+  ttsBlocks(root).forEach(({el})=>{if(el.closest('[hidden]'))return;
+    const c=el.cloneNode(true);[...c.children].forEach(x=>{if(x.matches(BLK)||x.querySelector(BLK))x.remove()});c.querySelectorAll('.ez-pg,.ez-no').forEach(x=>x.remove());
     c.querySelectorAll('td,th').forEach(x=>x.append('. '));
     let t=c.textContent.replace(/\s+/g,' ').replace(/S\s?D\b/g,'에스디').replace(/→/g,', ').replace(/[·•]/g,', ').trim();
     if(!t)return;
@@ -4028,11 +4027,12 @@ const h53=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=
 const BLK='h1,h2,h3,h4,p,li,tr,summary,div.ez-key,div.ez-tip,div.ez-box,div.ez-formula,div.ez-card,div.mn-stop,div.ez-ex';
 function ttsBlocks(root){const out=[],raw=n=>n.nodeType===3?n.data:n.nodeType!==1||n.matches('.ez-pg,.ez-no')?'':[...n.childNodes].map(raw).join('');
   const go=n=>{if(n.matches('.ez-toc,.ez-sub,.rel,.dia'))return;if(!n.matches(BLK)){[...n.children].forEach(go);return}
-    let own='';const inner=[];for(const x of n.childNodes){if(x.nodeType===1&&(x.matches(BLK)||x.querySelector(BLK)))inner.push(x);else own+=raw(x)}
+    let own='';const lead=[],inner=[];for(const x of n.childNodes){if(x.nodeType===1&&(x.matches(BLK)||x.querySelector(BLK)))(own.trim()?inner:lead).push(x);else own+=raw(x)}lead.forEach(go);   // top to bottom: a title above the box's own words comes first
     own=own.replace(/\s+/g,'');if(own&&n.tagName!=='H1')out.push({el:n,k:h53(own)});inner.forEach(go)};
   [...root.children].forEach(go);return out}
 function recQueue(root,rec){if(!rec)return null;const B=root.__blocks||ttsBlocks(root),S=rec.flatMap((p,j)=>p.s.map((x,m)=>({k:x[0],p:j,m,t0:x[1],t1:(p.s[m+1]||[0,p.d])[1]})));
-  const q=[],shown=q=>q.filter(x=>!x.el.closest('[hidden]'));let i=0;for(const b of B){let j=i;while(j<S.length&&S[j].k!==b.k)j++;if(j<S.length){q.push({...S[j],el:b.el});i=j+1}}
+  const q=[],shown=q=>q.filter(x=>!x.el.closest('[hidden]')),used=new Set();let i=0;   // the order on screen counts, even where the recording holds two pieces the other way round
+  for(const b of B){const ok=j=>j>=0&&j<S.length&&!used.has(j)&&S[j].k===b.k;let j=i;while(j<i+14&&!ok(j))j++;if(!ok(j)){j=i-1;while(j>i-14&&!ok(j))j--}if(!ok(j)){j=i;while(j<S.length&&!ok(j))j++}if(ok(j)){used.add(j);q.push({...S[j],el:b.el});if(j>=i)i=j+1}}
   return q.length&&q.length>=B.length*.97?shown(q):null}
 async function audURL(id){if(AUD.url.has(id))return AUD.url.get(id);
   const job=(async()=>{let b;if(PLAIN)b=await (await fetch('/plain/fig/'+id)).arrayBuffer();
@@ -4043,12 +4043,12 @@ async function audURL(id){if(AUD.url.has(id))return AUD.url.get(id);
   return job}
 const recOn=()=>!!TTS.rec&&localStorage.ttsSrc!=='dev';
 function audEl(){if(AUD.a)return AUD.a;const a=AUD.a=new Audio();a.preload='auto';a.preservesPitch=true;
-  a.ontimeupdate=()=>{if(!TTS.on||!AUD.on||a.seeking)return;const q=TTS.q,t=a.currentTime+.06;let k=-1;for(let i=0;i<q.length;i++){if(q[i].p===AUD.part&&q[i].t0<=t)k=i;else if(q[i].p>AUD.part)break}
+  a.ontimeupdate=()=>{if(!TTS.on||!AUD.on||a.seeking)return;const q=TTS.q,t=a.currentTime+.06;let k=-1,b=-1;for(let i=0;i<q.length;i++)if(q[i].p===AUD.part&&q[i].t0<=t&&q[i].t0>b){k=i;b=q[i].t0}
     if(k<0)return;const it=q[k],nx=q[k+1];   // pieces left out (page view): jump over them
     if(t>it.t1-.1&&it.t1<a.duration-.4&&!(nx&&nx.p===it.p&&Math.abs(nx.t0-it.t1)<.05))return nx?audGo(k+1):ttsEnd();
     clearTimeout(AUD.tm);const left=(it.t1-.1-t)/a.playbackRate;if(left>0&&left<.35&&!a.paused)AUD.tm=setTimeout(()=>a.ontimeupdate(),left*1000+15);   // at high speed the next tick would come too late
     if(k!==TTS.i){TTS.i=k;ttsMark()}};
-  a.onended=()=>{if(!TTS.on||!AUD.on)return;const k=TTS.q.findIndex(x=>x.p>AUD.part);k<0?ttsEnd():audGo(k)};
+  a.onended=()=>{if(!TTS.on||!AUD.on)return;const q=TTS.q;let k=TTS.i+1;while(k<q.length&&q[k].p===AUD.part&&Math.abs(q[k].t0-q[k-1].t1)<.05)k++;k<q.length?audGo(k):ttsEnd()};
   return a}
 async function audGo(i){const run=++AUD.run,a=audEl(),q=TTS.q,it=q[i],P=TTS.rec.parts;TTS.i=i;ttsMark();
   try{if(it.p!==AUD.part||!AUD.on){AUD.on=false;const u=await audURL(P[it.p].id);if(run!==AUD.run||!TTS.on)return;AUD.part=it.p;a.src=u;a.loop=false;
@@ -4156,7 +4156,7 @@ function gsText(el,rec){const N=[];let tx='';const add=n=>{if(n.nodeType===3){co
   for(const x of el.childNodes)if(!(rec&&x.nodeType===1&&(x.matches(BLK)||x.querySelector(BLK))))add(x);return {N,tx}}
 function gsSpot(M,k,end){const q=M.N.find(q=>end?k<=q.z&&k>q.a:k<q.z)||M.N[M.N.length-1];if(!q)return null;let n=k-q.a,i=0;const s=q.n.data;if(end){for(;i<s.length&&n>0;i++)if(!/\s/.test(s[i]))n--;return [q.n,i]}
   for(;i<s.length;i++)if(!/\s/.test(s[i])&&n--<=0)break;return [q.n,i]}
-function gsSet(it){const M=GS.M=gsText(it.el,it.t1!=null),T=M.tx;GS.el=it.el;GS.it=it;GS.i=-1;let S=null;
+function gsSet(it){const M=GS.M=gsText(it.el,1),T=M.tx;GS.el=it.el;GS.it=it;GS.i=-1;let S=null;
   if(it.t1!=null&&GS.sen){const l=(GS.sen[TTS.rec.parts[it.p].id]||[])[it.m];if(l&&l.length&&l[0].length>2){if(l.every(x=>x[1]<=T.length+2))S=l.map(x=>({t:x[0],a:x[2],e:Math.min(x[1],T.length)}))}   // told as a story: a sentence of the page may come up again, or in another order
     else if(l&&l.length&&Math.abs(l[l.length-1][1]-T.length)<3)S=l.map((x,i)=>({t:x[0],a:i?l[i-1][1]:0,e:i<l.length-1?x[1]:T.length}))}
   if(!S){S=[];let a=0;for(const m of T.matchAll(/[.?!]+(?!\d)[”’"')\]]*/g)){const e=m.index+m[0].length;if(e-a<4&&e<T.length)continue;S.push({a,e});a=e}if(a<T.length)S.push({a,e:T.length});if(it.t1!=null)for(const s of S)s.t=(it.t1-it.t0)*s.a/T.length}
