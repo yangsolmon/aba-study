@@ -252,6 +252,7 @@ table.cmp tr:last-child td{border-bottom:0}
 table.cmp th{background:var(--brand);color:var(--panel);font-size:.84rem}
 table.cmp td:first-child{background:var(--panel2);color:var(--sub);font-weight:700;font-size:.82rem;white-space:nowrap}
 .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:700px){table.cmp th,table.cmp td{padding:7px 6px;word-break:keep-all;overflow-wrap:break-word;font-size:.84rem}table.cmp td:first-child{white-space:normal;font-size:.8rem}}
 .callout{border-left:4px solid var(--amber);background:var(--amberbg);border-radius:0 12px 12px 0;padding:10px 14px;font-size:.92rem;margin:12px 0}
 .callout b{color:var(--amber)}
 .callout.blue{border-color:var(--acc);background:var(--accbg)}.callout.blue b{color:var(--acc)}
@@ -294,7 +295,9 @@ details.ox .ans{margin-top:8px}
 .terms{font-size:.92rem}.terms div{margin-bottom:6px}.terms b{color:var(--brand)}
 .warn{background:var(--amberbg);color:var(--amber);border-radius:12px;padding:10px 13px;font-size:.88rem;margin:12px 0}
 .qnav{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 58px);z-index:4;display:flex;justify-content:center;gap:8px;padding:8px 16px;background:var(--panel);border-top:1px solid var(--line)}
-.qnav .btn{flex:1;max-width:220px}
+.qnav .btn{flex:1;max-width:220px}.qnav.cfb{flex-wrap:wrap}.qnav.cfb>span{flex-basis:100%;text-align:center;font-size:.84rem;font-weight:700}
+.qcf{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 0}.cfn{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:.86rem;line-height:1.55}.cfn small{display:block;color:var(--muted)}
+.rdn{font-size:2.5rem;font-weight:800;line-height:1.15}.rdn small{font-size:1rem;font-weight:600;margin-left:3px}.rds+.rds{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.rds .btn{flex:none;padding:6px 14px;min-height:0}.rds .row>span:first-child{min-width:0}.rds .row>.small:last-child{flex:none;white-space:nowrap}
 body.inquiz main{padding-bottom:calc(env(safe-area-inset-bottom) + 150px)}
 .dots{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:6px;margin:8px 0 12px}
 .dots button{height:36px;border-radius:9px;border:1px solid var(--line);background:var(--panel);font-size:.78rem;font-weight:600;padding:0}
@@ -631,11 +634,11 @@ const BRK=RK,MEK='aba-study.me',OWN='aba-study.own';        // a member's record
 let RO=false,ME=(()=>{try{return JSON.parse(localStorage.getItem(MEK))}catch(e){return null}})();
 const rk=()=>ME?RK+'.'+ME.id:RK,readRec=(k=rk())=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}};
 let REC=readRec();
-function recInit(){for(const k of ['r','bm','ox','day','pr','gd','dl','tbr'])REC[k]=REC[k]||{};REC.mk=REC.mk||[]}recInit();
+function recInit(){for(const k of ['r','bm','ox','day','pr','gd','dl','tbr','cf','rs'])REC[k]=REC[k]||{};REC.mk=REC.mk||[];REC.fl=REC.fl||[]}recInit();
 function saveRec(){if(RO)return;try{localStorage.setItem(rk(),JSON.stringify(REC))}catch(e){}clubTouch()}
 const dayOf=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const today=()=>dayOf(Date.now());
-function mark(ref,ok){const r=REC.r[ref]||{a:0,c:0},was=REC.r[ref]?{l:r.l}:null,due=!!was&&r.f!==today()&&isDue(r,today()),pd=D&&D.textbook&&/^[BM]/.test(ref)?planDay():null;r.a++;if(ok)r.c++;srs(r,ok,!was,due);r.l=ok?1:0;r.t=Date.now();REC.r[ref]=r;if(pd&&due)pd.v++;REC.day[today()]=(REC.day[today()]||0)+1;saveRec();gameMark(ref,ok,was);mtMark(ok);if(pd)planTick()}
+function mark(ref,ok,k){const r=REC.r[ref]||{a:0,c:0},was=REC.r[ref]?{l:r.l}:null,due=!!was&&r.f!==today()&&isDue(r,today()),pd=D&&D.textbook&&/^[BM]/.test(ref)?planDay():null;r.a++;if(ok)r.c++;if(!was)r.o=ok?1:0;srs(r,ok,!was,k);r.l=ok?1:0;if(k){r.k=k;const c=REC.cf[k]=REC.cf[k]||[0,0];c[0]++;if(ok)c[1]++}else delete r.k;r.t=Date.now();REC.r[ref]=r;if(pd&&due)pd.v++;REC.day[today()]=(REC.day[today()]||0)+1;saveRec();gameMark(ref,ok,was);mtMark(ok);if(pd)planTick()}
 const toggleBM=ref=>{if(REC.bm[ref])delete REC.bm[ref];else REC.bm[ref]=Date.now();saveRec();toast(REC.bm[ref]?'북마크에 추가했습니다':'북마크에서 뺐습니다')};
 /* text size: 3 steps, kept on this device */
 const FS=[15,16.5,18.5];
@@ -757,7 +760,7 @@ function setTitle(t,tab){title.textContent=t;for(const b of tabs.children)b.clas
   hstar.classList.add('hidden');back.style.visibility=ROOTS.includes(location.hash.slice(1)||'home')?'hidden':'visible'}
 function route(){if(!D)return;const gate=!!CLUB()&&!ME;document.body.classList.toggle('gate',gate);if(gate){document.querySelector('.qnav')?.remove();document.body.classList.remove('inquiz');clubGate();scrollTo(0,0);return}const h=decodeURIComponent(location.hash.slice(1))||'home';const [name,...args]=h.split('/');
   document.querySelector('.qnav')?.remove();document.getElementById('zoom')?.remove();document.body.classList.toggle('inquiz',name==='quiz');
-  (VIEWS[name]||VIEWS.home)(...args);window.scrollTo(0,0);hydrate(main);try{mtPage(VIEWS[name]?name:'home')}catch(e){console.warn('mate',e)}}
+  (VIEWS[name]||VIEWS.home)(...args);window.scrollTo(0,0);hydrate(main);cmpFit();try{mtPage(VIEWS[name]?name:'home')}catch(e){console.warn('mate',e)}}
 function start(){$('#lock').classList.add('hidden');$('#app').classList.remove('hidden');for(const t of D.topics)TN[t.id]=t.name;route();if(ME&&CLUB()){clubPull();hereAsk()}}
 const tile=(ic,col,t,s,attr)=>`<button class="tile" ${attr}><div class="ic" style="background:${col}">${svg(ic)}</div><div class="t">${t}</div><div class="s">${s}</div></button>`;
 const row=(n,t,s,attr,extra='')=>`<button class="it" ${attr}><span class="n">${n}</span><span class="x"><b>${t}</b>${s?`<div class="s">${s}</div>`:''}${extra}</span><span class="go">${svg('chev')}</span></button>`;
@@ -950,13 +953,13 @@ VIEWS.exam=()=>{setTitle('실전 모의고사','practice');
 
 /* ---------- quiz ---------- */
 function startQuiz(title,refs,mode='study',i=0){refs=refs.filter(item);if(!refs.length){toast('해당하는 문항이 없습니다');return}
-  SESSION={title,refs,mode,i,answers:{},done:false};saveLast();goto('quiz')}
-function saveLast(){if(!SESSION||SESSION.refs.length<2)return;REC.last={title:SESSION.title,refs:SESSION.refs,mode:SESSION.mode,i:SESSION.i,answers:SESSION.mode==='exam'?SESSION.answers:{},end:SESSION.end};saveRec()}
+  SESSION={title,refs,mode,i,answers:{},conf:{},done:false};saveLast();goto('quiz')}
+function saveLast(){if(!SESSION||SESSION.refs.length<2)return;REC.last={title:SESSION.title,refs:SESSION.refs,mode:SESSION.mode,i:SESSION.i,answers:SESSION.mode==='exam'?SESSION.answers:{},conf:SESSION.mode==='exam'?SESSION.conf||{}:{},end:SESSION.end};saveRec()}
 function step(d){const S=SESSION;if(!S)return;const j=S.i+d;if(j<0||j>=S.refs.length)return;S.i=j;saveLast();route()}
 VIEWS.quiz=()=>{const S=SESSION;if(!S)return goto('practice');
   if(S.mode==='exam'&&S.done&&S.review==null)return examResult();
   const it=item(S.refs[S.i]);const q=it.q;setTitle(S.title,'practice');
-  const chosen=S.answers[S.i];const reveal=S.mode==='study'?chosen!=null:S.done;const right=letterOf(q.answer);
+  S.conf=S.conf||{};const pick=S.mode==='study'&&S.answers[S.i]==null&&S.pk&&S.pk[0]===S.i?S.pk[1]:null,chosen=S.answers[S.i]??pick;const reveal=S.mode==='study'?S.answers[S.i]!=null:S.done;const right=letterOf(q.answer);
   const setStar=()=>{hstar.classList.toggle('on',!!REC.bm[it.ref])};
   hstar.classList.remove('hidden');setStar();hstar.onclick=()=>{toggleBM(it.ref);setStar()};
   const opts=q.options.map((o,k)=>{const [L,txt]=optParts(o,k);
@@ -968,31 +971,46 @@ VIEWS.quiz=()=>{const S=SESSION;if(!S)return goto('practice');
    <div class="qhead"><span class="src">${tag}<span>${esc(it.short)}</span>${it.topic?'<span>· '+esc(TN[it.topic]||'')+'</span>':''}</span><span class="cnt">${S.end&&!S.done?`<b id="qtm" data-e="${S.end}"></b> · `:''}${S.i+1} / ${S.refs.length}</span></div>
    <div class="card"><div class="stem">${fmt(q.stem)}</div>${fig(q.fig)}${q.stem2?`<div class="stem">${fmt(q.stem2)}</div>`:''}
    <div class="opts">${opts}</div>
+   ${S.mode==='exam'&&!S.done&&chosen&&cfOn()?`<div class="qcf"><span class="small muted">얼마나 확실한가? (안 골라도 됨)</span>${[3,2,1].map(k=>`<button class="chip ${S.conf[S.i]===k?'on':''}" data-cf="${k}">${CFN[k]}</button>`).join('')}</div>`:''}
    ${S.mode==='exam'&&!S.done?`<p class="small muted" style="margin:4px 0 0">시험 모드 · 답한 문항 ${nAns} / ${S.refs.length} · 채점은 마지막에</p>`:''}
    ${reveal?explain(it,chosen):''}</div>
    ${S.refs.length>1?`<details class="small"><summary class="muted" style="cursor:pointer;padding:4px">문항 목록 펼치기</summary><div class="dots">${S.refs.map((r,k)=>{const a=S.answers[k];let c=k===S.i?'cur ':'';
      if(a!=null){if(S.mode==='study'||S.done)c+=a===letterOf(item(r).q.answer)?'g':'r';else c+='a'}return `<button data-j="${k}" class="${c}">${k+1}</button>`}).join('')}</div></details>`:''}
-   ${matchMedia('(hover:hover)').matches?'<p class="small muted" style="text-align:center">키보드: 1–4 보기 선택 · ← → 이전/다음</p>':''}`;
-  const nav=document.createElement('div');nav.className='qnav';
+   ${matchMedia('(hover:hover)').matches?'<p class="small muted" style="text-align:center">키보드: 1–4 보기 선택 · '+(cfOn()?'Q 확실 W 애매 E 찍음 · ':'')+'← → 이전/다음</p>':''}`;
+  if(reveal&&S.mode==='study')main.querySelector('.verdict')?.insertAdjacentHTML('afterend',cfNote(it.ref,S.conf[S.i]));
+  const nav=document.createElement('div');nav.className='qnav';main.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(b.dataset.l));
+  main.querySelectorAll('.qcf [data-cf]').forEach(b=>b.onclick=()=>{const k=+b.dataset.cf,y=scrollY;if(S.conf[S.i]===k)delete S.conf[S.i];else S.conf[S.i]=k;saveLast();route();scrollTo(0,y)});
+  if(pick){nav.classList.add('cfb');nav.innerHTML=`<span>얼마나 확실한가?</span>${[3,2,1].map(k=>`<button class="btn" data-cf="${k}">${CFN[k]}</button>`).join('')}`;document.body.appendChild(nav);nav.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>sure(+b.dataset.cf));main.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{S.i=+b.dataset.j;saveLast();route()});return wireRefs(main)}
   const last=S.i===S.refs.length-1;
   nav.innerHTML=`<button class="btn" id="qp" ${S.i===0?'disabled':''}>‹ 이전</button>${S.mode==='exam'&&!S.done&&!last?`<button class="btn" id="qsub">제출</button>`:''}${S.done&&S.mode==='exam'?`<button class="btn" id="qres">결과</button>`:''}<button class="btn pri" id="qn">${last?(S.mode==='exam'&&!S.done?'제출·채점':'끝내기'):'다음 ›'}</button>`;
   document.body.appendChild(nav);
-  main.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(b.dataset.l));
   main.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{S.i=+b.dataset.j;saveLast();route()});
   qp.onclick=()=>step(-1);
   qn.onclick=()=>{if(!last)step(1);else if(S.mode==='exam'&&!S.done)submit();else if(S.mode==='exam'){S.review=null;route()}else{REC.last=null;saveRec();summary()}};
   $('#qsub')?.addEventListener('click',submit);$('#qres')?.addEventListener('click',()=>{S.review=null;route()});
   wireRefs(main)};
 function choose(L){const S=SESSION;if(!S||S.done)return;const it=item(S.refs[S.i]);
-  if(S.mode==='study'){if(S.answers[S.i]!=null)return;S.answers[S.i]=L;mark(it.ref,L===letterOf(it.q.answer));saveLast();route();
-    setTimeout(()=>main.querySelector('.verdict')?.scrollIntoView({behavior:'smooth',block:'center'}),60)}
-  else{S.answers[S.i]=L;saveLast();route()}}
+  if(!it.q.options.some((o,k)=>optParts(o,k)[0]===L))return;const y=scrollY;
+  if(S.mode==='study'){if(S.answers[S.i]!=null)return;S.pk=[S.i,L];if(cfOn()){route();scrollTo(0,y)}else sure(0)}
+  else{S.answers[S.i]=L;saveLast();route();scrollTo(0,y)}}
+// the answer is settled once the learner has said how sure they are: 3 sure, 2 unsure, 1 a guess (0 = not asked)
+function sure(k){const S=SESSION;if(!S||S.mode!=='study'||!S.pk||S.pk[0]!==S.i||S.answers[S.i]!=null)return;const it=item(S.refs[S.i]),L=S.pk[1];S.pk=null;S.answers[S.i]=L;if(k)S.conf[S.i]=k;mark(it.ref,L===letterOf(it.q.answer),k);saveLast();route();
+  setTimeout(()=>main.querySelector('.verdict')?.scrollIntoView({behavior:'smooth',block:'center'}),60)}
+const CFN={3:'확실',2:'애매',1:'찍음'},cfOn=()=>REC.cfo!==0,cfBad=r=>r.k===3&&!r.l?1:0,cfLuck=r=>r.k===1&&r.l?1:0;
+function cfNote(ref,k){const r=REC.r[ref];if(!r)return '';const m=k===3&&!r.l?['확신했는데 틀림','잘못 알고 있던 부분임. 해설에서 어디가 다른지 꼭 볼 것']:k===1&&r.l?['찍어서 맞힘','아직 아는 것으로 치지 않음. 해설을 읽고 넘어갈 것']:k===2&&r.l?['애매하게 맞힘','해설로 한 번 더 확인할 것']:null,n=/^[BM]/.test(ref)?gapD(today(),nextOf(r)):0;
+  return m||n>0?`<div class="cfn">${m?`<b>${m[0]}</b> ${m[1]}`:''}${n>0?`<small>${nextOf(r)>EXAM()?'🔁 시험 날까지 기억할 문항으로 보고 복습에서 뺌':`🔁 다음 복습 ${n===1?'내일':`${n}일 뒤 (${md(nextOf(r))})`}`}</small>`:''}</div>`:''}
+const cfSets=()=>{const A=Object.keys(REC.r).filter(item);return [['확신했는데 틀린 문항',A.filter(r=>cfBad(REC.r[r]))],['찍어서 맞힌 문항',A.filter(r=>cfLuck(REC.r[r]))]]};
+function cfCard(){const C=REC.cf,any=[3,2,1].some(k=>C[k]),c3=C[3]||[0,0],p3=c3[0]?Math.round(100*c3[1]/c3[0]):0;
+  return `<div class="card"><h3>확신도와 실제 정답률</h3>${any?[3,2,1].map(k=>{const [n,c]=C[k]||[0,0],p=n?Math.round(100*c/n):0;return `<div class="small row" style="justify-content:space-between;margin-top:10px"><span>${CFN[k]}</span><span class="muted">${n}문항 · <b style="color:var(--ink)">${n?p+'%':'-'}</b></span></div>${bar(p,100,'var(--acc)')}`}).join('')+(c3[0]>=10?`<p class="small muted" style="margin:10px 0 0">${p3>=90?'확실하다고 느낀 답은 대체로 맞음. 감을 믿어도 됨':p3>=75?'확실하다고 느껴도 열에 한둘은 틀림. 보기를 끝까지 읽을 것':'확실하다는 느낌이 자주 빗나감. 아래 문항의 해설부터 볼 것'}</p>`:''):'<p class="small muted" style="margin:4px 0 0">문제를 풀 때 확실·애매·찍음을 고르면 여기에 모임</p>'}
+   <div class="btns" style="margin-top:12px">${cfSets().map(([t,L],i)=>`<button class="btn" data-cs="${i}" ${L.length?'':'disabled'} style="flex:1">${t} ${L.length}</button>`).join('')}</div><button class="btn" data-cfo style="width:100%;margin-top:8px">확신도 묻기: ${cfOn()?'켜짐':'꺼짐'}</button></div>`}
+function cfWire(){main.querySelectorAll('[data-cs]').forEach(b=>b.onclick=()=>{const [t,L]=cfSets()[b.dataset.cs];startQuiz(t,shuffle(L))});main.querySelectorAll('[data-cfo]').forEach(b=>b.onclick=()=>{if(cfOn())REC.cfo=0;else delete REC.cfo;saveRec();const y=scrollY;route();scrollTo(0,y)})}
 function submit(){const S=SESSION;const left=S.refs.length-Object.keys(S.answers).length;if(left&&!confirm(`아직 ${left}문항에 답하지 않았습니다. 채점할까요?`))return;
-  S.done=true;S.refs.forEach((r,k)=>{if(S.answers[k]!=null)mark(r,S.answers[k]===letterOf(item(r).q.answer))});if(S.refs.length>=80&&Object.keys(S.answers).length>=S.refs.length/2){REC.mk.push([today(),Math.round(100*S.refs.filter((r,k)=>S.answers[k]===letterOf(item(r).q.answer)).length/S.refs.length)]);planTick()}noYay(false);heldOut();REC.last=null;saveRec();S.review=null;route()}
+  S.done=true;S.refs.forEach((r,k)=>{if(S.answers[k]!=null)mark(r,S.answers[k]===letterOf(item(r).q.answer),(S.conf||{})[k])});if(S.refs.length>=80&&Object.keys(S.answers).length>=S.refs.length/2){REC.mk.push([today(),Math.round(100*S.refs.filter((r,k)=>S.answers[k]===letterOf(item(r).q.answer)).length/S.refs.length)]);planTick()}noYay(false);heldOut();REC.last=null;saveRec();S.review=null;route()}
 /* keyboard and swipe */
 document.addEventListener('keydown',e=>{if(D&&location.hash.startsWith('#tb/')&&e.target.tagName!=='INPUT'){if(e.key==='ArrowRight')tbStep(1);if(e.key==='ArrowLeft')tbStep(-1);return}
   if(!D||!location.hash.startsWith('#quiz')||e.target.tagName==='INPUT')return;
   if(/^[1-5]$/.test(e.key)){choose('abcde'[+e.key-1]);e.preventDefault()}
+  else if(/^Key[QWE]$/.test(e.code)&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&SESSION&&SESSION.pk)sure({KeyQ:3,KeyW:2,KeyE:1}[e.code]);
   else if(e.key==='ArrowRight'){step(1)}else if(e.key==='ArrowLeft'){step(-1)}});
 let tx=null,ty=0;
 document.addEventListener('touchstart',e=>{if((location.hash.startsWith('#quiz')||(location.hash.startsWith('#tb/')&&TBZ===1&&e.touches.length===1))&&!document.getElementById('zoom')&&!document.getElementById('sheet')){tx=e.touches[0].clientX;ty=e.touches[0].clientY}else tx=null},{passive:true});
@@ -1000,8 +1018,9 @@ document.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTo
   if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy)&&!e.target.closest('.tblwrap,.tbbar,input,#ctp,#tk,#mate')){if(location.hash.startsWith('#tb/')){if(!tbFlip.hold)tbFlip(dx<0?1:-1)}else step(dx<0?1:-1)}},{passive:true});
 
 function ring(c,n,label){const p=n?Math.round(100*c/n):0;return `<div class="ring" style="--p:${p}"><div><b>${p}%</b><span>${label}</span></div></div>`}
+const cfSum=S=>{let a=0,b=0;S.refs.forEach((r,k)=>{const f=(S.conf||{})[k],ok=S.answers[k]===letterOf(item(r).q.answer);if(f===3&&!ok)a++;if(f===1&&ok)b++});return a||b?`<div class="small" style="margin-top:8px">${[a?`확신했는데 틀림 <b>${a}</b>`:'',b?`찍어서 맞힘 <b>${b}</b>`:''].filter(Boolean).join(' · ')}</div>`:''};
 function summary(){const S=SESSION;let c=0,n=0;S.refs.forEach((r,k)=>{if(S.answers[k]!=null){n++;if(S.answers[k]===letterOf(item(r).q.answer))c++}});
-  setTitle(S.title,'practice');main.innerHTML=`<div class="card" style="text-align:center">${ring(c,n,'정답률')}<div class="small muted">${n}문항 중 ${c}문항 정답</div>
+  setTitle(S.title,'practice');main.innerHTML=`<div class="card" style="text-align:center">${ring(c,n,'정답률')}<div class="small muted">${n}문항 중 ${c}문항 정답</div>${cfSum(S)}
   <div class="btns" style="justify-content:center;margin-top:16px">${c<n?`<button class="btn pri" id="rw">틀린 것 다시</button>`:''}<button class="btn" id="hm">홈으로</button></div></div>`;
   $('#rw')?.addEventListener('click',()=>startQuiz(S.title+' · 오답',S.refs.filter((r,k)=>S.answers[k]!=null&&S.answers[k]!==letterOf(item(r).q.answer))));
   hm.onclick=()=>goto('home')}
@@ -1097,6 +1116,7 @@ VIEWS.stats=()=>{setTitle('학습 기록','stats');
   main.innerHTML=`<div class="stats"><div class="stat"><b>${B.done}</b><span>원저 · ${B.done?B.pct+'%':'-'}</span></div><div class="stat"><b>${M.done}</b><span>응용 · ${M.done?M.pct+'%':'-'}</span></div><div class="stat"><b>${X.done}</b><span>랜덤 · ${X.done?X.pct+'%':'-'}</span></div></div>
   <div class="card"><h3>최근 2주 푼 문항</h3><div style="display:flex;align-items:flex-end;gap:4px;height:70px;margin-top:8px">${days.map(([d,n])=>`<div title="${d} ${n}" style="flex:1;background:${n?'var(--acc)':'var(--soft)'};border-radius:4px 4px 0 0;height:${Math.max(4,70*n/mx)}px"></div>`).join('')}</div>
    <div class="small muted row" style="justify-content:space-between;margin-top:4px"><span>2주 전</span><span>오늘 ${REC.day[today()]||0}</span></div></div>
+  <button class="btn pri" data-go="ready" style="width:100%;margin-bottom:14px">🎯 합격 준비도 보기</button>${cfCard()}
   <div class="card"><h3>주제별 정답률</h3><p class="small muted" style="margin:0 0 4px">푼 문항 기준 · 60% 아래는 빨간색</p>${D.topics.map(t=>{const a=acc([...topicRefs(t.id,'B'),...topicRefs(t.id,'M')]);
     return `<div class="small row" style="justify-content:space-between;margin-top:10px"><span>${esc(t.name)}</span><span class="muted">${a.done}/${a.n} · <b style="color:var(--ink)">${a.done?a.pct+'%':'-'}</b></span></div>${bar(a.done?a.pct:0,100,a.done&&a.pct<60?'var(--red)':'var(--green)')}`}).join('')}</div>
   <div class="card"><h3>틀린 문항 · ${wrong.length}</h3><div>${wrong.slice(0,200).map(r=>`<button class="chip" data-ref="${r}" style="border-color:var(--red);color:var(--red)">${esc(item(r).short)}</button>`).join('')||'<span class="small muted">아직 없습니다.</span>'}</div>
@@ -1104,7 +1124,7 @@ VIEWS.stats=()=>{setTitle('학습 기록','stats');
   <div class="card"><h3>${svg('text')} 글자 크기</h3><div class="fsz">${['작게','보통','크게'].map((n,k)=>`<button class="btn ${(REC.fs??1)===k?'pri':''}" data-fs="${k}">${n}</button>`).join('')}</div><button class="btn" style="width:100%;margin-top:10px" onclick="goto('deco')">🪄 글씨체·색·화면 구성 꾸미기</button></div>
   <div class="card"><h3>${svg('lock')} 보안과 기록</h3><p class="small muted" style="margin:0 0 10px">${ME?'기록은 이 기기와 내 계정에 저장됨. 마스터가 진도를 볼 수 있음(문항 번호와 정오만 저장)':'기록은 이 기기의 브라우저에만 저장됩니다(문항 번호와 정오만 저장, 내용은 저장하지 않음).'}</p>
    <div class="btns"><button class="btn" id="lk">지금 잠그기</button><button class="btn" id="fg">잠금 해제 유지 끄기</button><button class="btn" id="rs" style="color:var(--red)">기록 모두 지우기</button></div></div>`;
-  $('#rw')?.addEventListener('click',()=>startQuiz('틀린 문항',shuffle(wrong)));
+  cfWire();main.querySelector('[data-go=ready]').onclick=()=>goto('ready');$('#rw')?.addEventListener('click',()=>startQuiz('틀린 문항',shuffle(wrong)));
   main.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>{REC.fs=+b.dataset.fs;saveRec();applyFs();route()});
   lk.onclick=()=>lockNow(false);fg.onclick=()=>{idbDel();toast('다음부터 비밀번호를 입력합니다')};
   rs.onclick=()=>{if(confirm('풀이 기록·북마크·O/X 기록·게임 토큰을 모두 지웁니다. 되돌릴 수 없습니다.')){REC={r:{},bm:{},ox:{},day:{},tbr:{},pr:{},gd:{},mk:[],dl:{},dn:{},fs:REC.fs,exd:REC.exd,pl:{...PL(),s:today()},ml:REC.ml,mb:REC.mb,apd:REC.apd,tbp:REC.tbp,gOff:REC.gOff,ch:REC.ch,nm:REC.nm,ui:REC.ui,cm:REC.cm,mt:REC.mt,tbHi:REC.tbHi,glsOff:REC.glsOff,mute:REC.mute,tkv:REC.tkv};saveRec();route()}};
@@ -1308,7 +1328,7 @@ VIEWS.member=async id=>{if(!isM())return goto('home');setTitle('회원 진도','
 /* ================= study plan: everything once by phase 1, then spaced review, done by the goal date ================= */
 REC.pr=REC.pr||{};REC.gd=REC.gd||{};REC.mk=REC.mk||[];REC.dl=REC.dl||{};
 const DAY=864e5,dt=s=>new Date(s+'T12:00').getTime(),addD=(s,n)=>dayOf(dt(s)+n*DAY),gapD=(a,b)=>Math.round((dt(b)-dt(a))/DAY),wd=s=>new Date(s+'T12:00').getDay(),md=s=>`${+s.slice(5,7)}월 ${+s.slice(8)}일`;
-const MINP=3,MINQ=.8,MINR=.6,CAPR=[40,90,80,40],IVL=[1,1,12,40];   // minutes a page / new question / review takes; reviews a day per phase; days until the next look
+const MINP=3,MINQ=.8,MINR=.6,CAPR=[40,90,80,40];   // minutes a page / new question / review takes; reviews a day per phase
 const PL=()=>{const p=REC.pl=REC.pl||{s:today(),e:'2027-04-30'};if(p.rest===undefined)p.rest=0;return p};
 const EXAM=()=>REC.exd||'2027-05-08';                 // until the notice: the second Saturday of May, as in 2026 (KBA)
 const phEnd=()=>{const p=PL(),n=gapD(p.s,p.e)+1;return [addD(p.s,Math.max(1,Math.round(n*.65))-1),addD(p.s,Math.max(2,Math.round(n*.88))-1),p.e]};
@@ -1316,17 +1336,29 @@ const phaseOf=d=>{const e=phEnd();return d<=e[0]?0:d<=e[1]?1:d<=e[2]?2:3};
 const PHN=[['배우기','교과서를 처음부터 끝까지 읽고 그 쪽의 문항을 풂','🌱'],['다지기','장마다 해설을 다시 보고 복습 문항을 늘림','🌿'],['실전 연습','모의고사·면접 연습과 틀린 문항 위주','🌳'],['마무리','면접 말하기와 가벼운 복습','🌸']];
 const isRest=d=>PL().rest===wd(d);
 const studyDays=(a,b)=>{let n=0;for(let d=a;d<=b;d=addD(d,1))if(!isRest(d))n++;return Math.max(1,n)};
-// spaced review of one question: box 1 = missed (again tomorrow), 2 = right once (again in 12 days), 3 = learnt for good
-const boxOf=r=>r.b??(r.l?2:1),nextOf=r=>r.n??dayOf(r.t+(r.l?12:1)*DAY);
-const isDue=(r,d)=>nextOf(r)<=d&&(boxOf(r)<3||phaseOf(d)>=2);
-function srs(r,ok,fresh,due){const t=today();if(fresh)r.f=t;if(!ok)r.b=1;else if(fresh)r.b=2;else if(due)r.b=Math.min(3,boxOf(r)+1);else{r.b=boxOf(r);r.n=nextOf(r);return}if(r.b>=3)r.m=r.m||t;else delete r.m;r.n=addD(t,IVL[r.b])}
+// spaced review with FSRS-6 (open-spaced-repetition/py-fsrs, its published default weights). r.s = days until recall falls to 90%, r.e = difficulty 1-10
+// box 1 = missed or guessed, 2 = on the way, 3 = learnt (the next look is a month or more away)
+const FW=[.212,1.2931,2.3065,8.2956,6.4133,.8334,3.0194,.001,1.8722,.1666,.796,1.4835,.0614,.2629,1.6483,.6014,1.8729,.5425,.0912,.0658,.1542],FDEC=-FW[20],FFAC=Math.pow(.9,1/FDEC)-1,FRET=.75,GUES=.2;   // 75%: with 2,000 questions and four months a higher aim piles up over a thousand overdue reviews (tried on a simulated learner)
+const fsR=(t,s)=>Math.pow(1+FFAC*Math.max(0,t)/s,FDEC),fsK=()=>REC.fk||1,fsIv=s=>Math.max(1,Math.min(365,Math.round(s*fsK()/FFAC*(Math.pow(FRET,1/FDEC)-1))));
+const boxOf=r=>r.b??(r.l?2:1),nextOf=r=>r.n??dayOf(r.t+(r.l?5:1)*DAY),isDue=(r,d)=>nextOf(r)<=d;
+const fsSt=r=>r.s?[r.s,r.e]:[[,.3,5,30][boxOf(r)],r.l?3.5:6.4],fsD0=g=>FW[4]-Math.exp(FW[5]*(g-1))+1,fsCl=d=>Math.min(10,Math.max(1,d));   // marks made before this schedule start from their box
+const fsNow=(r,t=today())=>fsR(gapD(dayOf(r.t),t),fsSt(r)[0]*fsK());
+function srs(r,ok,fresh,k){const t=today(),g=!ok||k===1?1:k===2?2:k===3?4:3;let s,e;
+  if(fresh){r.f=t;s=FW[g-1];e=fsCl(fsD0(g))}
+  else{[s,e]=fsSt(r);const d=gapD(dayOf(r.t),t),p=fsR(d,s*fsK());if(d<1&&ok){r.n=nextOf(r);return}   // right again on the same day proves little
+    if(d>=1&&(g>1||!ok)){REC.fl.push([d,+s.toFixed(2),ok?1:0]);if(REC.fl.length>300)REC.fl.shift();if(REC.fl.length>=30&&REC.fl.length%5===0)fsFit()}
+    s=g===1?Math.min(FW[11]*Math.pow(e,-FW[12])*(Math.pow(s+1,FW[13])-1)*Math.exp((1-p)*FW[14]),s/Math.exp(FW[17]*FW[18])):s*(1+Math.exp(FW[8])*(11-e)*Math.pow(s,-FW[9])*(Math.exp((1-p)*FW[10])-1)*(g===2?FW[15]:g===4?FW[16]:1));
+    e=fsCl(FW[7]*fsD0(4)+(1-FW[7])*(e-FW[6]*(g-3)*(10-e)/9))}
+  r.s=+Math.max(.05,s).toFixed(3);r.e=+e.toFixed(2);const iv=fsIv(r.s);r.b=g===1?1:iv>=30&&!fresh?3:2;if(r.b>=3)r.m=r.m||t;else delete r.m;r.n=addD(t,iv)}
+// how long this learner holds on compared with the average: one factor, fitted to the last 300 reviews and held near 1 while they are few
+function fsFit(){let best=1,top=-1e9;for(let l=-.7;l<=.701;l+=.05){const k=Math.exp(l);let v=-l*l*6;for(const [d,s,o] of REC.fl){const p=GUES+(1-GUES)*fsR(d,s*k);v+=Math.log(o?p:1-p)}if(v>top){top=v;best=k}}REC.fk=+best.toFixed(2)}
 const planRefs=()=>[...bankRefs(),...mockRefs()];
 let BKO=null;
 function bookOrder(){if(BKO)return BKO;const T=TBK(),by={},rest=[];for(const r of planRefs()){const p=(T.ref_pages[r]||[])[0];p&&T.pages[p]?(by[p]=by[p]||[]).push(r):rest.push(r)}
   const o=[];for(const p of Object.keys(T.pages).map(Number).sort((a,b)=>a-b)){o.push({p});for(const r of by[p]||[])o.push({r,p})}for(const r of rest)o.push({r});return BKO=o}
 const openStep=(x,t)=>x.r?!REC.r[x.r]||REC.r[x.r].f===t:!REC.pr[x.p]||REC.pr[x.p]===t;
 const stepMin=x=>x.r?MINQ:MINP;
-function dueRefs(){const t=today();return planRefs().filter(r=>REC.r[r]&&REC.r[r].f!==t&&isDue(REC.r[r],t)).sort((a,b)=>boxOf(REC.r[a])-boxOf(REC.r[b])||(nextOf(REC.r[a])<nextOf(REC.r[b])?-1:1))}
+function dueRefs(){const t=today();return planRefs().filter(r=>REC.r[r]&&REC.r[r].f!==t&&isDue(REC.r[r],t)).sort((a,b)=>cfBad(REC.r[b])-cfBad(REC.r[a])||boxOf(REC.r[a])-boxOf(REC.r[b])||(nextOf(REC.r[a])<nextOf(REC.r[b])?-1:1))}
 // minutes of new material a day; when much is left over, it runs on into phase 2 rather than pile up
 function newQuota(tot,d){const e=phEnd(),q=tot/studyDays(d,d<=e[0]?e[0]:d<=e[2]?e[2]:EXAM()>d?EXAM():d);return d<=e[0]&&q>65?Math.max(65,tot/studyDays(d,e[1])):q}
 // today's share, fixed when the day is first opened (or when the settings or the mood change)
@@ -1393,13 +1425,33 @@ function forecast(){const t=today(),e=phEnd(),n=planNow(),L=bookOrder().filter(x
   while(i<L.length&&days.length<400){d=addD(d,1);const o={d,a:0,b:0,q:0,rest:isRest(d)};if(!o.rest){acc+=q;while(i<L.length&&used<acc-.001){const x=L[i++];used+=stepMin(x);if(x.r)o.q++;else{o.a=o.a||x.p;o.b=x.p}if(x.p)fin[tbChapter(x.p).n]=d}}days.push(o)}return {days,fin}}
 /* ================= the exam itself: KBA (Korean Association for Behavior Analysis), from its rules and notices ================= */
 const KBS=[{s:'행동분석가 윤리',p:1,n:8,t:['T18'],c:[31]},{s:'응용행동분석 Ⅰ·Ⅱ',p:1,n:24,t:['T01','T02','T03','T04','T05','T06','T07','T08','T09','T14','T15'],c:[1,2,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26]},{s:'단일대상 연구 방법',p:1,n:8,t:['T12'],c:[7,8,9,10]},{s:'행동측정과 행동변화',p:2,n:20,t:['T10','T11','T16','T17'],c:[3,4,5,6,28,29,30]},{s:'행동기능평가와 긍정적 행동지원',p:2,n:20,t:['T13'],c:[27]}];
+/* --- how ready for the written exam: what today's knowledge would score on 80 questions in the KBA mix --- */
+// a question not tried yet counts as the chance of getting a new one right in that subject; one answered right counts half as that, half as how well it is still remembered; one missed counts low
+function readyCalc(){const sub={},S=KBS.map((x,i)=>{for(const t of x.t)sub[t]=i;return {s:x.s,n:x.n,i,R:[],a:0,o:0,due:0,bad:0,td:0}}),t=today(),fo=r=>r.o??(r.a>1?r.c/r.a:r.l);let A=0,O=0;
+  for(const k of planRefs()){const x=S[sub[item(k).topic]],r=REC.r[k];if(!x)continue;x.R.push(k);if(!r)continue;x.a++;x.o+=fo(r);A++;O+=fo(r);if(r.f!==t&&isDue(r,t))x.due++;if(cfBad(r))x.bad++;if(dayOf(r.t)===t)x.td++}
+  const q0=(O+3)/(A+6);let m=0,v=0;for(const x of S){x.q=(x.o+q0*8)/(x.a+8);let p=0;for(const k of x.R){const r=REC.r[k];p+=!r?x.q:boxOf(r)>1?.5*x.q+.5*(GUES+(1-GUES)*fsNow(r,t)):.5*x.q+.5*GUES}x.p=x.R.length?p/x.R.length:x.q;const w=x.n/80;m+=w*x.p;v+=w*w*(x.p*(1-x.p)/x.n+x.q*(1-x.q)/(x.a+8))}
+  const sd=1.28*Math.sqrt(v),sc=Math.round(100*m),o={S,A,sc,lo:Math.max(0,Math.round(100*(m-sd))),hi:Math.min(100,Math.round(100*(m+sd))),ok:A>=30};
+  o.top=[...S].sort((a,b)=>b.n*Math.max(.02,.9-b.p)*(b.td>=20?.2:1)-a.n*Math.max(.02,.9-a.p)*(a.td>=20?.2:1))[0];if(o.ok&&!RO&&REC.rs[t]!==sc){REC.rs[t]=sc;const d=Object.keys(REC.rs).sort();if(d.length>200)delete REC.rs[d[0]]}return o}
+function subPick(x,n=15){const t=today(),L=shuffle(x.R),w=k=>{const r=REC.r[k];return !r?3:cfBad(r)?0:r.f!==t&&isDue(r,t)?1:!r.l||cfLuck(r)?2:dayOf(r.t)===t?5:4};return L.sort((a,b)=>w(a)-w(b)).slice(0,n)}
+const readyBtn=()=>{const o=readyCalc();return `<button class="hpg" data-go="ready" aria-label="합격 준비도 보기"><span class="row" style="justify-content:space-between"><b>🎯 합격 준비도 ${o.ok?o.sc+'점':''}</b><small>${o.ok?o.sc>=70?'합격선 70점 위':`합격선까지 ${70-o.sc}점`:`${30-o.A}문항 더 풀면 나옴`}</small></span>${gauge(o.ok?o.sc:0,70)}<small class="muted">세로선이 필기 합격선 70점 · 오늘 할 과목 보기</small></button>`};
+VIEWS.ready=()=>{setTitle('합격 준비도','home');const o=readyCalc(),t=today(),T=o.top,wk=Object.keys(REC.rs).filter(d=>gapD(d,t)>=7).sort().pop(),df=wk?o.sc-REC.rs[wk]:0;saveRec();
+  const al=planRefs(),up=Array.from({length:7},(_,k)=>{const d=addD(t,k);return [d,al.filter(r=>{const x=REC.r[r];if(!x)return false;const n=nextOf(x);return k?n===d:n<=d&&x.f!==t}).length]}),mx=Math.max(1,...up.map(x=>x[1])),K=fsK(),sub=x=>[`안 푼 문항 ${x.R.length-x.a}`,x.due?`복습할 문항 ${x.due}`:'',x.bad?`확신했는데 틀림 ${x.bad}`:''].filter(Boolean).join(' · ');
+  main.innerHTML=`<div class="card hm"><div class="hmt"><div><div class="small muted">오늘 필기를 본다면</div><div class="rdn">${o.ok?`${o.sc}<small>점쯤</small>`:'<small>아직 계산 전</small>'}</div><div class="small muted">${o.ok?`열 번에 여덟 번은 ${o.lo}–${o.hi}점 사이${wk&&df?` · ${gapD(wk,t)}일 전보다 ${df>0?'+':'−'}${Math.abs(df)}점`:''}`:`문항을 ${30-o.A}개 더 풀면 예상 점수가 나옴`}</div></div><button class="hdd" data-go="kba"><b>${dday(EXAM())}</b><span>${REC.exd?'시험일':'예상일'}</span></button></div>
+   ${gauge(o.ok?o.sc:0,70,1)}<div class="small" style="margin-top:8px">${!o.ok?'세로선이 필기 합격선 70점':o.lo>=70?'<b>합격선 위에 자리 잡음.</b> 복습으로 지키면 됨':o.sc>=70?'<b>합격선을 넘었지만 아직 여유가 적음.</b> 약한 과목을 더 올릴 것':`<b>합격선 70점까지 ${70-o.sc}점.</b> 아래 과목부터 하면 가장 빨리 오름`}</div></div>
+  <div class="sec-t">오늘 할 과목</div><div class="card hm"><b>${T.s}</b><div class="small muted" style="margin:4px 0 10px">80문항 가운데 ${T.n}문항${o.ok?` · 예상 정답률 ${Math.round(100*T.p)}%`:''}. 여기서 점수를 올릴 자리가 가장 큼</div><button class="btn pri" data-sb="${T.i}" style="width:100%">15문항 풀기</button></div>
+  <div class="sec-t">과목별 예상 정답률</div><div class="card hm">${o.S.map((x,i)=>`<div class="rds"><div class="row" style="justify-content:space-between"><b>${x.s}</b><span class="small"><b>${x.a>=5?Math.round(100*x.p)+'%':'–'}</b> <span class="muted">${x.n}문항</span></span></div>${gauge(x.a>=5?100*x.p:0,70)}<div class="row" style="justify-content:space-between;margin-top:6px"><span class="small muted">${x.a<5?'5문항 이상 풀면 나옴':sub(x)}${i===4?' · 긍정적 행동지원(PBS)은 이 앱에 자료가 적음':''}</span><button class="btn" data-sb="${i}">풀기</button></div></div>`).join('')}</div>
+  <div class="card hm"><h3>앞으로 7일 복습</h3><div class="hwk">${up.map(([d,n],k)=>`<div class="${k?'':'on'}"><small>${n||''}</small><i style="height:${n?Math.max(4,Math.round(34*n/mx)):3}px;${n?'':'background:var(--soft)'}"></i><span>${k?'일월화수목금토'[wd(d)]:'오늘'}</span></div>`).join('')}</div>
+   <p class="small muted" style="margin:10px 0 0">${REC.fk?K>1.07?`내 기억은 평균보다 ${K.toFixed(1)}배쯤 오래감. 복습 간격을 그만큼 늘림`:K<.93?`평균보다 조금 빨리 잊는 편. 간격을 ${K.toFixed(1)}배로 줄여 더 자주 보여 줌`:'내 기억 속도는 평균과 비슷함':`복습이 30번 쌓이면 내 기억 속도에 맞춤 (지금 ${REC.fl.length}번)`}</p>${up[0][1]?`<button class="btn" id="rdq" style="width:100%;margin-top:10px">오늘 복습 시작</button>`:''}</div>
+  ${cfCard()}
+  <details class="card hm"><summary style="cursor:pointer;font-weight:700">점수를 계산하는 방법</summary><ul class="small muted" style="margin:8px 0 0;padding-left:20px;line-height:1.65"><li>과목마다 처음 보는 문항을 맞히는 비율과, 푼 문항을 지금 기억할 확률을 섞어 계산함</li><li>과목별 문항 수는 공개되지 않아 앱이 나눈 수(${KBS.map(x=>x.n).join('·')})를 씀</li><li>앱 문항을 기준으로 한 어림값임. 실제 시험은 다른 문항이 나오므로 합격을 보장하지 않음</li><li>필기만 계산함. 면접(80점 이상)은 면접 연습에서 따로 준비할 것</li><li>모의고사 점수와 함께 볼 것${REC.mk.length?` (최근 모의 ${REC.mk[REC.mk.length-1][1]}점)`:''}</li></ul></details>`;
+  main.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goto(b.dataset.go));main.querySelectorAll('[data-sb]').forEach(b=>b.onclick=()=>{const x=o.S[b.dataset.sb];startQuiz(x.s,subPick(x))});$('#rdq')?.addEventListener('click',()=>startQuiz('오늘의 복습',dueRefs().slice(0,20)));cfWire()};
 const KDOC=['학회 정회원 가입·연회비 확인','석사학위증명서','대학원 성적증명서 (필수교과목 18학점 이상)','실습증명서 (1,500시간 이상, 슈퍼비전 75시간 이상)','슈퍼비전 양식과 실습일지 (수련감독자 서명)','위 서류를 학위·성적·실습·기타 순으로 PDF 하나로 묶기','응시료 25만 원','시험 날 신분증'];
 setInterval(()=>{const e=document.getElementById('qtm');if(!e)return;const m=Math.round((e.dataset.e-Date.now())/1000);e.textContent=m>0?`⏱ ${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`:'⏱ 시간 끝';e.style.color=m<600?'var(--red)':''},500);
 VIEWS.kba=()=>{setTitle('KBA 시험 안내','home');const al=[...bankRefs(),...mockRefs()],dc=REC.dc=REC.dc||{},L=(h,t)=>`<a class="chip" href="${h}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">${t} ↗</a>`,tr=(a,b)=>`<div class="row" style="justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid var(--line)"><span class="muted" style="flex:none">${a}</span><b style="text-align:right;font-weight:600">${b}</b></div>`;
   main.innerHTML=`<div class="card hm"><div class="hmt"><div><h3>행동분석전문가(KBA) 자격시험</h3><div class="small muted">한국행동분석학회 주관</div></div><div class="hdd"><b>${dday(EXAM())}</b><span>${REC.exd?'시험일':'예상일'} ${md(EXAM())}</span></div></div>
    ${REC.exd?'':'<p class="small muted" style="margin:8px 0 0">2027년 상반기 공고는 아직 없음(1월 1일 확인). 날짜가 나오면 학습 계획에서 시험일을 입력할 것</p>'}</div>
   <div class="sec-t">시험 얼개</div><div class="card hm small">${tr('필기','80문제 · 120분 · 70점 이상')}${tr('1교시 60분','윤리 / 응용행동분석 Ⅰ·Ⅱ / 단일대상연구')}${tr('2교시 60분','측정과 행동변화 / 기능평가·긍정적 행동지원')}${tr('면접 (같은 날 오후)','10문제 · 80점 이상')}${tr('면접 범위','필기와 같은 다섯 분야')}${tr('입실','10:30–10:50 · 늦으면 못 들어감')}<p class="muted" style="margin:10px 0 0">위는 1유형(석사 이상) 기준. 교시와 입실 시각은 2026년 공고 기준이라 올해 공고에서 다시 확인할 것</p></div>
-  <div class="sec-t">과목별 준비 상태</div>${KBS.map((x,i)=>{const R=al.filter(r=>x.t.includes(item(r).topic)),a=acc(R);return `<div class="card hm"><div class="row" style="justify-content:space-between"><b>${x.s}</b><span class="small muted">${x.p}교시</span></div><div class="small muted" style="margin:4px 0 6px">푼 문항 ${a.done} / ${R.length}${a.done?` · 정답률 ${a.pct}%`:''}</div>${bar(a.done,R.length)}<div class="small" style="margin-top:8px">교과서 ${x.c.length>7?x.c[0]+'·'+x.c[1]+'장, 11–26장':x.c.join('·')+'장'}</div>${i===4?'<div class="nww" style="margin-top:8px">긍정적 행동지원(PBS)은 이 교과서에서 깊게 다루지 않음. 학교 차원 PBS는 다른 자료로 보충할 것</div>':''}<div class="btns" style="margin-top:10px"><button class="btn" data-ks="${i}">20문항 연습</button></div></div>`}).join('')}
+  <button class="btn pri" data-go="ready" style="width:100%">🎯 합격 준비도와 예상 점수</button><div class="sec-t">과목별 준비 상태</div>${KBS.map((x,i)=>{const R=al.filter(r=>x.t.includes(item(r).topic)),a=acc(R);return `<div class="card hm"><div class="row" style="justify-content:space-between"><b>${x.s}</b><span class="small muted">${x.p}교시</span></div><div class="small muted" style="margin:4px 0 6px">푼 문항 ${a.done} / ${R.length}${a.done?` · 정답률 ${a.pct}%`:''}</div>${bar(a.done,R.length)}<div class="small" style="margin-top:8px">교과서 ${x.c.length>7?x.c[0]+'·'+x.c[1]+'장, 11–26장':x.c.join('·')+'장'}</div>${i===4?'<div class="nww" style="margin-top:8px">긍정적 행동지원(PBS)은 이 교과서에서 깊게 다루지 않음. 학교 차원 PBS는 다른 자료로 보충할 것</div>':''}<div class="btns" style="margin-top:10px"><button class="btn" data-ks="${i}">20문항 연습</button></div></div>`}).join('')}
   <button class="btn pri" data-go="exam" style="width:100%">🏁 KBA 형식 모의고사 풀기</button><button class="btn pri" data-go="iv" style="width:100%;margin-top:10px">🎤 면접 연습하기</button>
   <div class="sec-t">지난 일정으로 본 올해 예상</div><div class="card hm small" style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><tr class="muted"><th></th><th>2025 상반기</th><th>2026 상반기</th></tr>${[['공고','2월 5일','2월 23일'],['접수','3월 17–28일','3월 23일–4월 3일'],['서류 결과','4월 4일','4월 10일'],['시험','4월 26일(토)','5월 9일(토)'],['합격 발표','4월 30일','5월 15일'],['장소','한국교통대 의왕','나사렛대 천안']].map(x=>`<tr>${x.map((y,k)=>`<td style="padding:7px 6px 7px 0;border-top:1px solid var(--line)" class="${k?'':'muted'}">${y}</td>`).join('')}</tr>`).join('')}</table><p class="muted" style="margin:10px 0 0">4월 말에 치른 해도 있으므로 공고가 나오는 2월에 꼭 확인할 것. 2026년에는 하반기(10월 31일) 시험도 있었음</p></div>
   <div class="sec-t">접수 서류 챙기기</div><div class="list">${KDOC.map((x,i)=>`<button class="it" data-dc="${i}"><span class="n">${dc[i]?'✅':'⬜'}</span><span class="x">${x}</span></button>`).join('')}</div>
@@ -1490,7 +1542,7 @@ VIEWS.news=async day=>{setTitle('ABA 주간 소식','home');main.innerHTML='<div
 
 /* ================= progress chart: where the plan says to be, and where the work is ================= */
 // overall = pages read 30 + questions tried 30 + questions learnt for good 30 + guides read again 10
-const MASC=[[0,0],[.07,0],[.13,.03],[.2,.075],[.27,.135],[.33,.19],[.4,.22],[.47,.3],[.53,.36],[.6,.43],[.65,.47],[.73,.71],[.8,.85],[.87,.95],[1,1]];   // from a trial run of the whole plan
+const MASC=[[0,0],[.13,.02],[.25,.1],[.37,.16],[.48,.26],[.6,.36],[.71,.57],[.83,.77],[.95,.83],[1,.87]];   // from a trial run of the whole plan
 const mixP=(r,q,m,g)=>100*(.3*r+.3*q+.3*m+.1*g);
 let CUM=null;
 function cumBook(){if(CUM)return CUM;const o=[[0,0,0]];let m=0,p=0,q=0;for(const x of bookOrder()){m+=stepMin(x);x.r?q++:p++;o.push([m,p,q])}return CUM=o}
@@ -1510,7 +1562,7 @@ function standing(L=doneLog()){const t=today(),y=addD(t,-1),now=nowAt(L,t),g=goa
 // one bar with a mark where the plan says to be today
 const gauge=(v,g,big)=>`<div class="ggb ${big?'big':''}"><i style="width:${Math.min(100,v)}%"></i>${g>0?`<u style="left:${Math.min(99.5,g)}%"></u>`:''}</div>`;
 const pc=x=>x>=10||x<.05?Math.round(x)+'%':x.toFixed(1)+'%';
-function homeProg(){const s=standing();return `<button class="hpg" data-go="prog" aria-label="진도표 보기"><span class="row" style="justify-content:space-between"><b>📊 전체 진도 ${pc(s.now.all)}</b><small>${s.st[0]} ${s.st[1]}</small></span>${gauge(s.now.all,s.goal.all)}<small class="muted">세로선이 오늘의 목표 ${pc(s.goal.all)} · 눌러서 진도표 보기</small></button>`}
+function homeProg(){const s=standing();return `<button class="hpg" data-go="prog" aria-label="진도표 보기"><span class="row" style="justify-content:space-between"><b>📊 전체 진도 ${pc(s.now.all)}</b><small>${s.st[0]} ${s.st[1]}</small></span>${gauge(s.now.all,s.goal.all)}<small class="muted">세로선이 오늘의 목표 ${pc(s.goal.all)} · 눌러서 진도표 보기</small></button>${readyBtn()}`}
 function lineChart(L,W){const p=PL(),t=today(),H=Math.round(Math.min(300,W*.62)),l=34,r=14,top=26,b=26,N=gapD(p.s,p.e),X=d=>l+(W-l-r)*Math.max(0,Math.min(N,gapD(p.s,d)))/Math.max(1,N),Y=v=>H-b-(H-b-top)*v/100;
   const G=[],A=[];for(let d=p.s;d<=p.e;d=addD(d,1)){G.push([d,goalAt(d).all]);if(d<=t)A.push([d,nowAt(L,d).all])}
   const P=a=>a.map(([d,v],i)=>(i?'L':'M')+X(d).toFixed(1)+' '+Y(v).toFixed(1)).join(''),e=phEnd(),last=A[A.length-1]||[p.s,0],ms=[];for(let d=p.s.slice(0,8)+'01';d<=p.e;){if(d>=p.s)ms.push(d);const q=new Date(d+'T12:00');q.setMonth(q.getMonth()+1);d=dayOf(q.getTime())}
@@ -1566,7 +1618,7 @@ VIEWS.plan=()=>{setTitle('학습 계획','home');const n=planNow(),p=PL(),e=phEn
   <div class="sec-t">계획 바꾸기</div><div class="card hm small"><div class="pst"><span>쉬어 가는 요일</span><div>${[...'일월화수목금토','없음'].map((w,k)=>`<button class="chip ${p.rest===(k>6?-1:k)?'on':''}" data-rest="${k>6?-1:k}">${w}</button>`).join('')}</div></div>
    <label class="pst"><span>학습 완료 목표일</span><input type="date" id="ple" value="${p.e}" class="gsel"></label><label class="pst"><span>시험일 (공지 뒤 입력)</span><input type="date" id="plx" value="${REC.exd||''}" class="gsel"></label>
    <label class="pst"><span>이미 읽은 데까지 (쪽)</span><span class="row" style="flex:1"><input id="plp" inputmode="numeric" placeholder="예: 91" class="gsel"><button class="btn" id="plb">표시</button></span></label></div>
-  <div class="card hm small"><b>분량을 정하는 방법</b><ul style="margin:6px 0 0;padding-left:20px" class="muted"><li>남은 쪽과 문항을 남은 날로 나눔. 못 한 날이 있어도 몰아 하지 않고 남은 날에 고르게 나눔</li><li>틀린 문항은 다음 날, 맞히면 12일 뒤에 한 번 더 나옴. 처음부터 맞힌 문항도 12일 뒤 다시 확인함</li><li>간격을 두고 이어서 맞히면 '완전히 익힘'</li><li>교과서 쪽은 15초 이상 펼쳐 두어야 읽은 것으로 셈</li></ul></div>`;
+  <div class="card hm small"><b>분량을 정하는 방법</b><ul style="margin:6px 0 0;padding-left:20px" class="muted"><li>남은 쪽과 문항을 남은 날로 나눔. 못 한 날이 있어도 몰아 하지 않고 남은 날에 고르게 나눔</li><li>복습 날은 문항마다 따로 계산함(FSRS). 기억할 확률이 75%쯤으로 내려갈 때 다시 나옴. 처음 푼 문항은 틀리거나 찍으면 다음 날, 애매하면 일주일쯤, 확신도를 안 고르고 맞히면 2주쯤, 확실하면 한 달 반쯤 뒤</li><li>맞힐 때마다 간격이 몇 배로 늘고, 복습에서 다시 맞혀 간격이 한 달을 넘으면 '완전히 익힘'</li><li>복습이 30번 쌓이면 내 기억 속도에 맞춰 간격을 늘리거나 줄임</li><li>교과서 쪽은 8초 이상 펼쳐 두어야 읽은 것으로 셈</li></ul></div>`;
   const re=()=>{planDay(true);const y=scrollY;route();scrollTo(0,y)};
   main.querySelectorAll('[data-rest]').forEach(b=>b.onclick=()=>{p.rest=+b.dataset.rest;re()});
   ple.onchange=()=>{if(ple.value<=t){toast('오늘보다 뒤의 날짜를 고를 것');ple.value=p.e;return}p.e=ple.value;re()};plx.onchange=()=>{if(plx.value)REC.exd=plx.value;else delete REC.exd;re()};
@@ -1797,6 +1849,7 @@ const TKI=[
  [/(목소리|음성|말 ?(속도|빠르기)|(빨리|천천히|빠르게|느리게) (말|읽)).*(바꾸|바꿔|골라|고르|고를|설정|선택|조절|해 ?줘|해 ?줄)/,()=>{tkSetup();return null}],
  [/mbti|성격|[EI][SN][TF][JP]/i,q=>{const m=(q.toUpperCase().match(/[EI][SN][TF][JP]/)||[])[0];if(m){tkSetMb(m);return null}tkPickMb();return null}],
  [/(응원|칭찬|힘내|기운)/,()=>{const s=streak(),r=Object.keys(REC.pr).length,a=acc(planRefs());return {h:`<p>${s>1?`${s}일째 이어서 공부하고 있다멍! `:''}지금까지 교과서 ${r}쪽을 읽고 ${a.done}문항을 풀었다멍. 이건 아무나 못 하는 일이다멍!</p>`,y:1}}],
+ [/예상 ?점수|합격 ?준비|준비도|몇 ?점.*(나오|받|될)/,()=>{const o=readyCalc();return o.ok?{h:`<p>오늘 시험을 본다면 <b>${o.sc}점</b>쯤 나올 것 같다멍. 넓게 보면 ${o.lo}점에서 ${o.hi}점 사이다.</p><p>${o.sc>=70?'합격선 70점은 넘었으니, 이제 지키는 공부를 하면 된다.':`합격선까지 ${70-o.sc}점 남았는데, 충분히 좁힐 수 있는 거리다.`} 지금은 ${esc(o.top.s)} 문제를 풀 때 점수가 가장 많이 오른다멍!</p>`,b:[{t:'과목별로 보기',go:'ready'},{t:'15문항 풀기',f:()=>startQuiz(o.top.s,subPick(o.top))}]}:{h:`<p>아직 푼 문제가 적어서 점수를 짐작하기 어렵다멍. ${30-o.A}문제만 더 풀면 바로 알려 주겠다!</p>`,b:[{t:'퀴즈로 시작',say:'퀴즈 내줘'}]}}],
  [/(시험|디데이|d-?day|며칠|접수|원서)/i,q=>!/(문제|나오|출제)/.test(q)&&{h:`<p>시험일(${esc(md(EXAM()))}${REC.exd?'':', 예상'})까지 <b>${dday(EXAM())}</b>, 학습 완료 목표(${esc(md(PL().e))})까지 <b>${dday(PL().e)}</b>이다.</p>${MILES().filter(m=>m[1]>=today()).slice(0,2).map((m,i)=>`<p>${i?'그다음은':'가장 가까운 일은'} ${esc(m[2])}, ${esc(md(m[0]))}이다.</p>`).join('')}<p>하루치씩 하면 충분하다멍!</p>`,b:[{t:'학습 계획 보기',go:'plan'},{t:'시험 안내',go:'kba'}]}],
  [/(진도|얼마나 (했|읽|공부|왔)|어디까지|몇 ?쪽|기록|성적|정답률)/,()=>{const T=TBK(),n=planNow(),rd=Object.keys(REC.pr).length,np=Object.keys(T.pages).length,a=acc(planRefs()),F=forecast(),w=Object.keys(REC.r).filter(r=>REC.r[r].l===0&&item(r)).length,c=T.chapters.filter(c=>{for(let p=c.start;p<=c.end;p++)if(T.pages[p]&&!REC.pr[p])return false;return true}).length;
    return {h:`<p>지금까지 걸어온 길이다멍!</p><p>교과서는 ${np}쪽 가운데 ${rd}쪽을 읽었다. ${c?`그중 ${c}개 장은 끝까지 다 읽었다.`:'아직 끝까지 읽은 장은 없지만, 쪽이 모여 장이 된다.'}</p><p>${a.done?`문제는 ${a.n}개 가운데 ${a.done}개를 풀었고, 그중 ${a.pct}%를 맞혔다.${w?` 틀린 문제 ${w}개는 다시 만나면 그만큼 점수가 된다.`:''}`:'문제는 아직 시작하지 않았다. 읽은 쪽의 문제부터 풀면 훨씬 수월하다.'}</p><p>${esc(rd/np<.05?'이제 막 출발했다. 처음이 가장 어렵다멍':n.f>=1?'오늘 몫을 다 했으니 마음 놓고 쉬어도 된다멍':`오늘 남은 몫은 약 ${Math.max(1,Math.round(n.all-n.did))}분이다멍`)}</p>`,b:[{t:'그래프로 보기',go:'prog'},{t:'약한 곳은?',say:'내가 약한 곳은?'}]}}],
@@ -4045,6 +4098,15 @@ async function bodyWire(p,c){const auto=window.__bodyAuto===p;window.__bodyAuto=
   // scrolled away while listening: the controls come along at the bottom of the screen
   new IntersectionObserver(e=>{TTS.off=!e[e.length-1].isIntersecting;ttsFloat()},{rootMargin:'-100px 0px 0px'}).observe(bar);
   ttsWire(root,rec,`${c.n}장 ${c.title} · p.${p}`);TTS.onEnd=more;const nx=recOf('body',p+1);TTS.nextId=nx?nx[0].id:null;if(auto)TTS.startAt(0)}
+// column widths that make a table as low as it can be: no column narrower than its longest word, then width is moved between columns while the table gets shorter
+function colFit(t,W){const R=[...t.rows],n=R[0]?R[0].cells.length:0;if(n<2||R.some(r=>r.cells.length!==n)||!W)return;t.querySelector('colgroup.cf')?.remove();
+  t.style.cssText='table-layout:auto;width:1px;min-width:0';let m=[...R[0].cells].map(c=>Math.ceil(c.getBoundingClientRect().width)+1);const sum=a=>a.reduce((x,y)=>x+y,0),tot=sum(m);if(tot>W)m=m.map(x=>x*W/tot);
+  const g=document.createElement('colgroup');g.className='cf';g.innerHTML='<col>'.repeat(n);t.prepend(g);t.style.cssText=`table-layout:fixed;width:${W}px;min-width:0`;
+  const H=w=>{w.forEach((x,i)=>g.children[i].style.width=x+'px');return t.offsetHeight};let w=m.map(x=>x+Math.max(0,W-tot)/n),h=H(w);
+  for(const d of [40,20,10,5])for(let go=1,k=0;go&&k<12;k++){go=0;for(let i=0;i<n;i++)for(let j=0;j<n;j++){if(i===j||w[i]-d<m[i]-.5)continue;const v=w.slice();v[i]-=d;v[j]+=d;const y=H(v);if(y<h){w=v;h=y;go=1}}}
+  H(w)}
+function cmpFit(root=main){const L=root.querySelectorAll('table.cmp');if(!L.length)return;const go=()=>L.forEach(t=>{if(!t.isConnected)return;if(innerWidth>700){t.querySelector('colgroup.cf')?.remove();t.style.cssText=''}else colFit(t,t.parentNode.clientWidth-2)});go();document.fonts?.ready.then(go);
+  let w=innerWidth;const rs=()=>{if(!L[0].isConnected)return removeEventListener('resize',rs);if(innerWidth!==w){w=innerWidth;go()}};addEventListener('resize',rs)}
 // phones: every table and side-by-side box of a guide is made to fit one screen (width always; height by smaller type, down to 11px; what is still too tall is cut into screenfuls, with a button that shows it whole)
 const EZFIT={w:0,h:0};
 function fitRoom(){const d=document.createElement('div');d.style.cssText='position:fixed;top:0;height:100svh;width:1px;visibility:hidden';document.body.append(d);const h=d.offsetHeight||innerHeight;d.remove();
@@ -4135,7 +4197,7 @@ function enMark(roots,open){const E=enInit();if(!E)return;const T=[],BL='p,li,td
   for(const r of roots)for(const u of r.querySelectorAll('sup')){const p=u.previousSibling,x=u.textContent,e=x==='D'?'discriminative stimulus':/^[Δ∆]$/.test(x)?'stimulus delta':'';if(!e||u.closest('.ent,.enp')||!p||!/(^|[^A-Za-z])S$/.test(p.textContent)||seen.has(enN(e))||(open&&has.includes(enN(e))))continue;seen.add(enN(e));const n=u.nextSibling;u.className=/\(S$/.test(p.textContent)&&n&&/^\s*[),]/.test(n.textContent)?'enp':'ent';u.dataset.e=e}}
 function enRun(){if(!D||!enInit())return;const V=(location.hash.slice(1)||'home').split('/')[0],Q=s=>[...main.querySelectorAll(s)].filter(e=>!e.dataset.en&&(e.dataset.en=1));
   const st=Q('.stem,.opts,.card>.ftx');if(st.length)enMark(st,!main.querySelector('.verdict'));
-  for(const v of Q('.ex')){const a=v.previousElementSibling;enMark(a&&a.matches('.verdict')?[a.querySelector('.va'),v]:[v])}
+  for(const v of Q('.ex')){let a=v.previousElementSibling;if(a&&a.matches('.cfn'))a=a.previousElementSibling;enMark(a&&a.matches('.verdict')?[a.querySelector('.va'),v]:[v])}
   for(const f of Q('figure.dia'))enMark([f]);
   for(const r of Q('#ezroot')){let g=[];const go=()=>{if(g.length)enMark(g);g=[]};for(const c of r.children){if(c.matches('figure,.ez-toc,.rel'))continue;if(c.matches('h2,h3'))go();g.push(c)}go()}
   // games: only what is shown after the answer, never the question or the board
