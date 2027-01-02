@@ -431,6 +431,7 @@ html .exn.exn.exn.exn,html .ptn.ptn.ptn,html .tyn.tyn.tyn{font-family:var(--ffp,
 .fgz .fgzb{width:calc(100% - 16px);max-width:980px;margin:0 auto 24px;background:#fff;border-radius:10px;overflow:hidden}.fgz .fgzb .tfn.tfn{max-width:none;margin:0;width:100%}.fgz .fgzb .tfn.tfn svg{max-width:900px;max-height:calc(100vh - 110px)}.tfn .fgr{fill:var(--s);fill-opacity:.8}.tfn .fgr.ho{fill:var(--n0);stroke:var(--s);stroke-width:1.2}
 /*fg-end*/
 #ctp{position:fixed;z-index:60;width:min(390px,calc(100vw - 20px));max-height:min(62vh,520px);overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 34px rgba(10,20,50,.28);padding:12px 14px;font-size:.92rem;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.dhv{position:absolute;z-index:3;padding:0;border:0;background:none;border-bottom:1.5px solid rgba(38,140,112,.5);cursor:zoom-in;border-radius:2px;-webkit-tap-highlight-color:transparent}.dhv::after{content:"";position:absolute;inset:-4px -1px}.dhv:hover,.dhv.on{background:rgba(38,160,125,.15)}.dhv::before{content:"";position:absolute;right:-5px;top:-6px;width:11px;height:9px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 18'%3E%3Crect x='1' y='1' width='20' height='16' rx='3' fill='%23fff' stroke='%23268c70' stroke-width='2'/%3E%3Cpath d='M3 15l6-7 4 4 2-2 5 5z' fill='%2355b598'/%3E%3Ccircle cx='15.5' cy='6' r='1.8' fill='%23e8b43a'/%3E%3C/svg%3E")}.pfz>img{display:block;width:100%;height:auto}#zoom .fgzb>img{margin:0;width:100%;height:auto;border-radius:0}.pfg p.dht{margin:8px 0 4px;font-size:.9rem}#ctp .pfg .dfx{font-size:.82rem;color:var(--muted);margin:4px 0}
 #ctp .cw{font-size:.8rem;color:var(--muted)}#ctp b.ct{display:block;font-size:1rem;line-height:1.4;margin:1px 0 2px}#ctp .ce{font-size:.82rem;color:var(--muted);line-height:1.4}#ctp ul{margin:8px 0 6px;padding-left:1.1em}#ctp li{margin:.15em 0}#ctp a{font-size:.84rem}#ctp .cn{font-size:.78rem;color:var(--muted);margin-top:4px}
 .tym{position:absolute;pointer-events:none;z-index:2;border-bottom:1.5px dotted rgba(44,52,72,.78)}.tyn{--ty:#2f6148;color:#5d5a52;font-size:max(10px,calc(var(--exfs,.95rem)*.8));line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}.tyn u{text-decoration:none}.tyn b{font-weight:400;color:var(--ty);-webkit-text-stroke:.03em currentColor}.glm>.tyn{padding:0 .3em}.tyn b::before{content:'→\00a0';font-weight:400;font-size:.72em;vertical-align:.12em}.tyl{margin-top:8px;font-size:.8rem;color:var(--muted)}.tyl summary{cursor:pointer;padding:6px 0}.tyl .tyn{--ty:inherit;font-size:.8rem;color:var(--muted);padding:2px 0}
 /* looks of the areas added around the textbook page (side columns, top row, word notes); no attribute = the original look */
@@ -3529,7 +3530,7 @@ VIEWS.tb=p=>{p=+p;tpSet();const T=TBK();const pg=T&&T.pages[p];if(!pg)return got
      ${allRefs.length>1?`<button class="btn pri" style="width:100%;margin-top:10px" data-refs="${allRefs.join(',')}" data-nm="교과서 p.${p} 문항">이 쪽 문항 모두 풀기 (${allRefs.length})</button>`:''}</div>`
    :`<div class="small muted" style="margin:12px 4px">이 쪽에서는 출제된 문항이 없습니다.</div>`}
    <div class="btns" style="margin-top:4px"><button class="btn" data-ch="${c.n}">${c.n}장 목차</button>${(T.veasy||{})[c.n]?`<button class="btn" data-vz="${c.n}">${c.n}장 자세한 해설</button>`:''}${(T.easy||{})[c.n]?`<button class="btn" data-ez="${c.n}">${c.n}장 쉬운 해설</button>`:''}${notes.map(x=>`<button class="btn" data-nt="${x.id}">요약 노트</button>`).join('')}${ytBtn(c.n)}</div>`;
-  relFill('relp',relTopics(c.n).filter(x=>x.ps.has(p)),PR?['tb','easy','veasy']:['tb'],PR);bodyWire(p,c);citeWire(p,c).finally(()=>fgWire(p));
+  relFill('relp',relTopics(c.n).filter(x=>x.ps.has(p)),PR?['tb','easy','veasy']:['tb'],PR);bodyWire(p,c);citeWire(p,c).finally(()=>{fgWire(p);dhWire(p)});
   rdBadge(p);rdb.onclick=()=>{if(REC.pr[p]){if(!confirm(`p.${p}을(를) 안 읽은 쪽으로 되돌릴까요?`))return;delete REC.pr[p];RDS[p]=-1e9;saveRec();rdBadge(p);rdb.innerHTML='📖 안 읽음 <small>누르면 읽음으로 표시</small>'}else pageRead(p)};
   $('#tpb').onclick=tpSheet;pp.onclick=()=>tbStep(-1);np.onclick=()=>tbStep(1);
 
@@ -3941,7 +3942,7 @@ function citeShow(b,x,pg,pin){if($('#ctp')?.dataset.k===b.dataset.k){if(pin)$('#
   el.onmouseenter=()=>clearTimeout(citeClose.t);el.onmouseleave=()=>citeLater()}
 function citeLater(){clearTimeout(citeClose.t);citeClose.t=setTimeout(()=>{if(!$('#ctp')?.dataset.pin)citeClose()},260)}
 addEventListener('scroll',()=>$('#ctp')&&citeClose(),{passive:true});addEventListener('hashchange',citeClose);addEventListener('keydown',e=>e.key==='Escape'&&citeClose());
-document.addEventListener('click',e=>{if($('#ctp')&&!e.target.closest('#ctp,.ctb'))citeClose()},true);
+document.addEventListener('click',e=>{if($('#ctp')&&!e.target.closest('#ctp,.ctb,.dhv'))citeClose()},true);
 async function citeWire(p,c){const root=main.querySelector('.tbpage');if(!root)return;let Z;try{Z=await citeLoad(c.n)}catch(e){console.warn('cite',e)}
   if(!Z||!Z.p[p]||!root.isConnected)return;
   Z.p[p].forEach(([w,B,pg],k)=>{const x=Z.w[w];if(x)B.forEach(b=>{const el=document.createElement('button');el.className='ctb';el.__x=x;el.dataset.k=k;el.setAttribute('aria-label',`참고문헌 ${x.a} ${x.y}`);el.style.cssText=`left:${b[0]*100}%;top:${b[1]*100}%;width:${(b[2]-b[0])*100}%;height:${(b[3]-b[1])*100}%`;
@@ -3971,6 +3972,14 @@ function fgWire(p){const T=TBK(),root=main.querySelector('.tbpage');if(!root||!r
   const at=c=>['left','top','width','height'].map(k=>parseFloat(c.style[k])/100);
   ((T.pfm||{})[p]||[]).forEach((b,i)=>{if(C.some(c=>{const [l,t,w,h]=at(c);return c.classList.contains('pfk')&&l<b[2]&&l+w>b[0]&&t<b[3]-.004&&t+h>b[1]+.004}))return;const r=T.pf[b[4]];if(!r)return;
     const el=mk(b,'논문 그래프 보기: '+r.who,(el,pin)=>citeShow(el,{a:r.who,y:r.y,t:r.t,j:r.src,s:r.w?[r.w]:[],d:b[4],b:1},'',pin),'pfk');el.dataset.k='pf'+i})}
+// picture guides on hover: textbook.dhm[page] = [x0,y0,x1,y1,chapter,index in dia.easy] marks the words each picture explains
+function dhShow(b,ch,i,pin){const K='dh'+ch+'-'+i;if($('#ctp')?.dataset.k===K){if(pin)$('#ctp').dataset.pin=1;clearTimeout(citeClose.t);return}
+  const x=(((TBK().dia||{}).easy||{})[ch]||[])[i];if(!x)return;const [,id,cap,t,fix]=x,f=D.figs[id]||{};citeClose();const el=document.createElement('div');el.id='ctp';el.dataset.k=K;if(pin)el.dataset.pin=1;el.setAttribute('role','dialog');
+  el.innerHTML=`<div class="pfg"><div class="pft"><b>${esc(cap)}</b></div><div class="pfz" role="button" tabindex="0" aria-label="크게 보기"${f.w?` style="aspect-ratio:${f.w}/${f.h}"`:''}><img data-fig="${id}" alt="${esc(cap)}"></div><p class="dht">${t}</p>${fix?`<p class="dfx"><b>바로 읽기</b> ${fix}</p>`:''}<div class="cn">그림을 누르면 크게 보임 · <a href="#tbeasy/${ch}">${ch}장 쉬운 해설</a></div></div>`;
+  document.body.append(el);hydrate(el);fgPlace(el,b);el.onmouseenter=()=>clearTimeout(citeClose.t);el.onmouseleave=()=>citeLater()}
+function dhWire(p){const T=TBK(),root=main.querySelector('.tbpage');if(!root||!root.isConnected)return;root.querySelectorAll('.dhv').forEach(x=>x.remove());
+  ((T.dhm||{})[p]||[]).forEach(([a,b,c,d,ch,i])=>{const x=(((T.dia||{}).easy||{})[ch]||[])[i];if(!x)return;const el=document.createElement('button');el.className='dhv';el.setAttribute('aria-label','도해 보기: '+x[2]);el.style.cssText=`left:${a*100}%;top:${b*100}%;width:${(c-a)*100}%;height:${(d-b)*100}%`;
+    el.onpointerenter=e=>{if(e.pointerType==='mouse'){clearTimeout(dhWire.t);dhWire.t=setTimeout(()=>dhShow(el,ch,i),140)}};el.onpointerleave=e=>{if(e.pointerType==='mouse'){clearTimeout(dhWire.t);citeLater()}};el.onclick=e=>{e.stopPropagation();dhShow(el,ch,i,1)};root.append(el)})}
 async function bodyWire(p,c){const auto=window.__bodyAuto===p;window.__bodyAuto=0;const bar=$('#tbrb'),root=main.querySelector('.tbpage');if(!bar||!root)return;let B;try{B=await bodyLoad(c.n)}catch(e){console.warn('body',e)}
   const L=B&&B[p];if(!root.isConnected)return;const more=()=>{if(!TBK().pages[p+1])return;window.__bodyAuto=p+1;tbStep(1,true)};
   if(!L||!L.length){if(auto)more();return}                                   // a page with only a figure: read on
