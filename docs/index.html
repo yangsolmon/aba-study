@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ABA 학습">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Serif+KR:wght@500;700;900&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&family=Noto+Serif+KR:wght@500;700;900&display=swap">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -397,6 +397,22 @@ main>.ttsbar{position:static}.ttson main>.ttsbar{position:sticky;flex-wrap:wrap;
 .fn{border-top:1px solid #777;padding-top:6px;columns:2;column-gap:18px;color:#444;font-size:var(--glfs,8px);line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;background:none}
 .fn div{break-inside:avoid;padding-left:1.7em;text-indent:-1.7em;margin-bottom:.15em}.fn sup{display:inline-block;width:1.7em;text-indent:0;color:#e60000;font-weight:700;font-size:1em;vertical-align:baseline}.fn b{color:#222}
 .fn.ph{background:#fbfaf6;border:0;border-radius:10px;columns:1;font-size:.86rem;line-height:1.55;padding:12px 14px;margin-top:12px}
+/* notes beside the page: a neat, soft hand, upright and easy to read */
+html .exn.exn.exn,html .ptn.ptn.ptn,html .tyn.tyn.tyn{font-family:"Gowun Dodum",Pretendard,"Malgun Gothic",sans-serif;letter-spacing:-.01em}html .exn.exn.exn{font-size:calc(var(--exfs,9px)*1.03);line-height:1.45}html .exn.exn.exn b{font-weight:400;-webkit-text-stroke:.035em currentColor}html .exn.exn.exn em{font-weight:400;-webkit-text-stroke:.025em currentColor}
+/* AI companion coach: a chat with one's own character, beside or over the page being read */
+#tk{position:fixed;z-index:40;right:0;left:0;bottom:0;height:min(86svh,760px);display:flex;flex-direction:column;background:var(--panel);color:var(--ink);border-radius:20px 20px 0 0;box-shadow:0 -8px 40px rgba(10,20,50,.3);animation:tkup .28s ease-out}@keyframes tkup{from{transform:translateY(40px);opacity:0}}
+@media(min-width:900px){#tk{left:auto;right:18px;bottom:18px;width:420px;height:min(88vh,780px);border-radius:20px}}
+.tkh{display:flex;align-items:center;gap:10px;padding:8px 12px 6px;border-bottom:1px solid var(--line)}.tkh .tkp{width:74px;height:74px;flex:none;display:grid;place-items:center;border:0;background:none;padding:0;cursor:pointer}.tkh .tkp .pup{width:74px;height:74px}.tkh .tkn{flex:1;min-width:0}.tkh .tkn b{display:block;font-size:1.02rem}.tkh .tkn span{font-size:.8rem;color:var(--muted);display:block;line-height:1.35}.tkh .btn{min-height:38px;min-width:38px;padding:4px 10px}
+.tkp.talk{animation:tktalk .5s ease-in-out infinite alternate}@keyframes tktalk{from{transform:translateY(0) rotate(-1.5deg)}to{transform:translateY(-3px) rotate(1.5deg)}}.tkp.think{animation:tkth 1.1s ease-in-out infinite alternate}@keyframes tkth{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}.tkp.yay{animation:tkyay .42s ease-in-out 4 alternate}@keyframes tkyay{to{transform:translateY(-12px) scale(1.06)}}
+.tkl{flex:1;overflow:auto;overscroll-behavior:contain;padding:12px;display:flex;flex-direction:column;gap:9px}.tkm{max-width:90%;padding:9px 12px;border-radius:4px 16px 16px 16px;background:var(--soft);line-height:1.58;font-size:.95rem;word-break:keep-all;overflow-wrap:anywhere;align-self:flex-start}.tkm.me{align-self:flex-end;background:var(--brand);color:var(--panel);border-radius:16px 4px 16px 16px}.tkm p{margin:0 0 5px}.tkm p:last-child{margin:0}.tkm ul{margin:4px 0;padding-left:1.15em}.tkm .tks{font-size:.78rem;color:var(--muted);margin-top:6px}
+.tkm .tkb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tkm .tkb button,.tkc button{font:inherit;font-size:.84rem;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 11px;cursor:pointer;min-height:34px;text-align:left}.tkm .tko{display:flex;flex-direction:column;gap:6px;margin-top:8px}.tkm .tko button{font:inherit;font-size:.9rem;line-height:1.45;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:8px 11px;text-align:left;cursor:pointer}.tkm .tko button.ok{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}.tkm .tko button.no{opacity:.65;border-style:dashed}.tkm .tko button:disabled{cursor:default}
+.tkc{display:flex;gap:6px;overflow-x:auto;padding:6px 12px;flex:none;scrollbar-width:none}.tkc::-webkit-scrollbar{display:none}.tkc button{white-space:nowrap;flex:none}
+.tki{display:flex;gap:7px;padding:6px 12px calc(env(safe-area-inset-bottom) + 10px);align-items:flex-end}.tki textarea{flex:1;min-width:0;resize:none;font:inherit;font-size:16px;line-height:1.4;max-height:110px;height:44px;padding:10px 13px;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink)}.tki button{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:1.15rem;cursor:pointer;padding:0}.tki button.go{background:var(--brand);color:var(--panel);border:0}.tki button.on{background:#c9342b;color:#fff;animation:tktalk .5s infinite alternate}
+.tkd::after{content:"···";letter-spacing:3px;animation:tkd 1s infinite steps(3)}@keyframes tkd{50%{opacity:.35}}body.tkon #mate{visibility:hidden}@media(prefers-reduced-motion:reduce){#tk,.tkp{animation:none!important}}
+/* references in the text: a faint dotted line; the card comes on hover or tap */
+.ctb{position:absolute;z-index:2;padding:0;border:0;background:none;border-bottom:1px dotted rgba(60,80,130,.38);cursor:help;border-radius:2px;-webkit-tap-highlight-color:transparent}.ctb::after{content:"";position:absolute;inset:-4px -1px}.ctb:hover,.ctb.on{background:rgba(80,120,200,.13)}
+#ctp{position:fixed;z-index:60;width:min(390px,calc(100vw - 20px));max-height:min(62vh,520px);overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 34px rgba(10,20,50,.28);padding:12px 14px;font-size:.92rem;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+#ctp .cw{font-size:.8rem;color:var(--muted)}#ctp b.ct{display:block;font-size:1rem;line-height:1.4;margin:1px 0 2px}#ctp .ce{font-size:.82rem;color:var(--muted);line-height:1.4}#ctp ul{margin:8px 0 6px;padding-left:1.1em}#ctp li{margin:.15em 0}#ctp a{font-size:.84rem}#ctp .cn{font-size:.78rem;color:var(--muted);margin-top:4px}
 .tym{position:absolute;pointer-events:none;z-index:2;border-bottom:1px dotted rgba(70,76,90,.5)}.tyn{--ty:#5f7a6c;color:#8b8880;font-size:max(10px,calc(var(--exfs,.95rem)*.8));line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}.tyn u{text-decoration:none}.tyn b{font-weight:400;color:var(--ty)}.glm>.tyn{padding:0 .3em}.tyn b::before{content:'→\00a0';font-weight:400;font-size:.72em;vertical-align:.12em}.tyl{margin-top:8px;font-size:.8rem;color:var(--muted)}.tyl summary{cursor:pointer;padding:6px 0}.tyl .tyn{--ty:inherit;font-size:.8rem;color:var(--muted);padding:2px 0}
 /* looks of the areas added around the textbook page (side columns, top row, word notes); no attribute = the original look */
 html[data-ap=book]{--bg:#fff;--panel:#fff;--panel2:#fafafa;--ink:#111;--sub:#333;--muted:#636363;--line:#cfcfcf;--soft:#f1f1f1;--accbg:#eef3fb;--shadow:none}
@@ -797,7 +813,7 @@ VIEWS.home=()=>{setTitle(D.textbook&&D.textbook.who?`🐾 ${WHO()}의 ABA 학습
     if(k==='new20')startQuiz('안 푼 문제 20',shuffle([...bankRefs(),...mockRefs()].filter(r=>!REC.r[r])).slice(0,20));
     if(k==='wrong')startQuiz('오답 다시 풀기',shuffle(wrong));
     if(k==='bm')startQuiz('북마크',bm)});
-  pupc.onclick=()=>{PT++;const t=document.createElement('template');t.innerHTML=homePup();pupc.innerHTML=t.content.firstChild.innerHTML};
+  pupc.onclick=()=>{PT++;const t=document.createElement('template');t.innerHTML=homePup();pupc.innerHTML=t.content.firstChild.innerHTML};tkhome.onclick=tkOpen;
   wireMis();const stay=()=>{const y=scrollY,h=$('#hnews')?.offsetHeight||0;route();if($('#hnews')&&h)$('#hnews').style.minHeight=h+'px';scrollTo(0,y)};
   wirePlan(stay);homeNews();
   const wireCh=()=>{const E=$('#hch');if(!E)return;E.querySelectorAll('[data-hc]').forEach(b=>b.onclick=()=>{REC.hc={n:+b.dataset.hc,at:REC.tbLast||0};saveRec();const d=b===E.querySelector('[data-hc]')?0:1;E.outerHTML=homeCh();wireCh();const N=$('#hch').querySelectorAll('[data-hc]');(N[d].disabled?N[1-d]:N[d]).focus({preventScroll:true})});
@@ -1618,19 +1634,19 @@ function pup(mood='hi',cls='',medal=''){const k=CH();if(rgOf(k)&&(CHS()[k]||PIMG
   <path d="M50 18c6-5 11-2 12 2 14 4 20 17 20 33 0 20-14 31-32 31S18 73 18 53c0-16 6-29 20-33 1-4 6-7 12-2z" fill="#fff" stroke="#d9cfc6" stroke-width="2"/><g fill="#3d3230">${eye}<ellipse cx="50" cy="64.5" rx="4.6" ry="3.4"/></g>${mouth}<ellipse cx="28" cy="67" rx="5.5" ry="3.6" fill="#ffc2cb"/><ellipse cx="72" cy="67" rx="5.5" ry="3.6" fill="#ffc2cb"/>
   ${wearOn('neck')||'<path d="M30 83q20 9 40 0l2 7q-22 9-44 0z" fill="#8fd6c0"/><circle cx="50" cy="92" r="4.5" fill="#ffd25e" stroke="#e0a92e" stroke-width="1.2"/>'}${wearOn('face')}${wearOn('hat')}</svg>`}
 /* ---- the learner's own character cheers on every page: it walks in, waves pom-poms, says a line, then waits small in the corner ---- */
-const MT={n:0,last:'',t:0,q:0,w:0},MTP=()=>REC.mt||'r',mtN=()=>({r:'오른쪽',l:'왼쪽',off:'끔'})[MTP()];
+const MT={a:0,ask:0,n:0,last:'',t:0,q:0,w:0},MTP=()=>REC.mt||'r',mtN=()=>({r:'오른쪽',l:'왼쪽',off:'끔'})[MTP()];
 const MTL={any:['잘하고 있다멍! 이대로만 가자멍','한 걸음씩이면 충분하다멍','옆에서 계속 응원한다멍','집중하는 모습이 멋지다멍','물 한 모금 마시고 이어 가자멍','어제보다 한 뼘 더 자랐다멍','어깨 한 번 펴고 가자멍','오늘의 나를 칭찬한다멍'],
  tb:['이 쪽도 차근차근 읽어 보자멍','형광펜 문장부터 보면 쉽다멍','어려운 쪽일수록 천천히 가면 된다멍','한 쪽 읽을 때마다 실력이 쌓인다멍'],tbeasy:['쉬운 말로 먼저 잡으면 본문이 술술 읽힌다멍','모르는 말은 바로 옆 풀이를 보자멍'],tbveasy:['하나하나 풀어 두었으니 편하게 읽자멍','이해한 만큼 내 것이 된다멍'],tbman:['현장에서 바로 써먹을 내용이다멍'],
  quiz:['문제를 끝까지 읽고 고르자멍','아는 것부터 차분히 풀자멍'],exam:['실전처럼 가 보자멍! 할 수 있다멍'],textbook:['오늘은 어느 장을 함께 볼까멍'],tbch:['이 장도 같이 끝내 보자멍'],topics:['헷갈리는 주제부터 하나씩 잡자멍'],practice:['한 문제만 풀어도 훌륭하다멍'],strategy:['요령을 알면 점수가 오른다멍'],stats:['쌓아 온 기록이 정말 대단하다멍'],prog:['물결이 차오르는 것 좀 보라멍'],plan:['무리하지 말고 꾸준히 가자멍'],news:['새 소식도 공부가 된다멍'],iv:['또박또박 말해 보면 면접도 문제없다멍'],game:['놀면서 배우는 시간이다멍'],ox:['느낌보다 정의를 떠올리자멍'],home:['오늘도 와 줘서 반갑다멍','같이 시작해 보자멍']};
 const PMP=c=>`<svg viewBox="-20 -20 40 40" aria-hidden="true"><g stroke-linecap="round" stroke-width="5">${[...Array(12)].map((_,i)=>`<path d="M0 0L${(15*Math.cos(i*.524)).toFixed(1)} ${(15*Math.sin(i*.524)).toFixed(1)}" stroke="${c[i%2]}"/>`).join('')}</g><circle r="5" fill="${c[2]}"/></svg>`;
-function mtEl(){let e=$('#mate');if(!e){e=document.createElement('div');e.id='mate';e.innerHTML=`<div class="mtb" role="status"></div><button class="mtc" aria-label="응원 캐릭터"><span class="mth"></span><span class="pmp a">${PMP(['#3d8bfd','#9cc6ff','#ffd25e'])}</span><span class="pmp b">${PMP(['#ffc93c','#ffe69a','#3d8bfd'])}</span></button>`;$('#app').append(e);
-  e.querySelector('.mtb').onclick=()=>e.classList.remove('say');e.querySelector('.mtc').onclick=()=>mtGo(mtLine('any'),['hop','turn','sway'][MT.n++%3])}return e}
+function mtEl(){let e=$('#mate');if(!e){e=document.createElement('div');e.id='mate';e.innerHTML=`<div class="mtb" role="status"></div><button class="mtc" aria-label="동반자 코치와 대화하기"><span class="mth"></span><span class="pmp a">${PMP(['#3d8bfd','#9cc6ff','#ffd25e'])}</span><span class="pmp b">${PMP(['#ffc93c','#ffe69a','#3d8bfd'])}</span></button>`;$('#app').append(e);
+  e.querySelector('.mtb').onclick=e.querySelector('.mtc').onclick=()=>tkOpen()}return e}
 const mtLine=k=>{const L=MTL[k]||MTL.any;return L[MT.q++%L.length]};
 function mtFace(m){const e=mtEl().querySelector('.mth'),k=m+CH()+JSON.stringify(REC.g&&REC.g.doll&&REC.g.doll.on||'');if(MT.k===k&&e.firstElementChild)return;MT.k=k;e.innerHTML=pup(m)}
 function mtRest(){clearTimeout(MT.t);const e=$('#mate');if(!e)return;e.classList.remove('go','yes','say');e.querySelector('.mth').className='mth';mtFace('hi')}
 function mtGo(msg,mv='hop',mood='joy',ms=4600){if(MTP()==='off')return;const e=mtEl(),h=e.querySelector('.mth');clearTimeout(MT.t);mtFace(mood);h.className='mth';void h.offsetWidth;h.classList.add(mv);e.classList.add('go');e.classList.toggle('yes',mood==='joy');
   e.querySelector('.mtb').textContent=msg?tail(msg):'';e.classList.toggle('say',!!msg);if(mood==='joy'&&!rgMQ.matches){const c=e.querySelector('.mtc');['⭐','💙','🎵','✨','👏'].forEach((x,i)=>{const n=document.createElement('span');n.className='mte';n.textContent=x;n.style.cssText=`--x:${(i-2)*20}px;animation-delay:${i*.16}s`;c.append(n);setTimeout(()=>n.remove(),2600)})}
-  MT.w=Date.now();MT.t=setTimeout(mtRest,ms)}
+  MT.w=Date.now();MT.ask=0;MT.t=setTimeout(mtRest,ms)}
 function mtPage(n){const p=MTP(),top=/^(g[a-z]+|labx)$/.test(n)&&n!=='game',on=p!=='off'&&!!D.textbook;document.body.classList.toggle('mttop',on&&top);if(!on){const e=$('#mate');if(e)e.hidden=true;return}
   const e=mtEl(),same=MT.last===n;MT.last=n;e.hidden=false;e.classList.toggle('top',top);e.classList.toggle('lf',p==='l');mtFit();MT.c=same?(MT.c||0)+1:0;
   if(same&&MT.c%5){if(!e.classList.contains('go')){mtFace('hi');const h=e.querySelector('.mth');h.className='mth';void h.offsetWidth;h.classList.add('nod')}}else if(n!=='quiz'||!same)mtGo(n==='quiz'?'':mtLine(MTL[n]?n:'any'),same?'hop':'come')}
@@ -1639,18 +1655,156 @@ function mtMark(ok){MT.b=(MT.b||0)+1;if(MT.b===1)setTimeout(()=>{const one=MT.b=
 function mtSay(ok){if(!$('#mate')||$('#mate').hidden)return;ok?mtGo(['맞았다멍! 최고다멍','정답이다멍! 이 느낌 그대로','역시 해낼 줄 알았다멍'][MT.n++%3],['hop','turn','sway'][MT.n%3],'joy',3200):mtGo(['괜찮다멍. 까닭을 읽으면 내 것이 된다멍','틀린 문제가 실력을 키운다멍','다시 만나면 꼭 맞힌다멍'][MT.n++%3],'nod','hi',4200)}
 // stay above whatever bar sits at the bottom
 function mtFit(){const e=$('#mate');if(!e||e.hidden)return;let u=0;for(const x of document.querySelectorAll('.qnav,.ttsbar.flt')){const b=x.getBoundingClientRect();if(b.height&&b.bottom>innerHeight*.6)u=Math.max(u,innerHeight-b.top-58)}e.style.setProperty('--up',Math.max(0,Math.round(u))+'px')}
-setInterval(()=>{if(document.hidden||!D)return;mtFit();if(MT.w&&Date.now()-MT.w>70000&&!$('#mate')?.hidden&&MT.last!=='quiz'&&!document.querySelector('#sheet,#zoom,#fitv,.pv'))mtGo(mtLine(MT.n%2&&MTL[MT.last]?MT.last:'any'),['hop','sway','turn'][MT.n++%3])},900);
+setInterval(()=>{if(document.hidden||!D)return;mtFit();if(MT.w&&Date.now()-MT.w>70000&&!$('#mate')?.hidden&&MT.last!=='quiz'&&!document.querySelector('#sheet,#zoom,#fitv,.pv,#tk'))if(/^tb(easy|veasy)?$/.test(MT.last)&&++MT.a%3===1){mtGo(tkR(['여기서 하나 물어봐도 될까멍? 나를 눌러 달라멍','방금 읽은 것, 문제로 맞혀 볼까멍? 나를 눌러 달라멍']),'hop','hi',9000);MT.ask=1}else mtGo(mtLine(MT.n%2&&MTL[MT.last]?MT.last:'any'),['hop','sway','turn'][MT.n++%3])},900);
 addEventListener('scroll',()=>{const e=$('#mate');if(!e||e.hidden||e.classList.contains('top'))return;e.classList.add('sc');clearTimeout(MT.s);MT.s=setTimeout(()=>e.classList.remove('sc'),420)},{passive:true});
 const chName=(k=CH())=>(CHL().find(x=>x[0]===k)||['',''])[1],myName=()=>REC.nm==='ch'&&chName()||(ME?ME.nick:'');
 const NICK=()=>(myName()||(D&&D.textbook&&D.textbook.who)||'강아지 선생님').replace(/\s*선생님$/,'');
 const WHO=()=>myName()||(D&&D.textbook&&D.textbook.who)||'선생님';
+/* ================= AI companion coach: one's own character that knows everything in this app ================= */
+// answers are looked up in the app's own material on this device; a language model is used only when the member server offers one
+const TK={msg:[],q:null,doc:null,say:0,run:0,last:null};
+const tkTxt=h=>{const d=document.createElement('div');d.innerHTML=String(h||'').replace(/<(br|\/p|\/li|\/div|\/tr|\/h\d|\/td|\/th)\b[^>]*>/g,m=>m+' ');d.querySelectorAll('.ez-pg,.ez-no,script,style,svg').forEach(x=>x.remove());return d.textContent.replace(/\s+/g,' ').trim()};
+const tkJ=(w,a,b)=>{const c=String(w).replace(/[^0-9A-Za-z가-힣]/g,'').slice(-1);return w+(/[가-힣]/.test(c)?((c.charCodeAt(0)-44032)%28?a:b):/[013678lmnr]/i.test(c)?a:b)};   // the right particle after a word
+const tkN=s=>String(s).toLowerCase().replace(/[^0-9a-z가-힣]/g,'');
+const TKJ=/(이란|이라는|라는|란|은|는|이|가|을|를|의|에|에서|에게|으로|로|와|과|도|만|이나|나|이랑|랑|하고|이야|야|이에요|예요|인가요|인가|이지|지|부터|까지|보다|처럼|이고|고)$/;
+const TKSTOP=new Set('뭐 뭐야 무엇 뭔지 뭔가 무슨 어떤 어떻게 왜 언제 누가 어디 설명 설명해 설명해줘 알려 알려줘 알려주세요 가르쳐 가르쳐줘 대해 대해서 관해 대한 좀 쉽게 다시 자세히 예시 예를 들어줘 해줘 줘 그 이 저 것 거 수 때 및 또는 그리고 차이 차이점 비교 비교해 비교해줘 구분 다른 점 뜻 의미 정의 개념 나 너 제발 그럼 그런데 근데 있어 하는 하나'.split(' '));
+function tkGrams(s){const o=[];for(let w of String(s).toLowerCase().split(/[^0-9a-z가-힣]+/)){if(!w)continue;if(/^[0-9a-z]+$/.test(w)){if(w.length>1)o.push(w);continue}
+  for(let i=0;i<w.length-1;i++)o.push(w.slice(i,i+2))}return o}
+const tkWords=q=>q.split(/[^0-9A-Za-z가-힣]+/).map(w=>{let v=w;while(v.length>2&&TKJ.test(v)){const n=v.replace(TKJ,'');if(n.length<2)break;v=n;break}return v}).filter(w=>w.length>1&&!TKSTOP.has(w));
+// every piece of teaching text in the app -> [{k,t,x,go,w}]
+async function tkIndex(){if(TK.doc)return TK.doc;if(TK.job)return TK.job;return TK.job=(async()=>{const T=TBK(),L=[],rest=()=>new Promise(r=>setTimeout(r));
+  for(const [k,nm,w] of [['veasy','자세한 해설',1.15],['easy','쉬운 해설',1.1],['man','실천 매뉴얼',.95]])for(const n of Object.keys(T[k]||{})){
+    const d=new DOMParser().parseFromString(T[k][n],'text/html');let cur=null;d.querySelectorAll('.ez-toc,nav,ol:has([data-ezj]),ul:has([data-ezj])').forEach(x=>x.remove());
+    for(const e of d.body.querySelectorAll('h1,h2,h3,p,li,td,.ez-key,.ez-box')){if(/^H[123]$/.test(e.tagName)){if(e.tagName==='H1')continue;const pg=(e.innerHTML.match(/#tb\/(\d+)/)||[])[1];cur={k:nm,t:tkTxt(e.innerHTML),x:'',ch:+n,go:(k==='man'?'tbman/':k==='easy'?'tbeasy/':'tbveasy/')+n,pg:+pg||0,w};L.push(cur)}
+      else if(cur&&!e.querySelector('p,li,td')){const s=tkTxt(e.innerHTML);if(s.length>8)cur.x+=(cur.x?'\n':'')+s}}
+    await rest()}
+  for(const p in T.expl||{})(T.expl[p]||[]).forEach(e=>e&&L.push({k:'교과서',t:e[0],x:e[1],ex:e[2],q:e[3],pg:+p,go:'tb/'+p,w:1.25}));
+  for(const t of D.topics)for(const s of t.sections)L.push({k:'핵심 정리',t:t.name+' · '+s.h.replace(/^\d+\.\s*/,''),x:s.body,go:'topic/'+t.id+'/sum',w:1});
+  for(const v of T.ivr||[])L.push({k:'면접 연습',t:v[2],x:(v[3]||[]).join('\n')+'\n'+v[4],go:'iv',w:.9});
+  for(const P of Object.values(D.guide.pairs||{}))for(const x of P)L.push({k:'헷갈리는 짝',t:[x.a,x.b,x.c].filter(Boolean).join(' / '),x:x.axis+'\n'+x.rows.slice(1).map(r=>r[0]+': '+r.slice(1).join(' / ')).join('\n'),pair:x,w:1});
+  await rest();
+  for(const r of [...bankRefs(),...mockRefs()]){const q=item(r).q;L.push({k:'문항 해설',t:tkTxt(q.stem).slice(0,90),x:tkTxt(q.supp||q.expl),ref:r,w:.62})}
+  await rest();
+  const IX=new Map(),len=[];let sum=0;
+  for(let i=0;i<L.length;i++){const o=L[i],c=new Map();for(const g of tkGrams(o.t))c.set(g,(c.get(g)||0)+3);for(const g of tkGrams((o.q||'')+' '+o.x+' '+(o.ex||'')))c.set(g,(c.get(g)||0)+1);let n=0;for(const [g,v] of c){n+=v;let a=IX.get(g);if(!a)IX.set(g,a=[]);a.push(i,v)}len.push(n);sum+=n;if(i%500===499)await rest()}
+  // the glossary: one entry a term, with every page it is explained on
+  const GL=new Map();for(const p in T.gloss||{})for(const [t,m] of T.gloss[p]){const en=(t.match(/\(([A-Za-z][^)]*)\)/)||[])[1],ko=t.replace(/\([^)]*\)/g,'').trim(),k=tkN(ko);if(k.length<2)continue;let g=GL.get(k);if(!g)GL.set(k,g={t:ko,en:'',m,p:[],M:[],E:new Set()});if(en){if(!g.en||/^[A-Z-]+$/.test(g.en)&&en.length>g.en.length)g.en=en;en.split(/[,;/:]/).forEach(x=>g.E.add(tkN(x)))}g.p.push(+p);g.M.push(m)}
+  // of the many page notes on one term keep the most typical one, not one tied to a single page
+  for(const g of GL.values()){if(g.M.length>1){const S=g.M.slice(0,40).map(m=>[m,new Set(tkGrams(m))]),c=new Map();S.forEach(x=>x[1].forEach(y=>c.set(y,(c.get(y)||0)+1)));let b=-1;for(const [m,G] of S){let v=0;G.forEach(y=>v+=c.get(y)-1);v=v/Math.sqrt(G.size+6)*(/여기|본문|번역|그림|표 |이 연구|이 쪽|앞 |위 /.test(m)?.5:1);if(v>b){b=v;g.m=m}}}delete g.M}
+  for(const r of bankRefs())for(const t of item(r).q.terms||[]){const ko=t.t.replace(/\([^)]*\)/g,'').trim(),k=tkN(ko);if(k.length<2)continue;const g=GL.get(k);if(g)g.d=g.d||t.d;else GL.set(k,{t:ko,en:(t.t.match(/\(([A-Za-z][^)]*)\)/)||[])[1]||'',m:t.d,p:[],E:new Set()})}
+  const AL=new Map();for(const g of GL.values()){if(g.en)g.E.add(tkN(g.en));for(const a of g.E)if(a.length>1&&(!AL.has(a)||AL.get(a).p.length<g.p.length))AL.set(a,g);delete g.E}
+  return TK.doc={L,IX,len,avg:sum/L.length,GL,AL}})()}
+function tkFind(q,n=6,ok=()=>true){const {L,IX,len,avg}=TK.doc,S=new Map(),seen=new Set(),W=tkWords(q);for(const g of tkGrams(W.join(' '))){if(seen.has(g))continue;seen.add(g);const a=IX.get(g);if(!a)continue;const idf=Math.log(1+(L.length-a.length/2+.5)/(a.length/2+.5));for(let j=0;j<a.length;j+=2){const i=a[j],f=a[j+1];S.set(i,(S.get(i)||0)+idf*f*2.2/(f+1.2*(.35+.65*len[i]/avg)))}}
+  const o=[];for(const [i,s] of S){const d=L[i];if(!ok(d))continue;const t=tkN(d.t),b=tkN(d.x);let h=0;for(const w of W){const k=tkN(w);if(t.includes(k))h+=1.6;else if(b.includes(k))h+=1}o.push([s*d.w*(.35+h/Math.max(1,W.length)),d,h])}
+  return o.sort((a,b)=>b[0]-a[0]).slice(0,n)}
+// terms named in a question, longest first and not inside one another
+function tkTerms(q){const k=tkN(q),o=[];const add=(n,g)=>{const i=k.indexOf(n);if(i>=0&&!o.some(x=>i<x.i+x.n&&i+n.length>x.i)&&!o.some(x=>x.g===g))o.push({i,n:n.length,g})};
+  for(const [n,g] of [...TK.doc.GL,...TK.doc.AL].filter(([n])=>n.length>1&&k.includes(n)).sort((a,b)=>b[0].length-a[0].length)){if(n.length===2&&/^[a-z]+$/.test(n)&&!new RegExp('(^|[^a-z])'+n+'($|[^a-z])','i').test(q))continue;add(n,g)}
+  return o.sort((a,b)=>a.i-b.i).map(x=>x.g)}
+const tkSent=x=>String(x).split(/\n+|(?<=[다음임함됨짐것.!?])\.?\s+(?=[가-힣A-Z'"“(①-⑩])/).map(s=>s.trim()).filter(s=>s.length>7&&s.length<230);
+function tkPick(d,q,n=3){const W=tkWords(q).map(tkN),S=tkSent(d.x);if(S.length<=n)return S;const r=S.map((s,i)=>[(/이란|란 |것이다|것임|말한다|뜻한다|부른다| = /.test(s)?.5:0)+W.reduce((a,w)=>a+(tkN(s).includes(w)?1:0),0)+(i<2?.6:0)+(/예|처럼/.test(s)?.1:0),i]).sort((a,b)=>b[0]-a[0]).slice(0,n).map(x=>x[1]).sort((a,b)=>a-b);return r.map(i=>S[i])}
+const tkLi=a=>a.length?`<ul>${a.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:'';
+const tkGo=d=>d.ref?{t:'이 문항 열기',ref:d.ref}:d.go?{t:`${d.k}${d.pg&&/^tb\//.test(d.go)?' p.'+d.pg:d.ch?' '+d.ch+'장':''} 열기`,go:d.go,h:/해설|매뉴얼/.test(d.k)?d.t:''}:null;
+// where the learner is now
+function tkHere(){const h=location.hash.slice(1).split('/');if(h[0]==='tb'&&+h[1])return {p:+h[1],ch:tbChapter(+h[1])};if(/^tb(easy|veasy|man|ch)$/.test(h[0]))return {ch:TBK().chapters.find(c=>c.n===+h[1])};if(h[0]==='quiz'&&SESSION)return {ref:SESSION.refs[SESSION.i],done:SESSION.answers[SESSION.i]!=null};const p=REC.tbLast;return p?{last:p,ch:tbChapter(p)}:{}}
+const tkRate=()=>D.topics.map(t=>{const R=[...topicRefs(t.id,'B'),...topicRefs(t.id,'M')];return {t,R,a:acc(R)}});
+const tkR=a=>a[Math.floor(Math.random()*a.length)];
+// --- what the coach can do -------------------------------------------------
+const TKI=[
+ [/^(안녕|하이|헬로|반가|hello|hi\b)/i,()=>({h:`<p>${esc(tkR(['반갑다멍! 오늘은 무엇을 같이 해 볼까멍?','왔다멍! 기다리고 있었다멍']))}</p>`,c:['오늘 뭐 하면 돼?','퀴즈 내줘','내가 가르쳐 줄게']})],
+ [/고마|고맙|땡큐|감사/,()=>({h:'<p>도움이 됐다니 나도 신난다멍! 또 물어봐 달라멍</p>',y:1})],
+ [/(힘들|지쳤|지친|하기 ?싫|포기|불안|걱정|우울|짜증|졸려|피곤|못 ?하겠)/,()=>{const n=planNow(),p=nextPage();return {h:`<p>${esc(tkR(['그런 날도 있다멍. 여기까지 온 것만으로도 대단하다멍','많이 애썼다멍. 숨 한 번 크게 쉬자멍']))}</p><p>큰 일은 잘게 나누면 쉬워진다. 지금은 <b>딱 하나</b>만 하고 쉬어도 된다.</p>${n.f>=1?'<p>게다가 오늘 학습량은 이미 끝났다!</p>':''}`,b:[{t:'딱 한 문제만',say:'퀴즈 내줘'},p?{t:`p.${p} 한 쪽만 읽기`,go:'tb/'+p}:null,{t:'게임 한 판',go:'game'}]}}],
+ [/(응원|칭찬|힘내|기운)/,()=>{const s=streak(),r=Object.keys(REC.pr).length,a=acc(planRefs());return {h:`<p>${s>1?`${s}일째 이어서 공부하고 있다멍! `:''}지금까지 교과서 ${r}쪽을 읽고 ${a.done}문항을 풀었다멍. 이건 아무나 못 하는 일이다멍!</p>`,y:1}}],
+ [/(시험|디데이|d-?day|며칠|접수|원서)/i,q=>!/(문제|나오|출제)/.test(q)&&{h:`<p>시험일(${esc(md(EXAM()))}${REC.exd?'':', 예상'})까지 <b>${dday(EXAM())}</b>, 학습 완료 목표(${esc(md(PL().e))})까지 <b>${dday(PL().e)}</b>이다.</p>${tkLi(MILES().filter(m=>m[1]>=today()).slice(0,4).map(m=>`${m[2]} · ${md(m[0])}`))}<p>하루치씩 하면 충분하다멍!</p>`,b:[{t:'학습 계획 보기',go:'plan'},{t:'시험 안내',go:'kba'}]}],
+ [/(진도|얼마나 (했|읽|공부|왔)|어디까지|몇 ?쪽|기록|성적|정답률)/,()=>{const T=TBK(),n=planNow(),rd=Object.keys(REC.pr).length,np=Object.keys(T.pages).length,a=acc(planRefs()),F=forecast(),w=Object.keys(REC.r).filter(r=>REC.r[r].l===0&&item(r)).length,c=T.chapters.filter(c=>{for(let p=c.start;p<=c.end;p++)if(T.pages[p]&&!REC.pr[p])return false;return true}).length;
+   return {h:`<p>지금까지 걸어온 길이다멍!</p>${tkLi([`교과서: ${rd} / ${np}쪽 (${Math.round(100*rd/np)}%), 다 읽은 장 ${c}개`,`문항: ${a.done} / ${a.n}개, 정답률 ${a.done?a.pct+'%':'아직 없음'}`,`다시 볼 틀린 문항: ${w}개`,n.all?`오늘 학습량: ${Math.round(100*n.f)}%`:'오늘은 쉬어 가는 날'])}<p>${esc(rd/np<.05?'이제 막 출발했다. 처음이 가장 어렵다멍':n.f>=1?'오늘 몫을 다 했으니 마음 놓고 쉬어도 된다멍':`오늘 남은 몫은 약 ${Math.max(1,Math.round(n.all-n.did))}분이다멍`)}</p>`,b:[{t:'그래프로 보기',go:'prog'},{t:'약한 곳은?',say:'내가 약한 곳은?'}]}}],
+ [/(오늘|지금|이제|다음).*(뭐|무엇|무얼|할|해야|공부|학습|추천|계획)|뭐 ?(부터|하지|할까)|추천해/,()=>{const n=planNow(),p=nextPage(),L=[];if(n.tp>n.p)L.push(`교과서 ${n.tp-n.p}쪽 읽기${p?` (p.${p}부터)`:''}`);if(n.tq>n.q)L.push(`새 문항 ${n.tq-n.q}개 풀기`);if(n.tr>n.v)L.push(`복습 문항 ${n.tr-n.v}개 풀기`);if(n.tg>n.g)L.push(`해설 ${n.tg-n.g}장 다시 보기`);if(n.tm>n.m)L.push('모의고사 한 번');
+   if(!L.length)return {h:`<p>${n.rest?'오늘은 쉬어 가는 날이다멍. 푹 쉬는 것도 공부다멍!':'오늘 몫은 모두 끝났다멍! 정말 멋지다멍'}</p><p>더 하고 싶다면 가볍게 게임 한 판이나 퀴즈가 좋다.</p>`,y:1,b:[{t:'게임방',go:'game'},{t:'가벼운 퀴즈',say:'퀴즈 내줘'}]};
+   return {h:`<p>오늘 남은 일은 약 <b>${Math.max(1,Math.round(n.all-n.did))}분</b>이면 된다멍!</p>${tkLi(L)}<p>${esc(n.tr>n.v?'잊기 전에 복습부터 하고, 새 내용으로 넘어가는 순서가 좋다.':'먼저 읽고, 읽은 쪽의 문항을 바로 풀면 오래 남는다.')}</p>`,b:[n.tr>n.v?{t:'복습부터 시작',f:()=>startQuiz('오늘의 복습',dueRefs().slice(0,n.tr-n.v))}:null,p?{t:`p.${p} 읽기`,go:'tb/'+p}:null,n.tq>n.q?{t:'새 문항 풀기',f:()=>startQuiz('오늘의 새 문항',newRefs().slice(0,n.tq-n.q))}:null]}}],
+ [/(약한|약점|취약|부족한|못하는|자주 틀)/,()=>{const A=tkRate().filter(x=>x.a.done>=5).sort((x,y)=>x.a.pct-y.a.pct).slice(0,3);if(!A.length)return {h:'<p>아직 푼 문항이 적어서 약한 곳을 고르기 어렵다멍. 한 주제에서 5문항 넘게 풀면 바로 찾아 주겠다멍!</p>',b:[{t:'퀴즈로 재 보기',say:'퀴즈 내줘'}]};
+   return {h:`<p>${esc(A[0].a.pct>=80?'약한 곳이라 해도 꽤 잘하고 있다멍!':'여기만 잡으면 점수가 쑥 오른다멍!')}</p>${tkLi(A.map(x=>`${x.t.name}: ${x.a.done}문항 중 ${x.a.pct}% 맞힘`))}`,b:[{t:`${A[0].t.name} 정리 읽기`,go:`topic/${A[0].t.id}/sum`},{t:'여기서 퀴즈',f:()=>tkQuiz(A[0].R)}]}}],
+ [/(틀린|오답).*(문제|문항|다시|보)/,()=>{const w=Object.keys(REC.r).filter(r=>REC.r[r].l===0&&tkCan(r));return w.length?(tkQuiz(w),null):{h:'<p>지금은 틀린 문항이 없다멍! 훌륭하다멍</p>',y:1}}],
+ [/(내가|제가).*(가르|설명)|선생님 ?놀이|설명해 ?볼게/,()=>{tkTeach();return null}],
+ [/(퀴즈|문제|문항).*(내|풀|줘|주|하나|시작)|테스트해|^퀴즈/,q=>{const t=tkTerms(q).filter(g=>!/문제|퀴즈|문항/.test(g.t)),m=q.match(/(\d+)\s*장/),h=tkHere();let R=null,nm='';
+   if(m){const c=TBK().chapters.find(x=>x.n===+m[1]);if(c){R=tbChRefs(c);nm=`${c.n}장`}}else if(t.length){const k=tkN(t[0].t);R=[...bankRefs(),...mockRefs()].filter(r=>{const q=item(r).q;return tkN(q.stem+q.options.join('')+q.expl).includes(k)});nm=t[0].t}else if(/이 ?쪽|여기|방금/.test(q)&&h.p){R=tbPageRefs(h.p);nm=`p.${h.p}`}else if(h.ch&&h.p)R=tbChRefs(h.ch);
+   tkQuiz(R&&R.filter(tkCan).length?R:[...bankRefs(),...mockRefs()],nm);return null}],
+ [/힌트/,()=>{const h=tkHere(),r=TK.q&&!TK.q.done?TK.q.ref:h.ref&&!h.done?h.ref:null;if(!r)return {h:'<p>지금 풀고 있는 문제가 없다멍. 문제를 내 줄까멍?</p>',b:[{t:'퀴즈 내줘',say:'퀴즈 내줘'}]};
+   const q=item(r).q,T=tkTerms(q.stem+' '+q.options.join(' ')).slice(0,4);return {h:`<p>답은 비밀이다멍! 대신 열쇠가 되는 말을 풀어 주겠다멍.</p>${tkLi(T.map(g=>`${g.t}: ${g.m}`))}<p>물음이 <b>맞는 것</b>을 묻는지, <b>아닌 것</b>을 묻는지부터 다시 보자.</p>`}}],
+ [/(이|지금|여기|방금).{0,3}(쪽|페이지|장|부분|내용|화면|문제|문항)|요약/,q=>{const h=tkHere();
+   if(h.ref&&/문제|문항|이거|내용|화면/.test(q)){if(!h.done)return {h:'<p>먼저 스스로 골라 보자멍! 막히면 힌트를 주겠다멍.</p>',b:[{t:'힌트 줘',say:'힌트 줘'}]};const q1=item(h.ref).q;return {h:`<p>정답은 <b>${esc(q1.answer)}</b>이다.</p>${tkLi(tkSent(tkTxt(q1.supp||q1.expl)).slice(0,4))}${q1.ex?`<p>예: ${esc(tkTxt(q1.ex))}</p>`:''}`}}
+   const p=h.p||(/쪽|페이지/.test(q)?h.last:0);if(p&&!/장/.test(q.replace(/문장|시장/g,''))){const E=(TBK().expl[p]||[]).filter(Boolean),G=((TBK().glossCore||{})[p]||[]).map(i=>TBK().gloss[p][i]).filter(Boolean);if(E.length||G.length)return {h:`<p>p.${p}에서 챙길 것만 골랐다멍!</p>${E.slice(0,4).map(e=>`<p><b>${esc(e[0])}</b></p>${tkLi(e[1].split('\n').slice(0,3))}${e[2]?`<p class="tks">예: ${esc(e[2])}</p>`:''}`).join('')}${!E.length?tkLi(G.slice(0,5).map(g=>`${g[0]}: ${g[1]}`)):''}`,b:[{t:'이 쪽으로 퀴즈',say:'이 쪽으로 퀴즈 내줘'},h.p?null:{t:`p.${p} 열기`,go:'tb/'+p}]}}
+   if(h.ch){const V=TK.doc.L.filter(d=>d.k==='자세한 해설'&&d.ch===h.ch.n&&d.x).slice(0,40),S=V.filter((d,i)=>i%Math.max(1,Math.floor(V.length/6))===0).slice(0,6);return {h:`<p>${h.ch.n}장 <b>${esc(h.ch.title)}</b>의 큰 줄기다멍!</p>${tkLi(S.map(d=>`${d.t}: ${tkSent(d.x)[0]||''}`))}`,b:[{t:`${h.ch.n}장 자세한 해설`,go:'tbveasy/'+h.ch.n},{t:`${h.ch.n}장 퀴즈`,say:`${h.ch.n}장 퀴즈 내줘`}]}}return null}],
+ [/(\d{2,3})\s*(쪽|페이지|p\b)|p\.?\s*(\d{2,3})/i,q=>{const m=q.match(/(\d{2,3})/),p=+m[1];if(!TBK().pages[p])return {h:'<p>교과서는 22쪽부터 771쪽까지다멍. 쪽 번호를 다시 불러 달라멍.</p>'};if(/열|가|보여|펴|이동/.test(q)){tkDo({go:'tb/'+p});return {h:`<p>${p}쪽을 펼쳤다멍!</p>`}}const E=(TBK().expl[p]||[]).filter(Boolean);return {h:E.length?`<p>p.${p}의 중요한 내용이다.</p>${tkLi(E.slice(0,4).map(e=>`${e[0]}: ${e[1].split('\n')[0]}`))}`:`<p>${p}쪽은 출제된 문장이 없는 쪽이다. 직접 읽어 보자멍!</p>`,b:[{t:`p.${p} 열기`,go:'tb/'+p}]}}],
+ [/(\d{1,2})\s*장.*(열|가|보여|읽|이동|해설|매뉴얼|교과서)/,q=>{const n=+q.match(/(\d{1,2})\s*장/)[1],c=TBK().chapters.find(x=>x.n===n);if(!c)return {h:'<p>교과서는 31장까지다멍!</p>'};const k=/쉬운/.test(q)?'tbeasy/'+n:/자세/.test(q)?'tbveasy/'+n:/매뉴얼/.test(q)?'tbman/'+n:/교과서|본문/.test(q)?'tb/'+c.start:0;if(k){tkDo({go:k});return {h:`<p>${n}장을 열었다멍!</p>`}}return {h:`<p>${n}장 <b>${esc(c.title)}</b> (p.${c.start}–${c.end}). 어느 것으로 열까멍?</p>`,b:[{t:'교과서',go:'tb/'+c.start},{t:'쉬운 해설',go:'tbeasy/'+n},{t:'자세한 해설',go:'tbveasy/'+n},{t:'실천 매뉴얼',go:'tbman/'+n}]}}],
+ [/(열어|가자|보여|이동|어디 ?(있|에|서|로)|어떻게 (들어|가|찾|써|쓰|바꾸|받|내려))/,q=>{const M=[[/게임/,'게임방','game'],[/소식|잡지|뉴스/,'ABA 새 소식','news'],[/면접/,'면접 연습','iv'],[/계획|목표일/,'학습 계획','plan'],[/진도|그래프/,'진도 보기','prog'],[/pdf|피디에프|내려받|인쇄/i,'PDF 받기','pdf'],[/인형|꾸미|옷/,'인형 방','doll'],[/실험실/,'실험실','lab'],[/순위|경쟁/,'순위','rank'],[/비밀번호|계정|탈퇴|로그아웃|캐릭터/,'내 계정','me'],[/전략|요령/,'풀이 전략','strategy'],[/글자 ?크기|잠그|기록/,'학습 기록','stats'],[/모의고사|시험 ?보/,'모의고사','practice'],[/교과서/,'교과서','textbook'],[/시험 ?안내|자격/,'시험 안내','kba'],[/홈|처음/,'홈','home']].find(x=>x[0].test(q));return M?{h:`<p>'${M[1]}' 화면에 있다멍!</p>`,b:[{t:M[1]+' 열기',go:M[2]}]}:null}],
+ [/(이름|누구)(야|니|이야|세요|예요|\?|$)|너는 ?(뭐|누구)/,()=>({h:`<p>나는 ${esc(chName()||'흰둥이')}다멍! 이 앱에 있는 교과서, 해설, 용어, 문항, 면접 질문을 모두 찾아보고, 진도를 보면서 같이 공부하는 동반자 코치다멍.</p>`,c:['오늘 뭐 하면 돼?','퀴즈 내줘']})]];
+function tkWhat(q){const T=tkTerms(q),F=tkFind(q,8),B=[];
+  // two terms and a word such as '차이': set them side by side
+  if(/차이|비교|구분|다른|달라|헷갈|vs/i.test(q)&&T.length>1){const a=tkN(T[0].t),b=tkN(T[1].t),P=TK.doc.L.find(d=>d.pair&&[d.pair.a,d.pair.b,d.pair.c].filter(Boolean).map(tkN).filter(x=>x.includes(a)||a.includes(x)||x.includes(b)||b.includes(x)).length>1);
+    let h=`<p>둘을 나란히 놓고 보자멍!</p><p><b>${esc(T[0].t)}</b>: ${esc(T[0].m)}</p><p><b>${esc(T[1].t)}</b>: ${esc(T[1].m)}</p>`;if(P)h+=`<p>가르는 물음: <b>${esc(P.pair.axis)}</b></p>${tkLi(P.pair.rows.slice(1,5).map(r=>r[0]+': '+r.slice(1).join(' ↔ ')))}${P.pair.trap?`<p class="tks">함정: ${esc(P.pair.trap)}</p>`:''}`;
+    const s=tkFind(q,1,d=>!d.ref&&!d.pair)[0];if(s){if(!P)h+=tkLi(tkPick(s[1],q,3));B.push(tkGo(s[1]))}TK.last={t:T[0].t,q};return {h,b:[...B,{t:`${T[0].t} 퀴즈`,say:`${T[0].t} 퀴즈 내줘`}]}}
+  const g=T[0],best=F.find(x=>!x[1].ref&&!x[1].pair)||F[0];if(!g&&(!best||best[2]<Math.max(1,tkWords(q).length*.55)))return null;
+  let h='';if(g){h=`<p><b>${esc(g.t)}</b>${g.en?` <span class="tks">${esc(g.en)}</span>`:''}</p><p>${esc(g.m)}</p>`;if(g.d&&tkN(g.d)!==tkN(g.m))h+=`<p class="tks">시험 말로는: ${esc(g.d)}</p>`}
+  const s=g?(tkFind(g.t+' '+q,10,d=>!d.ref&&!d.pair).filter(x=>tkN(x[1].t+x[1].x).includes(tkN(g.t))).map(x=>[x[0]*(tkN(x[1].t).includes(tkN(g.t))?1.6:1),x[1],x[2]]).sort((a,b)=>b[0]-a[0])[0]||best):best;
+  if(s){const d=s[1];if(!g)h+=`<p><b>${esc(d.t)}</b></p>`;h+=tkLi(tkPick(d,q,3).filter(x=>!g||tkN(x)!==tkN(g.m)));if(d.ex)h+=`<p>예: ${esc(d.ex)}</p>`;B.push(tkGo(d));const e=!d.ex&&TK.doc.L.find(x=>x.ex&&g&&tkN(x.t+x.x).includes(tkN(g.t)));if(e)h+=`<p>예: ${esc(e.ex)}</p>`;
+    const o=F.find(x=>x[1]!==d&&!x[1].ref&&x[1].k!==d.k);if(o)B.push(tkGo(o[1]))}
+  TK.last={t:g?g.t:s[1].t,q,skip:s?[s[1]]:[]};if(g)B.push({t:`${g.t} 퀴즈`,say:`${g.t} 퀴즈 내줘`});return {h,b:B,c:['더 알려줘','예를 들어줘','퀴즈 내줘']}}
+function tkMore(q){const l=TK.last;if(!l||!/^(더|또|그리고|예|예시|예를|왜|쉽게|다시|그게|그건|무슨 말|이해)/.test(q.trim())||tkTerms(q).length)return null;const ex=/예/.test(q),F=tkFind(l.t,14,d=>!d.ref&&!d.pair&&!(l.skip||[]).includes(d)&&(!ex||d.ex||/예를 들|예:/.test(d.x))&&tkN(d.t+d.x).includes(tkN(l.t).slice(0,6)));if(!F.length)return {h:`<p>'${esc(l.t)}'에 대해 앱에 있는 내용은 거의 다 꺼냈다멍. 해당 쪽을 함께 읽어 보자멍!</p>`};
+  const d=F[0][1];(l.skip=l.skip||[]).push(d);const S=ex?(d.ex?[d.ex]:tkSent(d.x).filter(s=>/예를|예:/.test(s)).slice(0,2)):tkPick(d,l.t,4);return {h:`<p><b>${esc(d.t)}</b></p>${tkLi(S)}`,b:[tkGo(d)],c:['더 알려줘',ex?'퀴즈 내줘':'예를 들어줘']}}
+async function tkAnswer(q){await tkIndex();
+  if(TK.teach)return tkTaught(q);
+  if(TK.q&&!TK.q.done){const m=q.trim().match(/^\(?([a-eA-E1-5])\)?\s*(번|이요|요)?\s*[.!]?$/);if(m){const l=/\d/.test(m[1])?'abcde'[m[1]-1]:m[1].toLowerCase();tkPickOpt(l);return null}if(/그만|안 ?할|됐어/.test(q)){TK.q.done=1;return {h:'<p>좋다멍! 쉬고 싶을 때 쉬는 것도 실력이다멍.</p>'}}}
+  const more=tkMore(q);if(more)return more;
+  const asks=/(뭐야|무엇|이란|란\?|뜻|의미|정의|차이|비교|왜|어떻게 (다|되|하)|설명)/.test(q)&&tkTerms(q).length;
+  for(const [re,f] of TKI)if(re.test(q)&&!(asks&&!/(내가|제가|퀴즈|이 ?쪽|이 ?장|힌트)/.test(q))){const a=f(q);if(a)return a;if(a===null)return null}
+  const a=tkWhat(q);if(a)return a;
+  const F=tkFind(q,3);return {h:`<p>그 말은 이 앱의 자료에서 딱 맞는 곳을 찾지 못했다멍. 지어내지 않고 솔직하게 말하는 것이 좋은 코치다멍.</p>${F.some(x=>x[2]>=1.5)?'<p>혹시 이런 내용인가멍?</p>':'<p>ABA나 학습에 관한 것이라면 얼마든지 물어봐 달라멍!</p>'}`,b:F.filter(x=>x[2]>=1.5).map(x=>({...tkGo(x[1])||{},t:x[1].t.slice(0,34)})).filter(x=>x.go||x.ref),c:['오늘 뭐 하면 돼?','퀴즈 내줘']}}
+// --- asking and teaching games ---------------------------------------------
+const tkCan=r=>{const it=item(r);return !!it&&!it.q.fig&&!it.q.set&&it.q.options.length>1&&it.q.options.every(o=>o.length<160)};
+function tkQuiz(R,nm=''){R=R.filter(tkCan);const fresh=R.filter(r=>!REC.r[r]),bad=R.filter(r=>REC.r[r]&&!REC.r[r].l),P=bad.length&&Math.random()<.45?bad:fresh.length?fresh:R,ref=tkR(P.filter(r=>!TK.q||r!==TK.q.ref).length?P.filter(r=>!TK.q||r!==TK.q.ref):P);if(!ref)return tkSay({h:'<p>이 범위에는 여기서 낼 수 있는 문제가 없다멍.</p>'});
+  TK.q={ref,R,nm,done:0,n:(TK.q&&TK.q.n)||0};const q=item(ref).q;tkSay({h:`<p class="tks">${nm?esc(nm)+' · ':''}${esc(item(ref).label)}</p><p>${fmt(q.stem)}${q.stem2?'<br>'+fmt(q.stem2):''}</p><div class="tko">${q.options.map((o,k)=>{const [l,t]=optParts(o,k);return `<button data-op="${l}">(${l}) ${fmt(t)}</button>`}).join('')}</div>`,v:tkTxt(q.stem)+' '+q.options.map((o,k)=>optParts(o,k)).map(([l,t])=>l+', '+t).join('. '),c:['힌트 줘','그만할래'],qz:ref})}
+function tkPickOpt(l){const Q=TK.q;if(!Q||Q.done)return;const q=item(Q.ref).q,a=letterOf(q.answer),ok=l===a;Q.done=1;const box=[...document.querySelectorAll('#tk .tko')].pop();box?.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.dataset.op===a)b.classList.add('ok');else if(b.dataset.op===l)b.classList.add('no')});
+  mark(Q.ref,ok);const fr=tkHeart(ok?2:1);Q.n=ok?Q.n+1:0;const why=!ok&&((TBK().why||{})[Q.ref]||{})[l],S=tkSent(tkTxt(q.supp||q.expl)).slice(0,3);
+  tkSay({h:`<p>${esc(ok?tkR(Q.n>2?[`${Q.n}문제 연속 정답이다멍! 대단하다멍`]:['맞았다멍! 최고다멍','정답이다멍! 척척이다멍']):tkR(['괜찮다멍. 여기서 하나 배웠다멍','아까웠다멍! 까닭만 알면 다음엔 맞힌다멍']))}</p>${ok?'':`<p>정답은 <b>(${a})</b>이다.</p>`}${why?`<p>(${l})가 아닌 까닭: ${esc(why)}</p>`:''}${tkLi(S)}${fr}`,y:ok,b:[{t:'다음 문제',f:()=>tkQuiz(Q.R,Q.nm)},{t:'이 문항 자세히',ref:Q.ref}],c:['다음 문제','더 쉬운 말로','그만할래']})}
+const TKF=[[0,'새 친구'],[10,'짝꿍'],[40,'단짝'],[100,'둘도 없는 단짝'],[250,'평생 친구']];
+function tkHeart(n){const a=REC.tkh||0,lv=x=>TKF.filter(y=>y[0]<=x).pop()[1];REC.tkh=a+n;saveRec();const e=$('#tkfr');if(e)e.textContent=`💛 ${REC.tkh} · ${lv(REC.tkh)}`;return lv(a)!==lv(a+n)?`<p>💛 이제 우리는 <b>${lv(a+n)}</b> 사이다멍!</p>`:''}
+function tkTeach(){const h=tkHere(),G=[...TK.doc.GL.values()].filter(g=>g.p.length>2&&g.m.length>14),C=h.ch?G.filter(g=>g.p.some(p=>p>=h.ch.start&&p<=h.ch.end)&&(h.p?g.p.some(p=>p<=h.p+3):1)):[],g=tkR(C.length>3?C:G);TK.teach=g;tkSay({h:`<p>이번에는 내가 학생이다멍! <b>${esc(g.t)}</b>${tkJ(g.t,'이','가').slice(g.t.length)} 무엇인지 나한테 가르쳐 달라멍. 초등학생 동생에게 말하듯 편하게 하면 된다멍.</p><p class="tks">남에게 설명해 보면 내가 어디까지 아는지 드러난다.</p>`,c:['모르겠어','다른 것으로']})}
+function tkTaught(q){const g=TK.teach;if(/다른 ?(것|거)/.test(q)){tkTeach();return null}TK.teach=null;if(/그만/.test(q))return {h:'<p>알겠다멍! 다음에 또 가르쳐 달라멍.</p>'};if(/모르|몰라/.test(q)){TK.last={t:g.t};return {h:`<p>괜찮다멍! 같이 배우면 된다멍.</p><p><b>${esc(g.t)}</b>: ${esc(g.m)}</p>`,b:[{t:'다른 말 가르치기',say:'내가 가르쳐 줄게'},g.p[0]?{t:`p.${g.p[0]} 읽기`,go:'tb/'+g.p[0]}:null],c:['더 알려줘']}}
+  const K=[...new Set(tkWords(g.m+' '+(g.d||'')).map(w=>w.replace(/(하는|되는|하고|해서|하여|시키는|에는|했던|한|된|할|될|함|됨)$/,'')).filter(w=>w.length>1&&!tkN(g.t).includes(w)))].slice(0,9),a=tkN(q),hit=K.filter(w=>a.includes(tkN(w).slice(0,Math.max(2,w.length-1)))),r=hit.length/Math.max(1,K.length),good=r>=.34||hit.length>=3;TK.last={t:g.t};
+  return {h:`<p>${esc(good?'우와, 귀에 쏙 들어온다멍! 고맙다멍':'오, 그렇구나멍! 여기에 조금만 더 보태 보자멍')}</p>${hit.length?`<p>잘 짚은 말: <b>${hit.map(esc).join(', ')}</b></p>`:''}<p>앱의 풀이: ${esc(g.m)}</p>${g.d&&g.d!==g.m?`<p class="tks">시험 말로는: ${esc(g.d)}</p>`:''}<p class="tks">낱말이 겹치는 정도로 견준 것이니, 뜻이 맞는지는 풀이와 나란히 놓고 스스로 확인하자.</p>${tkHeart(3)}`,y:good,b:[{t:'하나 더 가르치기',say:'내가 가르쳐 줄게'},{t:`${g.t} 퀴즈`,say:`${g.t} 퀴즈 내줘`}]}}
+// --- the chat itself --------------------------------------------------------
+function tkDo(a){if(a.say)return tkAsk(a.say);if(a.f)return a.f();if(innerWidth<900)tkClose();if(a.ref)return startQuiz(item(a.ref).label,[a.ref]);goto(a.go);
+  if(a.h){const k=tkN(a.h);let n=0;const t=setInterval(()=>{const e=[...main.querySelectorAll('h2,h3')].find(x=>tkN(tkTxt(x.innerHTML))===k);if(e){clearInterval(t);e.scrollIntoView({block:'start'});scrollBy(0,-70)}else if(++n>20)clearInterval(t)},150)}}
+function tkFace(m,c=''){const e=$('#tk .tkp');if(!e)return;if(e.dataset.m!==m){e.dataset.m=m;e.innerHTML=pup(m)}e.className='tkp '+c}
+function tkSay(r){if(!$('#tk'))return;const h=tail(r.h.replace(/멍(?=<)/g,'멍 ')),d={w:'it',h,b:(r.b||[]).filter(Boolean)};TK.msg.push(d);tkPaint(d);tkChips(r.c);if(r.y){tkFace('joy','yay');setTimeout(()=>tkFace('hi'),1900)}else tkFace('hi','');tkSpeak(r.v?tail(r.v):tkTxt(h.replace(/<p class="tks">.*?<\/p>/g,'')))}
+function tkPaint(d){const L=$('#tk .tkl');if(!L)return;const e=document.createElement('div');e.className='tkm'+(d.w==='me'?' me':'');e.innerHTML=d.w==='me'?esc(d.h):d.h;if(d.b&&d.b.length){const b=document.createElement('div');b.className='tkb';d.b.forEach(x=>{const n=document.createElement('button');n.textContent=x.t;n.onclick=()=>tkDo(x);b.append(n)});e.append(b)}
+  e.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>tkPickOpt(b.dataset.op));L.append(e);if(d.w==='me')L.scrollTop=L.scrollHeight;else L.scrollTo({top:Math.max(0,e.offsetTop-L.offsetTop-54),behavior:rgMQ.matches?'auto':'smooth'})}
+function tkChips(c){const h=tkHere();c=c||[h.p?'이 쪽 설명해줘':h.ref?'힌트 줘':'오늘 뭐 하면 돼?','퀴즈 내줘','내가 가르쳐 줄게','내가 약한 곳은?','진도 얼마나 했어?'];const e=$('#tk .tkc');e.innerHTML=c.map(x=>`<button>${esc(x)}</button>`).join('');e.querySelectorAll('button').forEach(b=>b.onclick=()=>b.textContent==='다음 문제'&&TK.q?tkQuiz(TK.q.R,TK.q.nm):b.textContent==='더 쉬운 말로'&&TK.q?tkAsk('더 쉽게 설명해줘: '+(tkTerms(item(TK.q.ref).q.stem+item(TK.q.ref).q.answer)[0]||{t:''}).t):tkAsk(b.textContent))}
+async function tkAsk(q){q=q.trim().slice(0,400);if(!q||!$('#tk'))return;tkHush();const me={w:'me',h:q};TK.msg.push(me);tkPaint(me);tkFace('hi','think');const L=$('#tk .tkl'),w=document.createElement('div');w.className='tkm tkd';L.append(w);L.scrollTop=L.scrollHeight;const run=++TK.run;
+  let a;try{[a]=await Promise.all([tkAnswer(q),new Promise(r=>setTimeout(r,350))])}catch(e){console.warn('coach',e);a={h:'<p>앗, 생각이 꼬였다멍. 다시 한번 물어봐 달라멍.</p>'}}w.remove();if(run===TK.run&&a)tkSay(a)}
+function tkHush(){clearTimeout(TK.sp);if('speechSynthesis' in window)speechSynthesis.cancel();const e=$('#tk .tkp');e&&e.classList.remove('talk')}
+// out loud with the device's own Korean voice, when switched on
+function tkSpeak(t){if(REC.tkv!==1||!('speechSynthesis' in window))return;tkHush();const P=t.replace(/[↔/·]/g,', ').match(/[^.!?\n]{1,160}[.!?]?/g)||[];let i=0;const e=$('#tk .tkp'),go=()=>{if(i>=P.length||!$('#tk')){e&&e.classList.remove('talk');return}const u=new SpeechSynthesisUtterance(P[i++]);u.lang='ko-KR';const v=ttsVoice();if(v)u.voice=v;u.rate=1.05;u.pitch=1.15;e&&e.classList.add('talk');u.onend=go;u.onerror=()=>e&&e.classList.remove('talk');speechSynthesis.speak(u)};TK.sp=setTimeout(go,90)}
+const TKSR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function tkListen(){if(!TKSR)return toast('이 브라우저는 말로 묻기를 지원하지 않음. 크롬에서 열 것');if(TK.sr){TK.sr.stop();return}tkHush();const r=TK.sr=new TKSR(),b=$('#tkmic'),t=$('#tkq');r.lang='ko-KR';r.interimResults=true;let f='';b.classList.add('on');t.placeholder='듣고 있다…';
+  r.onresult=e=>{f=[...e.results].map(x=>x[0].transcript).join('');t.value=f};r.onerror=e=>{if(e.error==='not-allowed')toast('마이크를 쓸 수 있게 허용해야 함');else if(e.error!=='aborted'&&e.error!=='no-speech')toast('말을 알아듣지 못함. 인터넷 연결을 확인할 것')};
+  r.onend=()=>{TK.sr=null;if(!$('#tk'))return;b.classList.remove('on');t.placeholder='무엇이든 물어보기';if(f.trim()){t.value='';if(REC.tkv===undefined){REC.tkv=1;saveRec();tkVol()}tkAsk(f)}};try{r.start()}catch(e){TK.sr=null;b.classList.remove('on')}}
+function tkVol(){const b=$('#tkvol');if(b){b.textContent=REC.tkv===1?'🔊':'🔇';b.setAttribute('aria-label',REC.tkv===1?'말로 답하기 켜짐':'말로 답하기 꺼짐')}}
+function tkClose(){tkHush();TK.sr&&TK.sr.abort();TK.sr=null;$('#tk')?.remove();document.body.classList.remove('tkon')}
+function tkOpen(){if($('#tk'))return;ttsStop();const e=document.createElement('section');e.id='tk';e.setAttribute('role','dialog');e.setAttribute('aria-label','동반자 코치와 대화');e.innerHTML=`<div class="tkh"><button class="tkp" aria-label="쓰다듬기"></button><div class="tkn"><b>${esc(chName()||'흰둥이')}</b><span>AI 동반자 코치</span><span id="tkfr"></span></div><button class="btn" id="tkvol"></button><button class="btn" id="tkx">닫기</button></div><div class="tkl" aria-live="polite"></div><div class="tkc"></div><div class="tki"><button id="tkmic" aria-label="말로 묻기">🎤</button><textarea id="tkq" rows="1" placeholder="무엇이든 물어보기" aria-label="코치에게 물어보기"></textarea><button class="go" id="tkgo" aria-label="보내기">➤</button></div>`;
+  $('#app').append(e);document.body.classList.add('tkon');tkFace('hi');tkHeart(0);tkVol();const t=$('#tkq'),send=()=>{const v=t.value;t.value='';t.style.height='';tkAsk(v)};
+  $('#tkx').onclick=tkClose;$('#tkgo').onclick=send;$('#tkmic').onclick=tkListen;$('#tkvol').onclick=()=>{REC.tkv=REC.tkv===1?0:1;saveRec();tkVol();REC.tkv===1?tkSpeak(tail('이제 말로도 답하겠다멍')):tkHush()};$('#tk .tkp').onclick=()=>{tkFace('joy','yay');setTimeout(()=>tkFace('hi'),1900)};
+  t.onkeydown=k=>{if(k.key==='Enter'&&!k.shiftKey&&!k.isComposing){k.preventDefault();send()}};t.oninput=()=>{t.style.height='44px';t.style.height=Math.min(110,t.scrollHeight)+'px'};
+  TK.msg.slice(-30).forEach(tkPaint);const ask=MT.ask;MT.ask=0;tkIndex().catch(x=>console.warn('coach',x));
+  if(ask){const h=tkHere(),R=(h.p?tbPageRefs(h.p):[]).filter(tkCan);TK.at=today()+location.hash;return tkQuiz(R.length?R:tbChRefs(h.ch),R.length?`p.${h.p}`:`${h.ch.n}장`)}
+  if(TK.at!==today()+location.hash||!TK.msg.length){const h=tkHere(),n=planNow();TK.at=today()+location.hash;tkSay({h:`<p>${esc(h.p?`${h.p}쪽을 읽는 중이구나멍! 어려운 곳이 있으면 바로 물어봐 달라멍.`:h.ref?'문제를 푸는 중이구나멍! 막히면 힌트를 주겠다멍.':TK.msg.length?'또 왔다멍! 무엇을 도와줄까멍?':`${NICK()} 님, 반갑다멍! ${n.f>=1&&n.all?'오늘 몫을 벌써 끝냈다니 놀랍다멍!':n.rest?'오늘은 쉬어 가는 날이니 가볍게 하자멍.':`오늘은 ${Math.round(100*n.f)}%까지 했다멍. 남은 것도 같이 하자멍!`}`)}</p>`})}else tkChips()}
 let PT=0;
 function pupSay(){const h=new Date().getHours(),n=D.textbook?planNow():{f:0,all:0,did:0},st=streak(),w=Object.keys(REC.r).filter(r=>REC.r[r].l===0).length;
   const hi=h<5?'늦은 밤까지 대단함! 이제 눈도 좀 붙이자멍':h<11?'좋은 아침! 오늘도 같이 공부하자멍':h<17?'좋은 오후! 한 문제만 같이 풀자멍':h<22?'좋은 저녁! 오늘 배운 것을 함께 돌아보자멍':'오늘도 수고했음! 가볍게 한 판만 하자멍';
   const L=[hi];if(n.f>=1&&n.all)L.unshift('오늘 학습량 끝! 꼬리가 저절로 흔들린다멍');else if(n.rest)L.unshift('오늘은 쉬어 가는 날! 복습 조금이면 충분하다멍');else if(n.f)L.push(`${Math.round(100*n.f)}% 했음! 남은 건 ${Math.round(n.all-n.did)}분이면 된다멍`);if(st>1)L.push(`${st}일째 이어서 공부 중! 아주 멋지다멍`);if(w)L.push(`틀린 문제 ${w}개가 기다린다멍. 같이 혼내 주자멍`);
   L.push('틀려도 괜찮다멍. 틀린 만큼 똑똑해진다멍','조금씩 매일이 한꺼번에 많이보다 세다멍. 분산 연습의 힘이다멍','잘한 행동은 바로 강화! 한 문제 풀 때마다 토큰 하나씩이다멍','머리를 쓰다듬어 주면 공부 행동이 늘어난다멍. 정적강화다멍');
   return [tail(L[PT%L.length]),n.f>=1&&n.all?'joy':h<5?'zzz':PT%2?'joy':'hi']}
-const homePup=()=>{const [t,m]=pupSay();return `<button class="pupc" id="pupc" aria-label="캐릭터 쓰다듬기">${pup(m,'wag')}<span class="bub"><b>${esc(WHO())}</b>${esc(t)}</span></button>`};
+const homePup=()=>{const [t,m]=pupSay();return `<button class="pupc" id="pupc" aria-label="캐릭터 쓰다듬기">${pup(m,'wag')}<span class="bub"><b>${esc(WHO())}</b>${esc(t)}</span></button><button class="btn" id="tkhome" style="width:100%;margin:-4px 0 12px">💬 ${esc(tkJ(chName()||'흰둥이','과','와'))} 이야기하며 공부하기</button>`};
 
 /* ================= game: a token economy over everything studied here (this device only) ================= */
 const G=()=>{const g=REC.g=REC.g||{};g.x=g.x||0;g.pg=g.pg||{};g.hi=g.hi||{};g.boss=g.boss||{};g.bd=g.bd||{};g.best=g.best||0;
@@ -3076,7 +3230,7 @@ VIEWS.tb=p=>{p=+p;tpSet();const T=TBK();const pg=T&&T.pages[p];if(!pg)return got
      ${allRefs.length>1?`<button class="btn pri" style="width:100%;margin-top:10px" data-refs="${allRefs.join(',')}" data-nm="교과서 p.${p} 문항">이 쪽 문항 모두 풀기 (${allRefs.length})</button>`:''}</div>`
    :`<div class="small muted" style="margin:12px 4px">이 쪽에서는 출제된 문항이 없습니다.</div>`}
    <div class="btns" style="margin-top:4px"><button class="btn" data-ch="${c.n}">${c.n}장 목차</button>${(T.veasy||{})[c.n]?`<button class="btn" data-vz="${c.n}">${c.n}장 자세한 해설</button>`:''}${(T.easy||{})[c.n]?`<button class="btn" data-ez="${c.n}">${c.n}장 쉬운 해설</button>`:''}${notes.map(x=>`<button class="btn" data-nt="${x.id}">요약 노트</button>`).join('')}${ytBtn(c.n)}</div>`;
-  relFill('relp',relTopics(c.n).filter(x=>x.ps.has(p)),PR?['tb','easy','veasy']:['tb'],PR);bodyWire(p,c);
+  relFill('relp',relTopics(c.n).filter(x=>x.ps.has(p)),PR?['tb','easy','veasy']:['tb'],PR);bodyWire(p,c);citeWire(p,c);
   rdBadge(p);rdb.onclick=()=>{if(REC.pr[p]){if(!confirm(`p.${p}을(를) 안 읽은 쪽으로 되돌릴까요?`))return;delete REC.pr[p];RDS[p]=-1e9;saveRec();rdBadge(p);rdb.innerHTML='📖 안 읽음 <small>누르면 읽음으로 표시</small>'}else pageRead(p)};
   $('#tpb').onclick=tpSheet;pp.onclick=()=>tbStep(-1);np.onclick=()=>tbStep(1);
 
@@ -3084,6 +3238,7 @@ VIEWS.tb=p=>{p=+p;tpSet();const T=TBK();const pg=T&&T.pages[p];if(!pg)return got
   hi.onclick=()=>{REC.tbHi=show?0:1;saveRec();route()};
   $('#gl')?.addEventListener('click',()=>{REC.glsOff=REC.glsOff===1?0:1;saveRec();route()});
   if(glsSide){const im=main.querySelector('.tbpage img');const go=()=>glsLayout(GL,GP,DD,EX,TY);window.__reLay=()=>im.isConnected&&go();
+    if(document.fonts&&document.fonts.load)document.fonts.load('12px "Gowun Dodum"',EX.map(e=>JSON.stringify(e)).join('').slice(0,3000)).then(f=>{if(f.length)setTimeout(()=>window.__reLay&&window.__reLay(),60)}).catch(()=>{});
     if(im.complete&&im.naturalWidth)requestAnimationFrame(go);else im.addEventListener('load',go,{once:true});
     clearTimeout(window.__glsT);window.__glsT=setTimeout(go,600);document.fonts&&document.fonts.ready.then(()=>$('#tbs')&&go());
     }
@@ -3464,6 +3619,26 @@ const BODY={};
 async function bodyLoad(ch){const id=((TBK()||{}).body||{})[ch];if(!id)return null;if(!BODY[ch]){const job=(async()=>{if(PLAIN)return (await fetch('/plain/fig/'+id)).json();
     const e=new Uint8Array(await (await fetch('fig/'+id+'.bin?v='+VTAG)).arrayBuffer());return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:e.subarray(0,12)},KEY,e.subarray(12))))})();BODY[ch]=job;job.catch(()=>delete BODY[ch])}
   return BODY[ch]}
+// 참고문헌 표기: {p:{page:[[work,[boxes],quoted page]]},w:{work:{k,t,a,y,j,s,d,b}}} per chapter
+const CITE={};
+async function citeLoad(ch){const id=((TBK()||{}).cite||{})[ch];if(!id)return null;if(!CITE[ch]){const job=(async()=>{if(PLAIN)return (await fetch('/plain/fig/'+id)).json();
+    const e=new Uint8Array(await (await fetch('fig/'+id+'.bin?v='+VTAG)).arrayBuffer());return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:e.subarray(0,12)},KEY,e.subarray(12))))})();CITE[ch]=job;job.catch(()=>delete CITE[ch])}return CITE[ch]}
+function citeClose(){clearTimeout(citeClose.t);$('#ctp')?.remove();document.querySelectorAll('.ctb.on').forEach(x=>x.classList.remove('on'))}
+function citeShow(b,x,pg,pin){if($('#ctp')?.dataset.k===b.dataset.k){if(pin)$('#ctp').dataset.pin=1;clearTimeout(citeClose.t);return}
+  citeClose();const el=document.createElement('div');el.id='ctp';el.dataset.k=b.dataset.k;if(pin)el.dataset.pin=1;el.setAttribute('role','dialog');
+  el.innerHTML=`<div class="cw">${esc(x.a)} (${esc(x.y)})${pg?` · 인용한 곳 ${/[-–~]/.test(pg)?'pp':'p'}.${esc(pg)}`:''}</div><b class="ct">${esc(x.k||x.t)}</b>${x.k?`<div class="ce">${esc(x.t)}</div>`:''}<div class="ce">${esc(x.j||'')}</div><ul>${x.s.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>${x.b?'':'<div class="cn">초록이 공개되지 않아 제목과 교과서 내용을 바탕으로 풀이함</div>'}${x.d?`<a href="https://doi.org/${encodeURI(x.d)}" target="_blank" rel="noopener noreferrer">원문 보러 가기 ↗</a>`:''}`;
+  document.body.append(el);document.querySelectorAll(`.ctb[data-k="${b.dataset.k}"]`).forEach(v=>v.classList.add('on'));
+  const q=b.getBoundingClientRect(),w=el.offsetWidth,h=el.offsetHeight,nav=document.querySelector('nav.tabs')?.offsetHeight||0,bot=innerHeight-nav-8;let y=q.bottom+8;if(y+h>bot)y=q.top-h-8;if(y<8)y=Math.max(8,bot-h);
+  el.style.left=Math.max(10,Math.min(innerWidth-w-10,q.left+q.width/2-w/2))+'px';el.style.top=y+'px';
+  el.onmouseenter=()=>clearTimeout(citeClose.t);el.onmouseleave=()=>citeLater()}
+function citeLater(){clearTimeout(citeClose.t);citeClose.t=setTimeout(()=>{if(!$('#ctp')?.dataset.pin)citeClose()},260)}
+addEventListener('scroll',()=>$('#ctp')&&citeClose(),{passive:true});addEventListener('hashchange',citeClose);addEventListener('keydown',e=>e.key==='Escape'&&citeClose());
+document.addEventListener('click',e=>{if($('#ctp')&&!e.target.closest('#ctp,.ctb'))citeClose()},true);
+async function citeWire(p,c){const root=main.querySelector('.tbpage');if(!root)return;let Z;try{Z=await citeLoad(c.n)}catch(e){console.warn('cite',e)}
+  if(!Z||!Z.p[p]||!root.isConnected)return;
+  Z.p[p].forEach(([w,B,pg],k)=>{const x=Z.w[w];if(x)B.forEach(b=>{const el=document.createElement('button');el.className='ctb';el.dataset.k=k;el.setAttribute('aria-label',`참고문헌 ${x.a} ${x.y}`);el.style.cssText=`left:${b[0]*100}%;top:${b[1]*100}%;width:${(b[2]-b[0])*100}%;height:${(b[3]-b[1])*100}%`;
+    el.onpointerenter=e=>{if(e.pointerType==='mouse'){clearTimeout(citeWire.t);citeWire.t=setTimeout(()=>citeShow(el,x,pg),140)}};el.onpointerleave=e=>{if(e.pointerType==='mouse'){clearTimeout(citeWire.t);citeLater()}};
+    el.onclick=e=>{e.stopPropagation();citeShow(el,x,pg,1)};root.append(el)})})}
 async function bodyWire(p,c){const auto=window.__bodyAuto===p;window.__bodyAuto=0;const bar=$('#tbrb'),root=main.querySelector('.tbpage');if(!bar||!root)return;let B;try{B=await bodyLoad(c.n)}catch(e){console.warn('body',e)}
   const L=B&&B[p];if(!root.isConnected)return;const more=()=>{if(!TBK().pages[p+1])return;window.__bodyAuto=p+1;tbStep(1,true)};
   if(!L||!L.length){if(auto)more();return}                                   // a page with only a figure: read on
