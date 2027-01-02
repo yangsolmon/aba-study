@@ -62,6 +62,7 @@ nav.tabs button.on svg{stroke-width:2.2}
 .hpr{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0;font-size:.8rem;color:var(--muted)}.hpr b{color:var(--ink)}
 .hbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.hb{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:12px;padding:10px 4px;font:inherit;font-size:.78rem;font-weight:600;line-height:1.35;text-align:center;cursor:pointer;word-break:keep-all}.hb span{display:block;font-size:1.25rem;margin-bottom:3px}
 #hask ul{margin:6px 0 8px;padding-left:20px}
+.wpc .it{align-items:center;gap:14px}.wpn{flex:0 0 clamp(138px,40%,232px);position:relative;border-radius:12px;overflow:hidden;cursor:zoom-in}.wpn svg,.wpz svg{display:block;width:100%;height:auto;font-family:Pretendard,"Malgun Gothic",sans-serif}.wpn svg{border-radius:12px}.wpz svg{border-radius:14px;margin:10px 0 12px}
 .hgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.hgr button{border:1px solid var(--line);border-radius:12px;padding:8px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;min-height:66px}.hgr b{display:block;color:var(--brand)}.hgr span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.74rem;line-height:1.35;color:var(--sub);word-break:keep-all}
 .pup{width:1em;height:1em;font-size:inherit;overflow:visible;vertical-align:middle}.pup.big{font-size:6.5rem}.pup.vp{font-size:3.2rem;flex:none;margin-left:auto}
 .pupc{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;padding:0 2px 14px}.pupc .pup{font-size:5.4rem;flex:none}.bub{position:relative;flex:1;background:var(--soft);color:var(--ink);border:2px solid var(--line);border-radius:20px;padding:12px 16px;line-height:1.5;font-size:.95rem;word-break:keep-all}.bub b{display:block;color:var(--brand);font-size:.86rem}.bub:before{content:'';position:absolute;left:-9px;top:50%;width:14px;height:14px;margin-top:-8px;background:inherit;border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg);border-radius:0 0 0 4px}
@@ -389,6 +390,12 @@ main>.ttsbar{position:static}.ttson main>.ttsbar{position:sticky;flex-wrap:wrap;
 .fn.ph{background:#fbfaf6;border:0;border-radius:10px;columns:1;font-size:.86rem;line-height:1.55;padding:12px 14px;margin-top:12px}
 .tym{position:absolute;pointer-events:none;z-index:2;border-bottom:1px dotted rgba(70,76,90,.5)}.tyn{--ty:#5f7a6c;color:#8b8880;font-size:max(10px,calc(var(--exfs,.95rem)*.8));line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}.tyn u{text-decoration:none}.tyn b{font-weight:400;color:var(--ty)}.glm>.tyn{padding:0 .3em}.tyn b::before{content:'→\00a0';font-weight:400;font-size:.72em;vertical-align:.12em}.tyl{margin-top:8px;font-size:.8rem;color:var(--muted)}.tyl summary{cursor:pointer;padding:6px 0}.tyl .tyn{--ty:inherit;font-size:.8rem;color:var(--muted);padding:2px 0}
 /* looks of the areas added around the textbook page (side columns, top row, word notes); no attribute = the original look */
+html[data-ap=book]{--bg:#fff;--panel:#fff;--panel2:#fafafa;--ink:#111;--sub:#333;--muted:#636363;--line:#cfcfcf;--soft:#f1f1f1;--accbg:#eef3fb;--shadow:none}
+html[data-ap=gray]{--bg:#e3e4e6;--panel:#f6f6f7;--panel2:#edeef0;--ink:#25272b;--sub:#43464c;--muted:#5d6168;--line:#c6c8cc;--soft:#dadce0;--accbg:#dde5f2}
+html[data-ap=dark]{--bg:#1a1d23;--panel:#262b34;--panel2:#2d333e;--ink:#eceff4;--sub:#c8cfda;--muted:#a3acba;--line:#3b424e;--soft:#323945;--accbg:#2b3a55}
+html[data-ap=warm]{--bg:#f1e5cf;--panel:#fdf7ea;--panel2:#f8efdd;--ink:#3a2c17;--sub:#5a4930;--muted:#705d44;--line:#d8c6a4;--soft:#eadcc0;--accbg:#e6e5df}
+html[data-ap=sky]{--bg:#dcebf7;--panel:#f7fbfe;--panel2:#edf5fb;--ink:#17293a;--sub:#33495d;--muted:#516678;--line:#bcd0e0;--soft:#d3e4f2;--accbg:#dce9fa}
+.apv{display:grid;gap:5px;padding:8px;border:1px solid var(--vl);border-radius:8px;background:var(--vb);margin-bottom:7px}.apv i{display:block;height:20px;border:1px solid var(--vl);border-radius:5px;background:linear-gradient(var(--vt) 0 0) 6px 50%/55% 3px no-repeat,var(--vc)}.apv i:first-child{height:12px}
 html[data-tp]{--tp-f:inherit;--tp-h:color-mix(in srgb,var(--c) 62%,var(--tp-t));--tp-q:color-mix(in srgb,var(--c) 20%,var(--tp-c));--tp-r:#c40000}
 html[data-tp=book]{--tp-b:#fff;--tp-c:#fff;--tp-l:#cfcfcf;--tp-t:#111;--tp-s:#333;--tp-f:"Noto Serif KR","Nanum Myeongjo",AppleMyungjo,Batang,serif}
 html[data-tp=gray]{--tp-b:#e3e4e6;--tp-c:#f1f1f3;--tp-l:#c6c8cc;--tp-t:#25272b;--tp-s:#4a4d53}
@@ -570,7 +577,7 @@ function mark(ref,ok){const r=REC.r[ref]||{a:0,c:0},was=REC.r[ref]?{l:r.l}:null,
 const toggleBM=ref=>{if(REC.bm[ref])delete REC.bm[ref];else REC.bm[ref]=Date.now();saveRec();toast(REC.bm[ref]?'북마크에 추가했습니다':'북마크에서 뺐습니다')};
 /* text size: 3 steps, kept on this device */
 const FS=[15,16.5,18.5];
-function applyFs(){document.documentElement.style.setProperty('--fs',FS[REC.fs??1]+'px')}applyFs();
+function applyFs(){document.documentElement.style.setProperty('--fs',FS[REC.fs??1]+'px');if(window.__ap)apSet()}applyFs();
 
 /* ================= helpers ================= */
 const $=s=>document.querySelector(s);
@@ -707,7 +714,13 @@ function homeAsk(){const X=TBK().expl||{},L=[];for(const p of Object.keys(X))(X[
   return `<div class="card hm" id="hask"><div class="small muted">${c.n}장 ${esc(c.title)} · p.${p}</div><h3 style="margin:4px 0 10px">${esc(e[3])}</h3>
    <div id="hans" hidden><b>${esc(e[0])}</b><ul>${String(e[1]).split('\n').filter(x=>x.trim()).map(x=>`<li>${esc(x.trim())}</li>`).join('')}</ul>${e[2]?`<p class="small muted" style="margin:0 0 10px">${/^예/.test(e[2])?'':'예) '}${esc(e[2])}</p>`:''}</div>
    <div class="btns"><button class="btn pri" id="hshow">답 보기</button><button class="btn" data-go="tb/${p}">교과서 p.${p}</button><button class="btn" id="hnext">다른 질문</button></div></div>`}
-function homeWords(){const T=TBK(),L=[];for(const p of Object.keys(T.glossCore||{}))for(const i of T.glossCore[p]){const g=(T.gloss[p]||[])[i];if(g)L.push([p,g])}if(!L.length)return '';
+// today's three words: a fixed order over all drawn words, so none comes back before the others had their day
+function homeWords(){const T=TBK(),W=T.wpic;if(!W||!W.length)return homeWords0();let st=83;const gc=(a,b)=>b?gc(b,a%b):a;while(gc(st,W.length)>1)st++;const n=Math.round(dt(today())/DAY)*3;
+  return `<div class="sec-t">오늘의 용어</div><div class="list wpc">${[0,1,2].map(k=>{const j=(n+k)*st%W.length,[t,d,p,g]=W[j];return `<button class="it" data-go="tb/${p}"><span class="wpn" data-wpz="${j}" title="그림 크게 보기">${g.replace('<svg ',`<svg aria-label="${esc(t)} 그림" `)}</span><span class="x"><b>${esc(t)}</b><div class="s">${esc(d)} · p.${p}</div></span></button>`}).join('')}</div>`}
+function wpZoom(j){$('#sheet')?.remove();const [t,d,p,g]=TBK().wpic[j],s=document.createElement('div');s.id='sheet';
+  s.innerHTML=`<div class="sh wpz"><div class="row" style="justify-content:space-between"><b style="font-size:1.1rem">${esc(t)}</b><button class="btn" id="shx">닫기</button></div>${g}<p style="margin:0 0 12px">${esc(d)}</p><button class="btn pri" id="wpg" style="width:100%">교과서 p.${p} 열기</button></div>`;
+  document.body.append(s);s.onclick=e=>{if(e.target===s)s.remove()};s.querySelector('#shx').onclick=()=>s.remove();s.querySelector('#wpg').onclick=()=>{s.remove();goto('tb/'+p)}}
+function homeWords0(){const T=TBK(),L=[];for(const p of Object.keys(T.glossCore||{}))for(const i of T.glossCore[p]){const g=(T.gloss[p]||[])[i];if(g)L.push([p,g])}if(!L.length)return '';
   const seen=new Set(),o=[];for(let k=0;o.length<3&&k<40;k++){const x=L[(daySeed()+k*104729)%L.length];if(!seen.has(x[1][0])){seen.add(x[1][0]);o.push(x)}}
   return `<div class="sec-t">오늘의 용어</div><div class="list">${o.map(([p,g])=>row('Aa',esc(g[0]),esc(g[1])+` · p.${p}`,`data-go="tb/${p}"`)).join('')}</div>`}
 function homeWeak(){const A=D.topics.map(t=>({t,a:acc([...topicRefs(t.id,'B'),...topicRefs(t.id,'M')])})),w=A.filter(x=>x.a.done>=5&&x.a.pct<80).sort((x,y)=>x.a.pct-y.a.pct).slice(0,3);
@@ -723,6 +736,7 @@ VIEWS.home=()=>{setTitle(D.textbook&&D.textbook.who?`🐾 ${WHO()}의 ABA 학습
   <div class="stats"><div class="stat"><b>${td}</b><span>오늘 푼 문항</span></div>
    <div class="stat"><b>${a.done}</b><span>전체 ${a.n} 중</span></div>
    <div class="stat"><b>${a.done?a.pct+'%':'-'}</b><span>정답률</span></div></div>
+  <button class="btn" id="apb" style="width:100%;margin:0 0 14px">🎨 배경 디자인 · <b>${apL(APN())}</b></button>
   ${homeToday()}${ME?`<div class="card hm onw" ${ON?'':'hidden'}>${onRow()}</div>`:''}${homeRace()}<div id="hnews"></div>
   ${homeGame()}
   <label class="search">${svg('search')}<input id="sq" placeholder="문제·해설·요약 검색 (예: 부적강화)" enterkeyhint="search"></label>
@@ -747,6 +761,7 @@ VIEWS.home=()=>{setTitle(D.textbook&&D.textbook.who?`🐾 ${WHO()}의 ABA 학습
 `;
   // three fresh ones every time: not answered before and not handed out lately; older ones only when those run out
   q3.onclick=()=>{const S=new Set(REC.q3||[]),A=shuffle(all),L=[...new Set([...A.filter(r=>!REC.r[r]&&!S.has(r)),...A.filter(r=>!S.has(r)),...A])].slice(0,3);REC.q3=[...L,...(REC.q3||[]).filter(r=>!L.includes(r))].slice(0,150);saveRec();startQuiz('딱 3문제',L)};
+  $('#apb').onclick=apSheet;main.querySelectorAll('[data-wpz]').forEach(b=>b.onclick=e=>{e.stopPropagation();wpZoom(+b.dataset.wpz)});
   if(ME)rankLoad().then(()=>{if(RKC&&$('#hrk'))hrk.innerHTML=rkLine()});
   sq.onkeydown=e=>{if(e.key==='Enter'&&sq.value.trim())goto('search/'+encodeURIComponent(sq.value.trim()))};
   $('#resume')?.addEventListener('click',()=>{SESSION={...last,answers:last.answers||{}};goto('quiz')});
@@ -1028,7 +1043,7 @@ VIEWS.stats=()=>{setTitle('학습 기록','stats');
   $('#rw')?.addEventListener('click',()=>startQuiz('틀린 문항',shuffle(wrong)));
   main.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>{REC.fs=+b.dataset.fs;saveRec();applyFs();route()});
   lk.onclick=()=>lockNow(false);fg.onclick=()=>{idbDel();toast('다음부터 비밀번호를 입력합니다')};
-  rs.onclick=()=>{if(confirm('풀이 기록·북마크·O/X 기록·게임 토큰을 모두 지웁니다. 되돌릴 수 없습니다.')){REC={r:{},bm:{},ox:{},day:{},tbr:{},pr:{},gd:{},mk:[],dl:{},dn:{},fs:REC.fs,exd:REC.exd,pl:{...PL(),s:today()},ml:REC.ml,mb:REC.mb,gOff:REC.gOff,ch:REC.ch,nm:REC.nm};saveRec();route()}};
+  rs.onclick=()=>{if(confirm('풀이 기록·북마크·O/X 기록·게임 토큰을 모두 지웁니다. 되돌릴 수 없습니다.')){REC={r:{},bm:{},ox:{},day:{},tbr:{},pr:{},gd:{},mk:[],dl:{},dn:{},fs:REC.fs,exd:REC.exd,pl:{...PL(),s:today()},ml:REC.ml,mb:REC.mb,apd:REC.apd,tbp:REC.tbp,gOff:REC.gOff,ch:REC.ch,nm:REC.nm};saveRec();route()}};
   wireRefs(main)};
 
 /* ================= members: an account of one's own, a character, and a record kept apart from everyone else's ================= */
@@ -2881,6 +2896,16 @@ let TBZ=1;
 // looks of the areas added around the textbook page
 const TPS=[['','지금 그대로','#fbfaf6','#fffbe3','#ddd8c8','#8b7000'],['book','본문과 같게','#fff','#fff','#cfcfcf','#111'],['gray','그레이','#e3e4e6','#f1f1f3','#c6c8cc','#4a4d53'],['dark','다크','#1a1d23','#262b34','#3b424e','#bcc4d0'],['sys','시스템 배경','var(--bg)','var(--panel)','var(--line)','var(--sub)'],['warm','따뜻한 종이','#f1e5cf','#faf2e2','#d8c6a4','#5f4e35'],['sky','연한 하늘','#e2edf6','#f3f8fc','#bcd0e0','#3d5368']];
 function tpSet(){const r=document.documentElement,k=REC.tbp;TPS.some(x=>x[0]&&x[0]===k)?r.dataset.tp=k:delete r.dataset.tp}
+// the same designs for the whole app. Colours come from html[data-ap]; the rules made for a dark screen are switched with them, whatever the phone is set to
+let apM=null;const APN=()=>(TPS.find(x=>x[0]===(REC.apd||''))||TPS[0]),apL=x=>x[0]?x[1].replace('본문과 같게','흰 종이'):'기본';
+function apSet(){const r=document.documentElement,k=APN()[0];k?r.dataset.ap=k:delete r.dataset.ap;r.style.colorScheme=k?(k==='dark'?'dark':'light'):'';
+  if(!apM){if(!k)return;apM=[];const go=R=>{for(const x of R){if(x.media&&/prefers-color-scheme:\s*dark/.test(x.media.mediaText))apM.push([x,x.media.mediaText]);else if(x.cssRules&&x.cssRules.length)go(x.cssRules)}};for(const t of document.styleSheets){try{go(t.cssRules)}catch(e){}}}
+  for(const [x,m] of apM)x.media.mediaText=!k?m:k==='dark'?'all':'not all'}
+function apSheet(){$('#sheet')?.remove();const s=document.createElement('div');s.id='sheet';const L=TPS.filter(x=>x[0]!=='sys'),on=APN()[0];
+  s.innerHTML=`<div class="sh"><div class="row" style="justify-content:space-between"><b>배경 디자인</b><button class="btn" id="shx">닫기</button></div><div class="small muted">앱 전체와 교과서 둘레에 함께 적용됨. 기본은 휴대폰의 밝은·어두운 화면 설정을 따름</div><div class="tpg">${L.map(x=>{const [k,,b,c,l,t]=x[0]?x:['','','#f2f4f8','#fff','#e1e6ed','#3e4b5b'];return `<button data-apk="${k}" class="${on===k?'on':''}" aria-pressed="${on===k}"><span class="apv" style="--vb:${b};--vc:${c};--vl:${l};--vt:${t}"><i></i><i></i><i></i></span>${apL(x)}</button>`}).join('')}</div></div>`;
+  document.body.append(s);s.onclick=e=>{if(e.target===s)s.remove()};s.querySelector('#shx').onclick=()=>s.remove();
+  s.querySelectorAll('[data-apk]').forEach(b=>b.onclick=()=>{REC.apd=REC.tbp=b.dataset.apk;saveRec();apSet();tpSet();if($('#apb'))$('#apb').lastChild.textContent=apL(APN());s.querySelectorAll('[data-apk]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)})})}
+window.__ap=1;apSet();
 function tpSheet(){$('#sheet')?.remove();const s=document.createElement('div');s.id='sheet';
   s.innerHTML=`<div class="sh"><div class="row" style="justify-content:space-between"><b>본문 둘레 디자인</b><button class="btn" id="shx">닫기</button></div><div class="small muted">양옆 설명 칸, 위쪽 단추 칸, 아래 용어 칸에 적용됨. 본문은 바뀌지 않음</div><div class="tpg">${TPS.map(([k,n,b,c,l,t])=>`<button data-tpk="${k}" class="${(REC.tbp||'')===k?'on':''}" aria-pressed="${(REC.tbp||'')===k}"><span class="tpv" style="--vb:${b};--vc:${c};--vl:${l};--vt:${t}"><i></i><i></i><i></i><i></i><i></i></span>${n}</button>`).join('')}</div></div>`;
   s.onclick=e=>{if(e.target===s)s.remove()};document.body.appendChild(s);s.querySelector('#shx').onclick=()=>s.remove();
