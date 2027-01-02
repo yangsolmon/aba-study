@@ -490,7 +490,7 @@ html[data-tp] .reltop :is(.small,small,.muted,#tbrb,#tbrb>div>b,#tbrb>div>span){
 .exn.m{--c:#4a9be0;--bg:#eff7ff}.exn.bm{--c:#e2555a;--bg:#fff1f0}
 .glm .exn{border-top:5px solid color-mix(in srgb,var(--c) 34%,var(--bg));border-radius:1px 1px 9px 1px;box-shadow:0 1px 1px rgba(60,50,10,.14),1px 4px 7px -2px rgba(60,50,10,.3)}.glm .exn::after{content:"";position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:2px 0 9px 0;background:color-mix(in srgb,var(--c) 30%,var(--bg));box-shadow:-1px -1px 1px rgba(60,50,10,.12);pointer-events:none}
 .exn b{display:block;font-size:1.1em;line-height:1.3;color:color-mix(in srgb,var(--c) 62%,#000);margin-bottom:.15em}
-.exn span{display:block;padding-left:.8em;text-indent:-.8em;margin-top:.12em}.exn span::before{content:"";display:inline-block;width:.32em;height:.32em;border-radius:50%;background:var(--c);margin-right:.48em;vertical-align:.2em}
+.exn>span{display:block;padding-left:.8em;text-indent:-.8em;margin-top:.12em}.exn>span::before{content:"";display:inline-block;width:.32em;height:.32em;border-radius:50%;background:var(--c);margin-right:.48em;vertical-align:.2em}
 .exn i{display:block;font-style:normal;color:#555;margin-top:.25em}.exn i::before{content:"예) ";font-weight:700;color:color-mix(in srgb,var(--c) 70%,#000)}
 .exn em{display:block;font-style:normal;font-weight:700;line-height:1.38;color:#1d2b3a;background:color-mix(in srgb,var(--c) 20%,#fff);border-radius:.5em;padding:.4em .5em .4em 1.75em;margin-bottom:.45em;position:relative}.exn em::before{content:"Q";position:absolute;left:.4em;top:.48em;width:1.15em;height:1.15em;border-radius:50%;background:color-mix(in srgb,var(--c) 72%,#000);color:#fff;font-size:.88em;line-height:1.15em;text-align:center}
 .exl{display:grid;gap:8px;margin-top:12px}.exl .exn{border-radius:8px;font-size:.95rem;line-height:1.6;border-left:4px solid var(--c)}
@@ -532,7 +532,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 @keyframes mtcm{0%{transform:translateX(150%)}20%{transform:translate(105%,-14%)}40%{transform:translate(68%,0)}60%{transform:translate(32%,-12%)}80%{transform:translate(8%,0)}90%{transform:translate(0,-6%)}100%{transform:none}}@keyframes mtcl{0%{transform:translateX(-150%)}20%{transform:translate(-105%,-14%)}40%{transform:translate(-68%,0)}60%{transform:translate(-32%,-12%)}80%{transform:translate(-8%,0)}90%{transform:translate(0,-6%)}100%{transform:none}}
 #mate.top{--z:38px;bottom:auto;top:calc(env(safe-area-inset-top) + 7px);right:10px;left:auto;flex-direction:row}#mate.top .mtb{display:none}#mate.top.go .mtc{width:var(--z);height:var(--z)}body.mttop header{padding-right:58px}body.gate #mate,#app.hidden #mate{display:none}
 @media(min-width:900px){#mate{--z:calc(var(--mz,58px)*1.31);right:18px}#mate.lf{left:18px}#mate.top{--z:40px}}@media (prefers-reduced-motion:reduce){#mate *{animation:none!important;transition:none!important}}@media print{#mate{display:none}}
-.ent::after{content:' (' attr(data-e) ')'}.enp::after{content:', ' attr(data-e)}sup.ent::after,sup.enp::after{vertical-align:baseline;position:relative;top:.35em;font-size:1.05em!important}.ent::after,.enp::after{font-size:.84em;font-weight:400;color:var(--sub);overflow-wrap:anywhere}
+:is(.exn,.fn) :is(.ent,.enp)::after{color:inherit;opacity:.78}.chen{display:block;font-size:.72rem;font-weight:400;line-height:1.3;color:var(--sub);overflow-wrap:anywhere}.hgr .chen,.gmap .chen{font-size:.62rem;margin-top:3px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fn .fe{font-style:normal;color:#5b6472;font-size:.95em}html[data-tp] .fn .fe{color:inherit;opacity:.85}.enl{margin:8px 0 0;font-size:.8rem;line-height:1.6;color:var(--sub)}.enl b{margin-right:6px}.enl span{display:inline-block;margin-right:10px}.enl i{font-style:normal;opacity:.9}.enl i::before{content:'('}.enl i::after{content:')'}.ent::after{content:' (' attr(data-e) ')'}.enp::after{content:', ' attr(data-e)}sup.ent::after,sup.enp::after{vertical-align:baseline;position:relative;top:.35em;font-size:1.05em!important}.ent::after,.enp::after{font-size:.84em;font-weight:400;color:var(--sub);overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -2005,7 +2005,7 @@ function tkDo(a){if(a.say)return tkAsk(a.say);if(a.f)return a.f();if(innerWidth<
   if(a.h){const k=tkN(a.h);let n=0;const t=setInterval(()=>{const e=[...main.querySelectorAll('h2,h3')].find(x=>tkN(tkTxt(x.innerHTML))===k);if(e){clearInterval(t);e.scrollIntoView({block:'start'});scrollBy(0,-70)}else if(++n>20)clearInterval(t)},150)}}
 function tkFace(m,c=''){const e=$('#tk .tkp');if(!e)return;if(e.dataset.m!==m){e.dataset.m=m;e.innerHTML=pup(m)}e.className='tkp '+c}
 function tkSay(r){if(!$('#tk'))return;const h=tail((r.qz||r.raw?r.h:tkTone(r.h)).replace(/멍(?=<)/g,'멍 ')),d={w:'it',h,b:(r.b||[]).filter(Boolean)};TK.msg.push(d);tkPaint(d);tkChips(r.c);if(r.y){tkFace('joy','yay');setTimeout(()=>tkFace('hi'),1900)}else tkFace('hi','');tkSpeak(r.v?tail(r.v):tkTxt(h.replace(/<p class="tks">.*?<\/p>/g,'')))}
-function tkPaint(d){const L=$('#tk .tkl');if(!L)return;const e=document.createElement('div');e.className='tkm'+(d.w==='me'?' me':'');e.innerHTML=d.w==='me'?esc(d.h):d.h;if(d.b&&d.b.length){const b=document.createElement('div');b.className='tkb';d.b.forEach(x=>{const n=document.createElement('button');n.textContent=x.t;n.onclick=()=>tkDo(x);b.append(n)});e.append(b)}
+function tkPaint(d){const L=$('#tk .tkl');if(!L)return;const e=document.createElement('div');e.className='tkm'+(d.w==='me'?' me':'');e.innerHTML=d.w==='me'?esc(d.h):d.h;if(d.w!=='me'&&!e.querySelector('.tko'))enMark([e]);if(d.b&&d.b.length){const b=document.createElement('div');b.className='tkb';d.b.forEach(x=>{const n=document.createElement('button');n.textContent=x.t;n.onclick=()=>tkDo(x);b.append(n)});e.append(b)}
   e.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>tkPickOpt(b.dataset.op));e.querySelectorAll('[data-mb]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tk [data-mb]').forEach(x=>x.classList.toggle('on',x.dataset.mb===b.dataset.mb));tkSetMb(b.dataset.mb)});L.append(e);if(d.w==='me')L.scrollTop=L.scrollHeight;else L.scrollTo({top:Math.max(0,e.offsetTop-L.offsetTop-54),behavior:rgMQ.matches?'auto':'smooth'})}
 function tkChips(c){const h=tkHere();c=c||['같이 공부하자',h.p?'이 쪽 설명해줘':h.ref?'힌트 줘':'오늘 뭐 하면 돼?','퀴즈 내줘','내가 가르쳐 줄게','얼마나 이해했어?','진도 얼마나 했어?','마음이 힘들어','성격(MBTI) 바꾸기'];const e=$('#tk .tkc');e.innerHTML=c.map(x=>`<button>${esc(x)}</button>`).join('');e.querySelectorAll('button').forEach(b=>b.onclick=()=>b.textContent==='다음으로'&&TK.s?tkNext():b.textContent==='다음 문제'&&TK.q?tkQuiz(TK.q.R,TK.q.nm):b.textContent==='더 쉬운 말로'&&TK.q?tkAsk('더 쉽게 설명해줘: '+(tkTerms(item(TK.q.ref).q.stem+item(TK.q.ref).q.answer)[0]||{t:''}).t):tkAsk(b.textContent))}
 // what the learner asked, what the app knows about it and how the learner is doing go to the member server, which lets a language model answer in words made for them.
@@ -3661,7 +3661,8 @@ const CH={1:'bulb',2:'bulb',3:'target',4:'stopwatch',5:'clipboard',6:'graph',7:'
 return (kws,ch)=>{for(const k of kws)for(const [re,n] of RULES)if(re.test(k))return D[n];return D[CH[ch]||'bulb']}})();
 const exHTML=e=>`<div class="exn ${e.cls}" data-k="${e.k}">${e.q?`<em>${esc(e.q)}</em>`:''}<b>${esc(e.h)}</b>${String(e.t).split('\n').filter(x=>x.trim()).map(x=>`<span>${esc(x.trim())}</span>`).join('')}${e.x?`<i>${esc(e.x)}</i>`:''}</div>`;
 const exSheet=(m,p)=>{const T=TBK(),k=T.pages[p].marks.indexOf(m),e=((T.expl||{})[p]||[])[k];return e?`<div class="exl" style="margin:8px 0 12px">${exHTML({k,h:e[0],t:e[1],x:e[2],q:e[3],cls:'b'})}</div>`:''};
-const fnHTML=(GL,c='')=>GL.length?`<div class="fn ${c}">${GL.map(([t,x],i)=>`<div><sup>${i+1}</sup><b>${esc(t)}</b> ${esc(x)}</div>`).join('')}</div>`:'';
+const enGl=t=>{const e=(TBK().gen||{})[t];return e?` <i class="fe">${esc(e)}</i>`:''};
+const fnHTML=(GL,c='')=>GL.length?`<div class="fn ${c}">${GL.map(([t,x],i)=>`<div><sup>${i+1}</sup><b>${esc(t)}</b>${enGl(t)} ${esc(x)}</div>`).join('')}</div>`:'';
 // side columns: each easy explanation stands beside its passage, in letters as large as the column allows
 const tyHTML=t=>`<div class="tyn"><u>${esc(t.b[4])}</u> <b>${esc(t.b[5])}</b></div>`;
 function glsLayout(GL,GP,DD=[],EX=[],TY=[]){
@@ -3673,7 +3674,7 @@ function glsLayout(GL,GP,DD=[],EX=[],TY=[]){
   const add=(side,html)=>{cols[side].insertAdjacentHTML('beforeend',html);return cols[side].lastElementChild};
   const H=o=>o.el.offsetHeight,sum=l=>l.reduce((a,o)=>a+H(o)+gap,0);
   const stack=l=>{let y=top;for(const o of l){o.y=Math.max(o.ay,y);y=o.y+H(o)+gap}let b=end;for(let i=l.length-1;i>=0;i--){const o=l[i];if(o.y+H(o)>b)o.y=b-H(o);b=o.y-gap}y=top;for(const o of l){o.y=Math.max(o.y,y);y=o.y+H(o)+gap}};
-  const N={L:[],R:[]};for(const e of EX)N[e.side].push({...e,home:e.side,ay:e.y*ph-4+off,el:add(e.side,exHTML(e))});
+  const N={L:[],R:[]};for(const e of EX){const o={...e,home:e.side,ay:e.y*ph-4+off,el:add(e.side,exHTML(e))};enMark([o.el]);N[e.side].push(o)}
   for(const t of TY)N[t.side].push({side:t.side,ay:t.y*ph-3+off,el:add(t.side,tyHTML(t))});for(const s of ['L','R'])N[s].sort((a,b)=>a.ay-b.ay);
   const F=[1,.95,.9,.85],base=Math.max(7.5,pw/69);let fi=0;const setF=()=>sp.style.setProperty('--exfs',(base*F[fi]).toFixed(2)+'px');setF();
   const over=s=>sum(N[s])>end-top;
@@ -3737,7 +3738,7 @@ function ptSheet(o,p){$('#sheet')?.remove();const s=document.createElement('div'
   s.innerHTML=`<div class="sh pts"><div class="row" style="justify-content:space-between"><b>📎 p.${p} · ${esc(o.t)}</b><button class="btn" id="shx">닫기</button></div>${o.f.map(i=>`<img data-fig="${i}" alt="${esc(o.t)}">`).join('')}<ul>${o.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="small muted">사진: ${esc(o.s)}</div></div>`;
   s.onclick=e=>{if(e.target===s)s.remove()};document.body.appendChild(s);shx.onclick=()=>s.remove();hydrate(s)}
 function tbSheet(m,p){$('#sheet')?.remove();const s=document.createElement('div');s.id='sheet';
-  s.innerHTML=`<div class="sh"><div class="row" style="justify-content:space-between"><b>p.${p} · 이 부분에서 나온 문항</b><button class="btn" id="shx">닫기</button></div>${exSheet(m,p)}${tbGroups(m.g)}</div>`;
+  s.innerHTML=`<div class="sh"><div class="row" style="justify-content:space-between"><b>p.${p} · 이 부분에서 나온 문항</b><button class="btn" id="shx">닫기</button></div>${exSheet(m,p)}${tbGroups(m.g)}</div>`;if(enInit())s.querySelectorAll('.exn').forEach(x=>enMark([x]));
   s.onclick=e=>{if(e.target===s)s.remove()};document.body.appendChild(s);shx.onclick=()=>s.remove();wireRefs(s);
   s.querySelectorAll('[data-ref],[data-refs]').forEach(b=>b.addEventListener('click',()=>s.remove()))}
 
@@ -3857,7 +3858,7 @@ function ytPlay(n,kind,at,hit,seg){kind=kind||'lec';at=at||0;const VID={pod:PODV
    <div id="ytsum" class="small" style="margin-top:10px"></div><a class="btn" style="width:100%;margin-top:8px" href="https://www.youtube.com/watch?v=${VID[n]}${LIST?'&list='+LIST:''}" target="_blank" rel="noopener">YouTube 앱에서 열기</a></div>`;
   s.onclick=e=>{if(e.target===s)s.remove()};document.body.appendChild(s);shx.onclick=()=>s.remove();let NR=null;
   const NA=new Audio();NA.preload='auto';NA.src=HUSH;NA.play().catch(()=>{});   // inside the tap that opened the video, so phones let the narration start by itself
-  mediaSum().then(m=>{const x=(m[kind]||{})[n],el=document.getElementById('ytsum');if(!el||!x)return;NR=narItems(x,kind,n);el.innerHTML=`<details open style="border:1px solid var(--line,#334);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;font-weight:600">📝 한국어 내용 정리</summary><p class="muted" style="margin:6px 0">파란 시각을 누르면 그 부분부터 재생하고, 아래 단추는 같은 내용을 다룬 다른 자료로 갑니다.</p>${x}</details>`;
+  mediaSum().then(m=>{const x=(m[kind]||{})[n],el=document.getElementById('ytsum');if(!el||!x)return;NR=narItems(x,kind,n);el.innerHTML=`<details open style="border:1px solid var(--line,#334);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;font-weight:600">📝 한국어 내용 정리</summary><p class="muted" style="margin:6px 0">파란 시각을 누르면 그 부분부터 재생하고, 아래 단추는 같은 내용을 다룬 다른 자료로 갑니다.</p>${x}</details>`;enMark([el]);
     if(NR.length)narWire(NR,()=>PK.p,s,NA);
     relLoad().then(()=>{const M=((m.map||{})[kind]||{})[n]||[];(el.querySelector('ul')||el).querySelectorAll('li').forEach((li,j)=>{const t=li.querySelector('small');if(!t)return;if(j===hit)li.classList.add('now');
       const b=document.createElement('button');b.className='tmb';b.dataset.rel='seek:'+relSec(t.textContent);b.textContent='▶ '+t.textContent;t.replaceWith(b);
@@ -4179,30 +4180,51 @@ function ezView(n,kind,page){const T=TBK();page=+page||0;const h=T&&(T[kind]||{}
   main.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>goto('tbch/'+b.dataset.ch))}
 // en: the English full name beside a textbook term, once per card. Drawn by CSS (::after), so the text, its recordings and its marks stay as they are
 const EN={};
+const enK=s=>s.replace(/[\s-]/g,'');
 function enInit(){const L=(TBK()||{}).en;if(!L)return null;if(EN.L===L)return EN;const SK=new Set('과학 그래프 데이터 백분율 실험 환경 횟수 행동 반응 수준 윤리 예측 측정 개념 반복 유지 적응 형태 배제 크기 태만 청중 비율'.split(' ')),q=s=>s.replace(/[.*+?^${}()|[\]\\\/-]/g,'\\$&');
-  EN.L=L;EN.k=new Map();EN.a=new Map();for(const [k,e,a] of L){if(!SK.has(k)&&!EN.k.has(k))EN.k.set(k,e);if(/^[A-Z][A-Za-z-]+$/.test(a)&&a!=='ABA'&&a!=='INT')EN.a.set(a,e)}
-  const K=[...EN.k.keys()].sort((x,y)=>y.length-x.length),J='(?=[^가-힣]|$|(?:은|는|이|가|을|를|의|에|과|와|로|으로|도|만|이다|이며|이고|에서|라는|이라는|인)(?![가-힣])|(?:에는|에도|이라|이므로|이지))';
-  EN.re=new RegExp(`(?<![가-힣])(${K.filter(k=>k.length>2).map(q).join('|')})|(?<![가-힣])(${K.filter(k=>k.length<3).map(q).join('|')})${J}|(?<![A-Za-z0-9-])(${[...EN.a.keys()].sort((x,y)=>y.length-x.length).map(q).join('|')})(?![A-Za-z0-9-])`,'g');return EN}
+  EN.L=L;EN.k=new Map();EN.a=new Map();EN.m=0;for(const [k0,e,a,x] of L){const k=enK(k0);if(!SK.has(k0)&&!EN.k.has(k)){EN.k.set(k,{e,x,k:k0});EN.m=Math.max(EN.m,k.length)}if(/^[A-Z][A-Za-z-]+$/.test(a)&&a!=='ABA'&&a!=='INT')EN.a.set(a,e)}
+  EN.J=/^(?:[^가-힣]|$|(?:은|는|이|가|을|를|의|에|과|와|로|으로|도|만|이다|이며|이고|에서|라는|이라는|인)(?![가-힣])|(?:에는|에도|이라|이므로|이지))/;EN.J2=/^(?:들|부터|까지|마다|처럼|보다|이나|나|란|이란|한테|에게|이었|였|별로|만을|만으로|으로는|로는|에서는|에서도|과의|와의|으로서|로서|으로써|로써|이든|든)/;
+  EN.ra=new RegExp(`(?<![A-Za-z0-9-])(${[...EN.a.keys()].sort((x,y)=>y.length-x.length).map(q).join('|')})(?![A-Za-z0-9-])`,'g');
+  const AK=[...EN.k.keys()].filter(k=>/^[A-Z]/.test(k));EN.st=new RegExp(`(?<![가-힣])[가-힣]${AK.length?'|(?<![A-Za-z0-9-])[A-Z]':''}|(?<![0-9])[0-9](?=[ -]?[가-힣])`,'g');return EN}
+// every dictionary term in a line of text, longest first: {index, w, e, ab}
+function enFind(d){const E=EN,o=[];E.ra.lastIndex=0;for(const m of d.matchAll(E.ra))o.push({index:m.index,w:m[1],e:E.a.get(m[1]),ab:true});let to=0;
+  for(const m of d.matchAll(E.st)){const s=m.index;if(s<to)continue;let k='',hit=null;for(let j=s;j<d.length&&k.length<=E.m;j++){const c=d[j];if(/[\s-]/.test(c)){if(/[\s-]/.test(d[j+1]||' '))break;continue}if(!/[가-힣A-Za-z0-9/]/.test(c))break;k+=c;
+      const v=E.k.get(k);if(!v)continue;const af=d.slice(j+1,j+9);const sp=v.x||d.slice(s,j+1)!==v.k&&/\s/.test(d.slice(s,j+1));if((sp||k.length<3)&&!E.J.test(af)&&!(sp&&k.length>2&&E.J2.test(af)))continue;if(v.k==='여기-저기'&&d.slice(s,j+1)!==v.k)continue;hit={index:s,w:d.slice(s,j+1),e:v.e,ab:false}}
+    if(hit){o.push(hit);to=hit.index+hit.w.length}}
+  let z=0;return o.sort((a,b)=>a.index-b.index||b.w.length-a.w.length).filter(h=>h.index>=z&&(z=h.index+h.w.length,true))}
 const enN=s=>s.toLowerCase().replace(/[^a-z]/g,'');
 // roots are read as one card; open=true is a question not answered yet: a name that would point at an option is left out
-function enMark(roots,open){const E=enInit();if(!E)return;const T=[],BL='p,li,td,th,div,button,figcaption';for(const r of roots){const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('svg,script,style,.ent,.enp,.l,.mk,.lab,.tbl,.tblinks,button:not(.opt,.it),h1')?2:1});while(w.nextNode())T.push(w.currentNode)}
+function enMark(roots,open,btn){const E=enInit();if(!E)return;const T=[],BL='p,li,td,th,div,button,figcaption';for(const r of roots){const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('svg,script,style,.ent,.enp,.l,.mk,'+(btn?'':'button:not(.opt,.it),')+'.chx,.chen,.lab,.tbl,.tblinks,h1')?2:1});while(w.nextNode())T.push(w.currentNode)}
   const has=open?enN(T.map(t=>t.data).join(' ')):'',seen=new Set();
   for(let i=0;i<T.length;i++){const t=T[i],d=t.data;if(!/[가-힣A-Z]/.test(d))continue;let P=null,at=0;
-    for(const m of d.matchAll(E.re)){const w=m[1]||m[2]||m[3],ab=!!m[3],e=ab?E.a.get(w):E.k.get(w),k=enN(e);if(seen.has(k)||/^-[가-힣]/.test(d.slice(m.index+w.length))||/[‘'“"]$/.test(d.slice(0,m.index))&&!/^[’'”"(（]/.test(d.slice(m.index+w.length)))continue;
+    for(const m of enFind(d)){const {w,ab,e}=m,k=enN(e);if(seen.has(k)||/^-[가-힣]/.test(d.slice(m.index+w.length))||/[‘'“"]$/.test(d.slice(0,m.index))&&!/^[’'”"(（]/.test(d.slice(m.index+w.length)))continue;
       let nx=d.slice(m.index+w.length);const b=t.parentElement.closest(BL);for(let j=i+1;nx.length<80&&j<T.length&&T[j].parentElement.closest(BL)===b;j++)nx+=T[j].data;
       if(/^\s*[(（]\s*[A-Za-z][a-z-]+/.test(nx)||enN(nx.slice(0,e.length+12)).startsWith(k)||(open&&has.includes(k))){seen.add(k);continue}
       const pr=ab&&/\(\s*$/.test(d.slice(0,m.index))&&/^\s*[),]/.test(nx),am=!ab&&nx.match(/^\s*\(\s*([A-Z][A-Za-z-]+)\s*[),]/);if(am&&E.a.get(am[1])===e)continue;
       seen.add(k);P=P||document.createDocumentFragment();P.append(d.slice(at,m.index));const s=document.createElement('span');s.className=pr?'enp':'ent';s.dataset.e=e;s.textContent=w;P.append(s);at=m.index+w.length}
     if(P){P.append(d.slice(at));t.replaceWith(P)}}
   for(const r of roots)for(const u of r.querySelectorAll('sup')){const p=u.previousSibling,x=u.textContent,e=x==='D'?'discriminative stimulus':/^[Δ∆]$/.test(x)?'stimulus delta':'';if(!e||u.closest('.ent,.enp')||!p||!/(^|[^A-Za-z])S$/.test(p.textContent)||seen.has(enN(e))||(open&&has.includes(enN(e))))continue;seen.add(enN(e));const n=u.nextSibling;u.className=/\(S$/.test(p.textContent)&&n&&/^\s*[),]/.test(n.textContent)?'enp':'ent';u.dataset.e=e}}
+function enFig(f){enMark([f]);const t=[...f.querySelectorAll('svg')].filter(v=>!v.closest('button')).map(v=>[...v.querySelectorAll('text')].map(x=>x.textContent.trim()).join(' ')).join(' / ');if(!/[가-힣A-Z]/.test(t)||f.querySelector('.enl'))return;
+  const has=new Set([...f.querySelectorAll('.ent,.enp')].map(x=>enN(x.dataset.e))),all=enN(f.textContent),L=[];for(const h of enFind(t)){const k=enN(h.e);if(has.has(k)||all.includes(k))continue;has.add(k);L.push(`<span>${esc(h.w)} <i>${esc(h.e)}</i></span>`)}
+  if(L.length){const p=document.createElement('p');p.className='enl';p.innerHTML='<b>그림 속 용어</b> '+L.join('');(f.querySelector('.tfn')||f).append(p)}}
 function enRun(){if(!D||!enInit())return;const V=(location.hash.slice(1)||'home').split('/')[0],Q=s=>[...main.querySelectorAll(s)].filter(e=>!e.dataset.en&&(e.dataset.en=1));
   const st=Q('.stem,.opts,.card>.ftx');if(st.length)enMark(st,!main.querySelector('.verdict'));
   for(const v of Q('.ex')){let a=v.previousElementSibling;if(a&&a.matches('.cfn'))a=a.previousElementSibling;enMark(a&&a.matches('.verdict')?[a.querySelector('.va'),v]:[v])}
-  for(const f of Q('figure.dia'))enMark([f]);
+  for(const f of Q('figure.dia'))enFig(f);
+  for(const x of Q('.exl .exn'))enMark([x]);
   for(const r of Q('#ezroot')){let g=[];const go=()=>{if(g.length)enMark(g);g=[]};for(const c of r.children){if(c.matches('figure,.ez-toc,.rel'))continue;if(c.matches('h2,h3'))go();g.push(c)}go()}
   // games: only what is shown after the answer, never the question or the board
   for(const c of Q('.gtl,.gpr>div,#grev .it'))enMark([c]);for(const c of main.querySelectorAll('.aqd.gd .xq,.aqd.bd .xq,#gqh,#bd'))if(!c.querySelector('.ent')&&(c.matches('.aqd .xq')||/정답 ·|쏜 것 ·/.test(c.textContent)))enMark([c]);
-  if(/^(topic|type|iv|ox|custom)$/.test(V))for(const c of Q('.card'))enMark([c])}
+  if(/^(topic|type|iv|ox|custom)$/.test(V))for(const c of Q('.card'))enMark([c]);
+  // every other page: lists, headings, notes and news, each row as one card. Chapter names carry their own English title
+  const ct=new Map(((TBK()||{}).chapters||[]).map(c=>[c.title,c.en]));
+  for(const e of Q('.hgr button>span:last-child,.gmap button>span:nth-child(2),.list .it .x>b,.mnr>b,.lch>summary span,.plan .row span,.card>h3')){const t=e.textContent.trim(),h=ct.get(t.replace(/^\d+장 /,''));if(!h)continue;e.classList.add('chx');const i=document.createElement('small');i.className='chen';i.textContent=h;e.after(i)}
+  if(/^(quiz|exam|g[a-z]+|labx|doll|tb|deco)$/.test(V)&&V!=='game')return;
+  for(const c of Q('.sec-t,.chip,.mnr,.lch>summary,.mnq,.relt')){if(/flex/.test(getComputedStyle(c).display))for(const t of [...c.childNodes])if(t.nodeType===3&&t.data.trim()){const w=document.createElement('span');t.replaceWith(w);w.append(t)}enMark([c],false,true)}
+  for(const c of Q('.list .it'))enMark([c],V==='search');
+  if(V==='tbnotes')for(const r of Q('.prose')){let g=[];for(const c of r.children){if(c.matches('h2,h3,h4')&&g.length){enMark(g);g=[]}g.push(c)}if(g.length)enMark(g)}
+  for(const c of Q('.mgtx'))enMark([c]);
+  if(/^(stats|ready|kba|prog|plan|strategy|news|lab|home|game|member|textbook|tbch|custom)$/.test(V))for(const c of Q('.card .row,.small>.row,.rds,.hm>p,.hm>.small,p.intro,.hm>b,.sbody'))if(!c.querySelector('.ent,.it'))enMark([c])}
 new MutationObserver(enRun).observe(main,{childList:true,subtree:true});
 VIEWS.tbeasy=(n,p)=>ezView(n,'easy',p);
 VIEWS.tbveasy=(n,p)=>ezView(n,'veasy',p);
