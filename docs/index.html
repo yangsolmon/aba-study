@@ -746,7 +746,8 @@ VIEWS.home=()=>{setTitle(D.textbook&&D.textbook.who?`🐾 ${WHO()}의 ABA 학습
   ${homeWeak()}
   ${D.textbook?homeWords()+homeGrid():''}
 `;
-  q3.onclick=()=>{const A=shuffle(all),d=A.filter(r=>REC.r[r]&&isDue(REC.r[r],today())),w=A.filter(r=>REC.r[r]&&!REC.r[r].l&&!d.includes(r)),n=A.filter(r=>!REC.r[r]);startQuiz('딱 3문제',[...d,...w,...n,...A].filter((r,i,L)=>L.indexOf(r)===i).slice(0,3))};
+  // three fresh ones every time: not answered before and not handed out lately; older ones only when those run out
+  q3.onclick=()=>{const S=new Set(REC.q3||[]),A=shuffle(all),L=[...new Set([...A.filter(r=>!REC.r[r]&&!S.has(r)),...A.filter(r=>!S.has(r)),...A])].slice(0,3);REC.q3=[...L,...(REC.q3||[]).filter(r=>!L.includes(r))].slice(0,150);saveRec();startQuiz('딱 3문제',L)};
   if(ME)rankLoad().then(()=>{if(RKC&&$('#hrk'))hrk.innerHTML=rkLine()});
   sq.onkeydown=e=>{if(e.key==='Enter'&&sq.value.trim())goto('search/'+encodeURIComponent(sq.value.trim()))};
   $('#hx')?.addEventListener('click',()=>{REC.hint=1;saveRec();route()});
