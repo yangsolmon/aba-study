@@ -432,7 +432,7 @@ html .exn.exn.exn.exn,html .ptn.ptn.ptn,html .tyn.tyn.tyn{font-family:var(--ffp,
 /*fg-end*/
 #ctp{position:fixed;z-index:60;width:min(390px,calc(100vw - 20px));max-height:min(62vh,520px);overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 34px rgba(10,20,50,.28);padding:12px 14px;font-size:.92rem;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
 #ctp .cw{font-size:.8rem;color:var(--muted)}#ctp b.ct{display:block;font-size:1rem;line-height:1.4;margin:1px 0 2px}#ctp .ce{font-size:.82rem;color:var(--muted);line-height:1.4}#ctp ul{margin:8px 0 6px;padding-left:1.1em}#ctp li{margin:.15em 0}#ctp a{font-size:.84rem}#ctp .cn{font-size:.78rem;color:var(--muted);margin-top:4px}
-.tym{position:absolute;pointer-events:none;z-index:2;border-bottom:1px dotted rgba(70,76,90,.5)}.tyn{--ty:#5f7a6c;color:#8b8880;font-size:max(10px,calc(var(--exfs,.95rem)*.8));line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}.tyn u{text-decoration:none}.tyn b{font-weight:400;color:var(--ty)}.glm>.tyn{padding:0 .3em}.tyn b::before{content:'→\00a0';font-weight:400;font-size:.72em;vertical-align:.12em}.tyl{margin-top:8px;font-size:.8rem;color:var(--muted)}.tyl summary{cursor:pointer;padding:6px 0}.tyl .tyn{--ty:inherit;font-size:.8rem;color:var(--muted);padding:2px 0}
+.tym{position:absolute;pointer-events:none;z-index:2;border-bottom:1.5px dotted rgba(44,52,72,.78)}.tyn{--ty:#2f6148;color:#5d5a52;font-size:max(10px,calc(var(--exfs,.95rem)*.8));line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}.tyn u{text-decoration:none}.tyn b{font-weight:400;color:var(--ty);-webkit-text-stroke:.03em currentColor}.glm>.tyn{padding:0 .3em}.tyn b::before{content:'→\00a0';font-weight:400;font-size:.72em;vertical-align:.12em}.tyl{margin-top:8px;font-size:.8rem;color:var(--muted)}.tyl summary{cursor:pointer;padding:6px 0}.tyl .tyn{--ty:inherit;font-size:.8rem;color:var(--muted);padding:2px 0}
 /* looks of the areas added around the textbook page (side columns, top row, word notes); no attribute = the original look */
 html[data-ap=book]{--bg:#fff;--panel:#fff;--panel2:#fafafa;--ink:#111;--sub:#333;--muted:#636363;--line:#cfcfcf;--soft:#f1f1f1;--accbg:#eef3fb;--shadow:none}
 html[data-ap=gray]{--bg:#e3e4e6;--panel:#f6f6f7;--panel2:#edeef0;--ink:#25272b;--sub:#43464c;--muted:#5d6168;--line:#c6c8cc;--soft:#dadce0;--accbg:#dde5f2}
@@ -449,7 +449,7 @@ html[data-tp=warm]{--tp-b:#f1e5cf;--tp-c:#faf2e2;--tp-l:#d8c6a4;--tp-t:#3a2c17;-
 html[data-tp=sky]{--tp-b:#e2edf6;--tp-c:#f3f8fc;--tp-l:#bcd0e0;--tp-t:#17293a;--tp-s:#3d5368}
 html[data-tp] :is(.tbspread,.glm,.reltop,.fn.ph){background:var(--tp-b)}html[data-tp] :is(.tbspread,.glm.L,.glm.R,.reltop,.tbspread>.reltop,.tbspread .fn){border-color:var(--tp-l)}
 html[data-tp] :is(.reltop,.fn){color:var(--tp-s);font-family:var(--tp-f)}html[data-tp] :is(.reltop .relt>b,.fn b){color:var(--tp-t)}html[data-tp] .fn sup{color:var(--tp-r)}
-html[data-tp] :is(.exn,.exn.m,.exn.bm){--bg:var(--tp-c);color:var(--tp-t);font-family:var(--tp-f)}html[data-tp] .exn b{color:var(--tp-h)}html[data-tp] .exn i{color:var(--tp-s)}html[data-tp] .exn i::before{color:var(--tp-h)}html[data-tp] .exn em{background:var(--tp-q);color:var(--tp-t)}html[data-tp] .tyn{color:var(--tp-s);font-family:var(--tp-f)}html[data-tp=dark] .glm .tyn{--ty:#9db5a8}html[data-tp=sys] .glm .tyn{--ty:var(--muted)}
+html[data-tp] :is(.exn,.exn.m,.exn.bm){--bg:var(--tp-c);color:var(--tp-t);font-family:var(--tp-f)}html[data-tp] .exn b{color:var(--tp-h)}html[data-tp] .exn i{color:var(--tp-s)}html[data-tp] .exn i::before{color:var(--tp-h)}html[data-tp] .exn em{background:var(--tp-q);color:var(--tp-t)}html[data-tp] .tyn{color:color-mix(in srgb,var(--tp-s) 55%,var(--tp-t));font-family:var(--tp-f)}html[data-tp=dark] .glm .tyn{--ty:#bddccb}html[data-tp=sys] .glm .tyn{--ty:var(--ink)}
 html[data-tp=book] :is(.exn,.exn.m,.exn.bm){--c:#111;--tp-q:#fff;--tp-h:#111}html[data-tp=book] .glm .exn{border-top-width:1px}html[data-tp=book] .exn em{padding-top:.1em;padding-bottom:.1em}html[data-tp=book] .exn em::before{top:.18em}
 html[data-tp=dark] .reltop{--rc1:#8ab4ff;--rc2:#7ddc9a;--rc3:#c9a7ff;--rc4:#ff9a9a;--rc5:#6fd8cc;--rc6:#f2b866}html[data-tp=dark] .gld{filter:invert(1) hue-rotate(180deg)}
 @media(prefers-color-scheme:dark){html[data-tp=sys] .reltop{--rc1:#8ab4ff;--rc2:#7ddc9a;--rc3:#c9a7ff;--rc4:#ff9a9a;--rc5:#6fd8cc;--rc6:#f2b866}html[data-tp=sys] .gld{filter:invert(1) hue-rotate(180deg)}}
@@ -3604,17 +3604,26 @@ function glsLayout(GL,GP,DD=[],EX=[],TY=[]){
   for(const t of TY)N[t.side].push({side:t.side,ay:t.y*ph-3+off,el:add(t.side,tyHTML(t))});for(const s of ['L','R'])N[s].sort((a,b)=>a.ay-b.ay);
   const F=[1,.95,.9,.85],base=Math.max(7.5,pw/69);let fi=0;const setF=()=>sp.style.setProperty('--exfs',(base*F[fi]).toFixed(2)+'px');setF();
   const over=s=>sum(N[s])>end-top;
+  // only when one margin is (nearly) empty and the other crowded: hand some notes across, then give them even room
+  const ex=s=>N[s].filter(o=>o.home),hs=l=>l.reduce((a,o)=>a+H(o),0);let shared=0;
+  {const a=ex('L'),b=ex('R'),f=a.length>b.length?'L':'R',t=f==='L'?'R':'L',A=ex(f),B=ex(t),d=hs(A)-hs(B);
+    if(A.length-B.length>=2&&d>ph*.3&&hs(B)<hs(A)*.4){let best=null;for(let m=1;m<(1<<Math.min(A.length,10));m++){const mv=A.filter((o,i)=>m>>i&1),h=hs(mv);
+        // even amounts first, then few moves, then the notes next to the other column in reading order
+        const c=Math.abs(d-2*h)/ph+.1*mv.length-mv.reduce((q,o)=>q+(f==='L'?1:-1)*.05*o.ay/ph,0);if(!best||c<best.c)best={c,mv}}
+      for(const o of best.mv){N[f].splice(N[f].indexOf(o),1);N[t].push(o);o.side=t;o.sh=1;cols[t].appendChild(o.el)}shared=best.mv.length}}
   // a page that ends early: let the columns run on below it rather than shrink the letters
   if(over('L')||over('R'))end=Math.max(vis,ph+off-6);
   while((over('L')||over('R'))&&fi<F.length-1){if(fi>=1){const s=over('L')?'L':'R',q=s==='L'?'R':'L';const o=N[s].length>1&&[...N[s]].sort((a,b)=>H(a)-H(b)).find(o=>o.home&&sum(N[q])+H(o)+gap<=end-top);
       if(o){N[s].splice(N[s].indexOf(o),1);N[q].push(o);o.side=q;cols[q].appendChild(o.el);continue}}fi++;setF()}
-  let low=vis;for(const s of ['L','R']){N[s].sort((a,b)=>a.ay-b.ay);stack(N[s]);for(const o of N[s]){o.el.style.top=o.y+'px';low=Math.max(low,o.y+H(o))}}
+  let low=vis;for(const s of ['L','R']){N[s].sort((a,b)=>a.ay-b.ay);
+    if(shared){const l=ex(s),bot=Math.min(end,ph-12),g=(bot-top-hs(l))/(l.length+1);if(g>gap){let y=top;for(const o of l){y+=g;const k=l.length>1?.55:.25;o.ay=Math.max(o.ay-ph*.16,Math.min(o.ay+ph*.16,o.ay+(y-o.ay)*k));y+=H(o)}N[s].sort((a,b)=>a.ay-b.ay)}}
+    stack(N[s]);for(const o of N[s]){o.el.style.top=o.y+'px';low=Math.max(low,o.y+H(o))}}
   DD.forEach((d,k)=>{const el=add(d.side,`<div class="gld${k%2?' r':''}">${d.svg}</div>`),h=el.offsetHeight+8,ay=d.y*ph+off;let best=null,y=top;
     for(const o of [...N[d.side],{y:end+gap,el:{offsetHeight:0}}]){const hi=o.y-gap-h;if(hi>=y){const v=Math.min(hi,Math.max(y,ay));if(best===null||Math.abs(v-ay)<Math.abs(best-ay))best=v}y=o.y+H(o)+gap}
     if(best===null){el.remove();return}el.style.top=best+4+'px';N[d.side].push({y:best,el});N[d.side].sort((a,b)=>a.y-b.y)});
   if(low>vis)for(const s of ['L','R'])cols[s].style.minHeight=low+8+'px';
   sp.querySelectorAll('.exn').forEach(b=>b.onclick=()=>{const p=+location.hash.split('/')[1];tbSheet(TBK().pages[p].marks[+b.dataset.k],p)});
-  window.__lay={f:F[fi],over:Math.round(low-end),grow:Math.round(low-vis),moved:[...N.L,...N.R].filter(o=>o.home&&o.home!==o.side).length}}
+  window.__lay={shared,f:F[fi],over:Math.round(low-end),grow:Math.round(low-vis),moved:[...N.L,...N.R].filter(o=>o.home&&o.home!==o.side).length}}
 function tbStep(d,reading){const m=location.hash.match(/^#tb\/(\d+)/);if(!m)return;const n=+m[1]+d;if(!reading)ttsStop();if(TBK().pages[n])history.replaceState(null,'','#tb/'+n),route()}
 function ptSheet(o,p){$('#sheet')?.remove();const s=document.createElement('div');s.id='sheet';
   s.innerHTML=`<div class="sh pts"><div class="row" style="justify-content:space-between"><b>📎 p.${p} · ${esc(o.t)}</b><button class="btn" id="shx">닫기</button></div>${o.f.map(i=>`<img data-fig="${i}" alt="${esc(o.t)}">`).join('')}<ul>${o.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="small muted">사진: ${esc(o.s)}</div></div>`;
