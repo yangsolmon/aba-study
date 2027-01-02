@@ -139,7 +139,7 @@ nav.tabs button.on svg{stroke-width:2.2}
 .tile:active,.it:active,.opt:active{transform:scale(.985)}
 .tile .ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;color:#fff}
 .tile .t{font-weight:700;font-size:.97rem;line-height:1.4}.tile .s{font-size:.8rem;color:var(--muted);margin-top:3px;line-height:1.45}
-.bar{height:6px;background:var(--soft);border-radius:3px;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;background:var(--green);border-radius:3px}
+:where(:not(rect)).bar{height:6px;background:var(--soft);border-radius:3px;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;background:var(--green);border-radius:3px}
 .list .it{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:9px;box-shadow:var(--shadow)}
 .list .it .n{flex:none;width:34px;height:34px;border-radius:10px;background:var(--accbg);color:var(--acc);font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
 .list .it .x{flex:1;min-width:0}.list .it .x b{font-size:.97rem}.list .it .x .s{font-size:.8rem;color:var(--muted);line-height:1.5}
@@ -414,6 +414,12 @@ html .exn.exn.exn,html .ptn.ptn.ptn,html .tyn.tyn.tyn{font-family:"Gowun Dodum",
 .tkd::after{content:"···";letter-spacing:3px;animation:tkd 1s infinite steps(3)}@keyframes tkd{50%{opacity:.35}}body.tkon #mate{visibility:hidden}@media(prefers-reduced-motion:reduce){#tk,.tkp{animation:none!important}}
 /* references in the text: a faint dotted line; the card comes on hover or tap */
 .ctb{position:absolute;z-index:2;padding:0;border:0;background:none;border-bottom:1px dotted rgba(60,80,130,.38);cursor:help;border-radius:2px;-webkit-tap-highlight-color:transparent}.ctb::after{content:"";position:absolute;inset:-4px -1px}.ctb:hover,.ctb.on{background:rgba(80,120,200,.13)}
+.fgb{position:absolute;z-index:3;padding:0;border:0;background:none;border-bottom:1px dotted rgba(60,80,130,.45);cursor:zoom-in;border-radius:2px;-webkit-tap-highlight-color:transparent}.fgb::after{content:"";position:absolute;inset:-4px -2px}.fgb:hover{background:rgba(80,120,200,.13)}
+.pfk::before{content:"";position:absolute;right:-.1em;top:-4px;width:9px;height:7px;background:linear-gradient(#5b7bb5,#5b7bb5) 0 100%/2px 3px,linear-gradient(#5b7bb5,#5b7bb5) 3.5px 100%/2px 7px,linear-gradient(#5b7bb5,#5b7bb5) 7px 100%/2px 5px;background-repeat:no-repeat;opacity:.75}
+#ctp .pfz .tfn.tfn svg{width:100%;max-height:52vh}#ctp:has(.pfg){width:min(540px,calc(100vw - 20px));max-height:min(84vh,780px)}.pfg{margin:8px 0 4px}.pfg .pft{font-size:.9rem;line-height:1.45;margin-bottom:6px}#ctp .pfg .cn{margin-top:5px}#ctp .pfg ul.pfd{margin:6px 0 2px;font-size:.88rem}.pfz{cursor:zoom-in;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.fgc{position:relative;overflow:hidden;width:100%;background:#fff}#ctp .fgc{max-width:calc(60vh*var(--a));margin:0 auto}.fgz .fgc{max-width:calc((100vh - 90px)*var(--a)*1.35);margin:0 auto}.fgc+.fgc{border-top:1px solid #e4e7ec}.fgc img{position:absolute;max-width:none;height:auto}.pfz .tfn{border-radius:0}
+.fgz .fgzb{width:calc(100% - 16px);max-width:980px;margin:0 auto 24px;background:#fff;border-radius:10px;overflow:hidden}.fgz .fgzb .tfn.tfn{max-width:none;margin:0;width:100%}.fgz .fgzb .tfn.tfn svg{max-width:900px;max-height:calc(100vh - 110px)}.tfn .fgr{fill:var(--s);fill-opacity:.8}.tfn .fgr.ho{fill:var(--n0);stroke:var(--s);stroke-width:1.2}
+/*fg-end*/
 #ctp{position:fixed;z-index:60;width:min(390px,calc(100vw - 20px));max-height:min(62vh,520px);overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 34px rgba(10,20,50,.28);padding:12px 14px;font-size:.92rem;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
 #ctp .cw{font-size:.8rem;color:var(--muted)}#ctp b.ct{display:block;font-size:1rem;line-height:1.4;margin:1px 0 2px}#ctp .ce{font-size:.82rem;color:var(--muted);line-height:1.4}#ctp ul{margin:8px 0 6px;padding-left:1.1em}#ctp li{margin:.15em 0}#ctp a{font-size:.84rem}#ctp .cn{font-size:.78rem;color:var(--muted);margin-top:4px}
 .tym{position:absolute;pointer-events:none;z-index:2;border-bottom:1px dotted rgba(70,76,90,.5)}.tyn{--ty:#5f7a6c;color:#8b8880;font-size:max(10px,calc(var(--exfs,.95rem)*.8));line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}.tyn u{text-decoration:none}.tyn b{font-weight:400;color:var(--ty)}.glm>.tyn{padding:0 .3em}.tyn b::before{content:'→\00a0';font-weight:400;font-size:.72em;vertical-align:.12em}.tyl{margin-top:8px;font-size:.8rem;color:var(--muted)}.tyl summary{cursor:pointer;padding:6px 0}.tyl .tyn{--ty:inherit;font-size:.8rem;color:var(--muted);padding:2px 0}
@@ -3321,7 +3327,7 @@ VIEWS.tb=p=>{p=+p;tpSet();const T=TBK();const pg=T&&T.pages[p];if(!pg)return got
      ${allRefs.length>1?`<button class="btn pri" style="width:100%;margin-top:10px" data-refs="${allRefs.join(',')}" data-nm="교과서 p.${p} 문항">이 쪽 문항 모두 풀기 (${allRefs.length})</button>`:''}</div>`
    :`<div class="small muted" style="margin:12px 4px">이 쪽에서는 출제된 문항이 없습니다.</div>`}
    <div class="btns" style="margin-top:4px"><button class="btn" data-ch="${c.n}">${c.n}장 목차</button>${(T.veasy||{})[c.n]?`<button class="btn" data-vz="${c.n}">${c.n}장 자세한 해설</button>`:''}${(T.easy||{})[c.n]?`<button class="btn" data-ez="${c.n}">${c.n}장 쉬운 해설</button>`:''}${notes.map(x=>`<button class="btn" data-nt="${x.id}">요약 노트</button>`).join('')}${ytBtn(c.n)}</div>`;
-  relFill('relp',relTopics(c.n).filter(x=>x.ps.has(p)),PR?['tb','easy','veasy']:['tb'],PR);bodyWire(p,c);citeWire(p,c);
+  relFill('relp',relTopics(c.n).filter(x=>x.ps.has(p)),PR?['tb','easy','veasy']:['tb'],PR);bodyWire(p,c);citeWire(p,c).finally(()=>fgWire(p));
   rdBadge(p);rdb.onclick=()=>{if(REC.pr[p]){if(!confirm(`p.${p}을(를) 안 읽은 쪽으로 되돌릴까요?`))return;delete REC.pr[p];RDS[p]=-1e9;saveRec();rdBadge(p);rdb.innerHTML='📖 안 읽음 <small>누르면 읽음으로 표시</small>'}else pageRead(p)};
   $('#tpb').onclick=tpSheet;pp.onclick=()=>tbStep(-1);np.onclick=()=>tbStep(1);
 
@@ -3717,19 +3723,43 @@ async function citeLoad(ch){const id=((TBK()||{}).cite||{})[ch];if(!id)return nu
 function citeClose(){clearTimeout(citeClose.t);$('#ctp')?.remove();document.querySelectorAll('.ctb.on').forEach(x=>x.classList.remove('on'))}
 function citeShow(b,x,pg,pin){if($('#ctp')?.dataset.k===b.dataset.k){if(pin)$('#ctp').dataset.pin=1;clearTimeout(citeClose.t);return}
   citeClose();const el=document.createElement('div');el.id='ctp';el.dataset.k=b.dataset.k;if(pin)el.dataset.pin=1;el.setAttribute('role','dialog');
-  el.innerHTML=`<div class="cw">${esc(x.a)} (${esc(x.y)})${pg?` · 인용한 곳 ${/[-–~]/.test(pg)?'pp':'p'}.${esc(pg)}`:''}</div><b class="ct">${esc(x.k||x.t)}</b>${x.k?`<div class="ce">${esc(x.t)}</div>`:''}<div class="ce">${esc(x.j||'')}</div><ul>${x.s.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>${x.b?'':'<div class="cn">초록이 공개되지 않아 제목과 교과서 내용을 바탕으로 풀이함</div>'}${x.d?`<a href="https://doi.org/${encodeURI(x.d)}" target="_blank" rel="noopener noreferrer">원문 보러 가기 ↗</a>`:''}`;
-  document.body.append(el);document.querySelectorAll(`.ctb[data-k="${b.dataset.k}"]`).forEach(v=>v.classList.add('on'));
+  el.innerHTML=`<div class="cw">${esc(x.a)} (${esc(x.y)})${pg?` · 인용한 곳 ${/[-–~]/.test(pg)?'pp':'p'}.${esc(pg)}`:''}</div><b class="ct">${esc(x.k||x.t)}</b>${x.k?`<div class="ce">${esc(x.t)}</div>`:''}<div class="ce">${esc(x.j||'')}</div>${pfHTML(x)}<ul>${x.s.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>${x.b?'':'<div class="cn">초록이 공개되지 않아 제목과 교과서 내용을 바탕으로 풀이함</div>'}${x.d?`<a href="https://doi.org/${encodeURI(x.d)}" target="_blank" rel="noopener noreferrer">원문 보러 가기 ↗</a>`:''}`;
+  document.body.append(el);hydrate(el);document.querySelectorAll(`.ctb[data-k="${b.dataset.k}"]`).forEach(v=>v.classList.add('on'));
   const q=b.getBoundingClientRect(),w=el.offsetWidth,h=el.offsetHeight,nav=document.querySelector('nav.tabs')?.offsetHeight||0,bot=innerHeight-nav-8;let y=q.bottom+8;if(y+h>bot)y=q.top-h-8;if(y<8)y=Math.max(8,bot-h);
-  el.style.left=Math.max(10,Math.min(innerWidth-w-10,q.left+q.width/2-w/2))+'px';el.style.top=y+'px';
+  el.style.left=Math.max(10,Math.min(innerWidth-w-10,q.left+q.width/2-w/2))+'px';el.style.top=y+'px';if(el.querySelector('.pfg'))fgPlace(el,b);/*c*/
   el.onmouseenter=()=>clearTimeout(citeClose.t);el.onmouseleave=()=>citeLater()}
 function citeLater(){clearTimeout(citeClose.t);citeClose.t=setTimeout(()=>{if(!$('#ctp')?.dataset.pin)citeClose()},260)}
 addEventListener('scroll',()=>$('#ctp')&&citeClose(),{passive:true});addEventListener('hashchange',citeClose);addEventListener('keydown',e=>e.key==='Escape'&&citeClose());
 document.addEventListener('click',e=>{if($('#ctp')&&!e.target.closest('#ctp,.ctb'))citeClose()},true);
 async function citeWire(p,c){const root=main.querySelector('.tbpage');if(!root)return;let Z;try{Z=await citeLoad(c.n)}catch(e){console.warn('cite',e)}
   if(!Z||!Z.p[p]||!root.isConnected)return;
-  Z.p[p].forEach(([w,B,pg],k)=>{const x=Z.w[w];if(x)B.forEach(b=>{const el=document.createElement('button');el.className='ctb';el.dataset.k=k;el.setAttribute('aria-label',`참고문헌 ${x.a} ${x.y}`);el.style.cssText=`left:${b[0]*100}%;top:${b[1]*100}%;width:${(b[2]-b[0])*100}%;height:${(b[3]-b[1])*100}%`;
+  Z.p[p].forEach(([w,B,pg],k)=>{const x=Z.w[w];if(x)B.forEach(b=>{const el=document.createElement('button');el.className='ctb';el.__x=x;el.dataset.k=k;el.setAttribute('aria-label',`참고문헌 ${x.a} ${x.y}`);el.style.cssText=`left:${b[0]*100}%;top:${b[1]*100}%;width:${(b[2]-b[0])*100}%;height:${(b[3]-b[1])*100}%`;
     el.onpointerenter=e=>{if(e.pointerType==='mouse'){clearTimeout(citeWire.t);citeWire.t=setTimeout(()=>citeShow(el,x,pg),140)}};el.onpointerleave=e=>{if(e.pointerType==='mouse'){clearTimeout(citeWire.t);citeLater()}};
     el.onclick=e=>{e.stopPropagation();citeShow(el,x,pg,1)};root.append(el)})})}
+// ---- pictures on hover: '그림 9.3' in the text shows that figure, a cited study shows its graph (textbook.fgm/fgb = places/crops, pf = graphs redrawn from the papers, pfb = study -> textbook figure, pfm = places the citation cards miss)
+const fgName=k=>k.replace('-',' ').replace('-','.');
+function fgCrop(k){const T=TBK(),x=(T.fgb||{})[k];if(!x)return '';return x[1].map(([pg,a,b,c,d])=>{const P=T.pages[pg],f=P&&D.figs[P.img]||{w:905,h:1254};if(!P)return '';const w=c-a,h=d-b;
+  return `<div class="fgc" style="aspect-ratio:${(w*f.w/(h*f.h)).toFixed(4)};--a:${(w*f.w/(h*f.h)).toFixed(4)}"><img data-fig="${P.img}" alt="${esc(fgName(k)+' '+x[0])}" style="width:${(100/w).toFixed(3)}%;left:${(-a/w*100).toFixed(3)}%;top:${(-b/h*100).toFixed(3)}%"></div>`}).join('')}
+function fgBook(k,here){const x=(TBK().fgb||{})[k];if(!x)return '';const pg=x[1][0][0];return `<div class="pfg"><div class="pft"><b>${esc(fgName(k))}</b> ${esc(x[0])}</div><div class="pfz" role="button" tabindex="0" aria-label="크게 보기">${fgCrop(k)}</div><div class="cn">${here?'':'교과서에 실린 이 연구의 그림 · '}${pg===here?'이 쪽에 있는 그림':`<a href="#tb/${pg}">p.${pg}에서 보기</a>`} · 누르면 크게 보임</div></div>`}
+function pfHTML(x){const T=TBK(),d=String(x.d||'').toLowerCase(),r=(T.pf||{})[d],here=+location.hash.split('/')[1],b=((T.pfb||{})[d]||[]).filter(k=>T.fgb[k]&&T.fgb[k][1][0][0]!==here);if(!d)return '';
+  return (r?[...r.f].sort((u,v)=>((v.pg||[]).includes(here)?1:0)-((u.pg||[]).includes(here)?1:0)).map(g=>`<div class="pfg"><div class="pft"><b>${esc(g.t)}</b></div><div class="pfz" role="button" tabindex="0" aria-label="크게 보기"><div class="tfn">${g.h}</div></div><ul class="pfd">${g.d.map(v=>`<li>${esc(v)}</li>`).join('')}</ul><div class="cn">원래 논문 ${esc(g.n)}의 자료를 읽어 새로 그림${g.a?' · 점이 많아 흐름 위주로 옮김':g.v?' · 논문에 적힌 수치':' · 값은 눈금에서 읽은 어림값'} · 누르면 크게 보임</div></div>`).join(''):'')+b.slice(0,2).map(k=>fgBook(k)).join('')}
+function pfZoom(z){const o=document.createElement('div');o.id='zoom';o.className='ztf fgz';o.innerHTML='<button>닫기 ✕</button><div class="zc"></div>';o.querySelector('.zc').textContent=z.parentElement.querySelector('.pft').textContent;const c=z.cloneNode(true);c.className='fgzb';c.removeAttribute('role');o.append(c);o.onclick=e=>{if(!e.target.closest('.fgzb'))o.remove()};document.body.append(o);hydrate(o);citeClose()}
+document.addEventListener('click',e=>{const z=e.target.closest('.pfz');if(z)pfZoom(z)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList?.contains('pfz'))pfZoom(e.target);if(e.key==='Escape')document.querySelector('#zoom.fgz')?.remove()});
+function fgShow(b,k,p,pin){const K='fg'+k;if($('#ctp')?.dataset.k===K){if(pin)$('#ctp').dataset.pin=1;clearTimeout(citeClose.t);return}
+  citeClose();const el=document.createElement('div');el.id='ctp';el.dataset.k=K;if(pin)el.dataset.pin=1;el.setAttribute('role','dialog');el.innerHTML=fgBook(k,p);document.body.append(el);hydrate(el);fgPlace(el,b);el.onmouseenter=()=>clearTimeout(citeClose.t);el.onmouseleave=()=>citeLater()}
+function fgPlace(el,b){const q=b.getBoundingClientRect(),w=el.offsetWidth,h=el.offsetHeight,nav=document.querySelector('nav.tabs')?.offsetHeight||0,bot=innerHeight-nav-8;let y=q.bottom+8;if(y+h>bot)y=q.top-h-8;let x=q.left+q.width/2-w/2;
+  // too tall for above and below: beside the words, so that they stay in view
+  if(y<8){y=Math.max(8,Math.min(bot-h,q.top-h/2));if(q.right+w+20<innerWidth)x=q.right+10;else if(q.left-w-20>0)x=q.left-w-10;else y=q.top>innerHeight/2?8:Math.max(8,bot-h)}
+  el.style.left=Math.max(10,Math.min(innerWidth-w-10,x))+'px';el.style.top=y+'px'}
+function fgWire(p){const T=TBK(),root=main.querySelector('.tbpage');if(!root||!root.isConnected)return;root.querySelectorAll('.fgb').forEach(x=>x.remove());
+  const mk=(b,lab,show,cls)=>{const el=document.createElement('button');el.className='fgb '+cls;el.setAttribute('aria-label',lab);el.style.cssText=`left:${b[0]*100}%;top:${b[1]*100}%;width:${(b[2]-b[0])*100}%;height:${(b[3]-b[1])*100}%`;
+    el.onpointerenter=e=>{if(e.pointerType==='mouse'){clearTimeout(fgWire.t);fgWire.t=setTimeout(()=>show(el),140)}};el.onpointerleave=e=>{if(e.pointerType==='mouse'){clearTimeout(fgWire.t);citeLater()}};el.onclick=e=>{e.stopPropagation();show(el,1)};root.append(el);return el};
+  ((T.fgm||{})[p]||[]).forEach(b=>mk(b,fgName(b[4])+' 보기',(el,pin)=>fgShow(el,b[4],p,pin),''));
+  const C=[...root.querySelectorAll('.ctb')];C.forEach(c=>{const x=c.__x;if(x&&pfHTML(x))c.classList.add('pfk')});
+  const at=c=>['left','top','width','height'].map(k=>parseFloat(c.style[k])/100);
+  ((T.pfm||{})[p]||[]).forEach((b,i)=>{if(C.some(c=>{const [l,t,w,h]=at(c);return c.classList.contains('pfk')&&l<b[2]&&l+w>b[0]&&t<b[3]-.004&&t+h>b[1]+.004}))return;const r=T.pf[b[4]];if(!r)return;
+    const el=mk(b,'논문 그래프 보기: '+r.who,(el,pin)=>citeShow(el,{a:r.who,y:r.y,t:r.t,j:r.src,s:r.w?[r.w]:[],d:b[4],b:1},'',pin),'pfk');el.dataset.k='pf'+i})}
 async function bodyWire(p,c){const auto=window.__bodyAuto===p;window.__bodyAuto=0;const bar=$('#tbrb'),root=main.querySelector('.tbpage');if(!bar||!root)return;let B;try{B=await bodyLoad(c.n)}catch(e){console.warn('body',e)}
   const L=B&&B[p];if(!root.isConnected)return;const more=()=>{if(!TBK().pages[p+1])return;window.__bodyAuto=p+1;tbStep(1,true)};
   if(!L||!L.length){if(auto)more();return}                                   // a page with only a figure: read on
