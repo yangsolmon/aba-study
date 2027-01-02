@@ -4123,7 +4123,7 @@ function enInit(){const L=(TBK()||{}).en;if(!L)return null;if(EN.L===L)return EN
   EN.re=new RegExp(`(?<![가-힣])(${K.filter(k=>k.length>2).map(q).join('|')})|(?<![가-힣])(${K.filter(k=>k.length<3).map(q).join('|')})${J}|(?<![A-Za-z0-9-])(${[...EN.a.keys()].sort((x,y)=>y.length-x.length).map(q).join('|')})(?![A-Za-z0-9-])`,'g');return EN}
 const enN=s=>s.toLowerCase().replace(/[^a-z]/g,'');
 // roots are read as one card; open=true is a question not answered yet: a name that would point at an option is left out
-function enMark(roots,open){const E=enInit();if(!E)return;const T=[],BL='p,li,td,th,div,button,figcaption';for(const r of roots){const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('svg,script,style,.ent,.enp,.l,.mk,.lab,.tbl,.tblinks,button:not(.opt),h1')?2:1});while(w.nextNode())T.push(w.currentNode)}
+function enMark(roots,open){const E=enInit();if(!E)return;const T=[],BL='p,li,td,th,div,button,figcaption';for(const r of roots){const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('svg,script,style,.ent,.enp,.l,.mk,.lab,.tbl,.tblinks,button:not(.opt,.it),h1')?2:1});while(w.nextNode())T.push(w.currentNode)}
   const has=open?enN(T.map(t=>t.data).join(' ')):'',seen=new Set();
   for(let i=0;i<T.length;i++){const t=T[i],d=t.data;if(!/[가-힣A-Z]/.test(d))continue;let P=null,at=0;
     for(const m of d.matchAll(E.re)){const w=m[1]||m[2]||m[3],ab=!!m[3],e=ab?E.a.get(w):E.k.get(w),k=enN(e);if(seen.has(k)||/^-[가-힣]/.test(d.slice(m.index+w.length))||/[‘'“"]$/.test(d.slice(0,m.index))&&!/^[’'”"(（]/.test(d.slice(m.index+w.length)))continue;
@@ -4138,6 +4138,8 @@ function enRun(){if(!D||!enInit())return;const V=(location.hash.slice(1)||'home'
   for(const v of Q('.ex')){const a=v.previousElementSibling;enMark(a&&a.matches('.verdict')?[a.querySelector('.va'),v]:[v])}
   for(const f of Q('figure.dia'))enMark([f]);
   for(const r of Q('#ezroot')){let g=[];const go=()=>{if(g.length)enMark(g);g=[]};for(const c of r.children){if(c.matches('figure,.ez-toc,.rel'))continue;if(c.matches('h2,h3'))go();g.push(c)}go()}
+  // games: only what is shown after the answer, never the question or the board
+  for(const c of Q('.gtl,.gpr>div,#grev .it'))enMark([c]);for(const c of main.querySelectorAll('.aqd.gd .xq,.aqd.bd .xq,#gqh,#bd'))if(!c.querySelector('.ent')&&(c.matches('.aqd .xq')||/정답 ·|쏜 것 ·/.test(c.textContent)))enMark([c]);
   if(/^(topic|type|iv|ox|custom)$/.test(V))for(const c of Q('.card'))enMark([c])}
 new MutationObserver(enRun).observe(main,{childList:true,subtree:true});
 VIEWS.tbeasy=(n,p)=>ezView(n,'easy',p);
